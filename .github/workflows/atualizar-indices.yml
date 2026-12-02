@@ -1,0 +1,63 @@
+name: Atualizar indices e publicar
+
+# Toda segunda e quinta, 7h de Brasilia, busca os indices novos (BCB/SGS, IBGE/SIDRA
+# e Ipea), atualiza indices.json, gera de novo o index.html e publica a pagina no
+# GitHub Pages. So grava um commit quando algum indice mudou. Tambem roda a cada
+# push na main e pode ser rodado a mao em Actions > Run workflow.
+
+on:
+  schedule:
+    - cron: "0 10 * * 1,4"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: atualizar-indices
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl==3.1.5
+      - name: Buscar indices e gerar o HTML
+        run: python3 atualizar_indices.py
+      - name: Gravar se houve mudanca
+        run: |
+          if git diff --quiet -- indices.json index.html; then
+            echo "Sem indices novos."
+            exit 0
+          fi
+          git config user.name "fundaseg-indices[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add indices.json index.html
+          git commit -m "Atualiza indices ($(date +%Y-%m-%d))"
+          git push origin HEAD:${GITHUB_REF_NAME}
+
+  publicar:
+    needs: atualizar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Separar a pagina
+        run: mkdir _site && cp index.html _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
