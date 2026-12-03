@@ -217,6 +217,11 @@ footer svg{height:16px;width:auto}
 <label for="r_venc">Ciclo vencido antes da assinatura</label>
 <select id="r_venc"><option value="prox">Efeitos só no aniversário seguinte (assinado sem ressalva)</option><option value="ini">Efeitos desde o início da vigência (com ressalva)</option></select>
 </fieldset>
+<fieldset><legend>COMPARTILHAR</legend>
+<div class="bar" style="margin-top:0"><button type="button" class="btn ghost sm" id="lnkB">Copiar link deste cálculo</button><span class="hint" id="lnkM" style="margin:0"></span></div>
+<input id="lnkT" readonly hidden aria-label="Link deste cálculo" style="margin-top:8px">
+<div class="hint">O link guarda os dados preenchidos no próprio endereço. Quem abrir verá o mesmo cálculo; nada é gravado em servidor.</div>
+</fieldset>
 </form>
 
 <div class="res">
@@ -457,7 +462,7 @@ const modo=()=>document.querySelector('input[name=r_modo]:checked').value;
 
 const itemsEx=[{d:'Locação de equipamento',q:1,p:188.5},{d:'Impressão colorida A4 (página)',q:1000,p:0.2075},{d:'Impressão monocromática A4 (página)',q:7000,p:0.0208}];
 let items=itemsEx.map(()=>({d:'',q:null,p:null}));
-let EXR=true,EXP=true;
+let EXR=true,EXP=true,JA_PEND=null;
 const IT=()=>EXR?itemsEx:items;
 const fv=id=>{const e=$(id);if(e.value.trim()!=='')return e.value;return (id.startsWith('#p_')?EXP:EXR)&&e.dataset.ex?e.dataset.ex:''};
 const fvt=id=>fv(id)||'________';
@@ -494,7 +499,7 @@ function calc(){
   const ni=NI[key];if(ni&&ni.i0>0&&ni.i1>0){pct=r4((ni.i1-ni.i0)/ni.i0*100);src='ni'}
   cyc.push({c,A,due,s,ms:x.ms,miss:x.miss,pct,src,key,partial:x.miss&&x.miss<12?r4((x.f-1)*100):null});if(!due)break}
  const nDue=cyc.filter(y=>y.due).length;
- const sel=$('#r_ja');const ja=Math.min(+sel.value||0,nDue);
+ const sel=$('#r_ja');const ja=Math.min((JA_PEND!==null?JA_PEND:+sel.value)||0,nDue);JA_PEND=null;
  sel.innerHTML='<option value="0">nenhum reajuste (preço da data-base)</option>'+cyc.filter(y=>y.due).map(y=>`<option value="${y.c}">reajustes até o ${y.c}º ciclo (${fD(y.A)})</option>`).join('');sel.value=String(ja);
  const app=[];let blocked=false;
  for(const y of cyc){if(!y.due)continue;if(y.c<=ja){y.st='já aplicado';continue}if(blocked||y.pct===null){blocked=true;y.st='índices pendentes';continue}y.eff=(y.pct<0&&!neg)?0:y.pct;y.st='devido';app.push(y)}
@@ -804,6 +809,25 @@ async function online(manual){
  idxRows();if(novos||manual)render();
 }
 $('#liveB').addEventListener('click',()=>online(true));
+/* link com os dados preenchidos (#c=...) */
+const LF=['r_ctr','r_emp','r_prot','r_ini','r_fim','r_ass','r_orc','r_ind','r_conv','r_val','r_nat','r_dec','r_arr','r_ja','r_pago','r_ref','r_apo','r_venc'];
+const b64e=t=>{const u=new TextEncoder().encode(t);let b='';u.forEach(c=>b+=String.fromCharCode(c));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const b64d=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
+function estado(){const o={v:1,f:{}};for(const id of LF){const v=$('#'+id).value;if(v!=='')o.f[id]=v}
+ o.neg=$('#r_neg').checked;o.modo=modo();if(o.modo==='itens')o.it=items.filter(usado);
+ if(Object.keys(NI).length)o.ni=NI;if(Object.keys(ACU).length)o.acu=ACU;const ov=OV[$('#r_ind').value];if(ov&&Object.keys(ov).length)o.ov=ov;return o}
+function carregar(){const m=location.hash.match(/[#&]c=([\w-]+)/);if(!m)return;let o;try{o=JSON.parse(b64d(m[1]))}catch(e){return}if(!o||typeof o!=='object')return;
+ exitR();const f=o.f||{};
+ for(const id of LF)if(f[id]!==undefined&&id!=='r_ja')$('#'+id).value=f[id];
+ JA_PEND=+f.r_ja||0;$('#r_neg').checked=o.neg!==false;
+ const r=document.querySelector(`input[name=r_modo][value="${o.modo==='itens'?'itens':'valor'}"]`);if(r)r.checked=true;
+ if(Array.isArray(o.it)){items=o.it.map(x=>({d:String(x.d||''),q:nb(x.q)?null:+x.q,p:nb(x.p)?null:+x.p}));itemsHTML()}
+ if(o.ni)Object.assign(NI,o.ni);if(o.acu)Object.assign(ACU,o.acu);if(o.ov)OV[$('#r_ind').value]=o.ov}
+$('#lnkB').addEventListener('click',async()=>{const u=location.href.split('#')[0]+'#c='+b64e(JSON.stringify(estado()));
+ try{history.replaceState(null,'',u)}catch(e){}
+ try{await navigator.clipboard.writeText(u);$('#lnkM').textContent='Link copiado.';$('#lnkT').hidden=true}
+ catch(e){const t=$('#lnkT');t.value=u;t.hidden=false;t.select();$('#lnkM').textContent='Copie o link abaixo (Ctrl+C ou Cmd+C).'}});
+carregar();
 render();idxRows();setTimeout(()=>online(false),400);
 moveInd();movePill();
 try{const M=MO();if(M){const st=M.stagger;
