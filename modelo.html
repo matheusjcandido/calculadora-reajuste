@@ -755,6 +755,7 @@ function wTable(tb){const wd=[640,3100,1100,900,1700,1774],bd='<w:tblBorders>'+[
  const tr=c=>`<w:tr><w:trPr><w:cantSplit/></w:trPr>${c}</w:tr>`;
  return `<w:tbl><w:tblPr><w:tblW w:w="9214" w:type="dxa"/>${bd}<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${wd.map(x=>`<w:gridCol w:w="${x}"/>`).join('')}</w:tblGrid>`+
   tr(tb.h.map((h,i)=>cell(h,i,{b:1,sh:1,al:'center'})).join(''))+tb.g.map(([t,rs])=>tr(cell(t,0,{span:1,b:1,sh:1,al:'center'}))+rs.map(r=>tr(r.map((x,i)=>cell(x,i,{al:i===0?'center':undefined})).join(''))).join('')).join('')+'</w:tbl><w:p><w:pPr><w:spacing w:after="120"/></w:pPr></w:p>'}
+const DLP=(window.claude&&typeof claude.use==='function')?claude.use('downloads').catch(()=>null):Promise.resolve(null);
 async function baixarDocx(){const m=$('#dcxm');if(!MIN){m.textContent='Não há minuta para gerar.';return}m.textContent='Gerando...';
  let img=null;for(const u of ['timbrado.png','https://raw.githubusercontent.com/matheusjcandido/calculadora-reajuste/main/timbrado.png']){try{const rp=await fetch(u);if(rp.ok){img=new Uint8Array(await rp.arrayBuffer());break}}catch(e){}}
  const body=MIN.B.map(b=>b.tb?wTable(b.tb):wPara(b.t,b)).join('');
@@ -769,7 +770,10 @@ async function baixarDocx(){const m=$('#dcxm');if(!MIN){m.textContent='Não há 
   {n:'word/document.xml',d:doc},{n:'word/styles.xml',d:sty},
   {n:'word/_rels/document.xml.rels',d:rel(`<Relationship Id="rIdS" Type="${R}styles" Target="styles.xml"/>`+(img?`<Relationship Id="rIdH" Type="${R}header" Target="header1.xml"/>`:''))}];
  if(img)files.push({n:'word/header1.xml',d:hdr},{n:'word/_rels/header1.xml.rels',d:rel(`<Relationship Id="rIdI" Type="${R}image" Target="media/timbrado.png"/>`)},{n:'word/media/timbrado.png',d:img});
- const blob=zipStore(files),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=MIN.nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ const blob=zipStore(files);
+ const dl=await Promise.race([DLP,new Promise(r=>setTimeout(()=>r(null),1500))]);
+ if(dl){try{await dl.save({filename:MIN.nome,data:blob})}catch(e){m.textContent='Download cancelado.';return}}
+ else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=MIN.nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
  m.textContent=img?'Arquivo gerado.':'Arquivo gerado sem o timbrado (imagem não encontrada).'}
 
 /* checklist */
