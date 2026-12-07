@@ -36,24 +36,18 @@ body{background:var(--bg);color:var(--ink);font:17px/1.5 var(--txt);overflow-x:c
 .brand .unit{font:400 14px var(--txt);color:#DCE3F9;border-left:1px solid rgba(220,227,249,.35);padding-left:16px;line-height:1.25}
 h1{font:600 clamp(30px,4.4vw,48px)/1.1 var(--tit);letter-spacing:0;margin:34px 0 12px;max-width:22ch}
 .lede{color:#DCE3F9;margin:0;max-width:62ch;font-size:18px}
-.feed{position:absolute;right:0;top:58px;width:360px;display:none;z-index:2}
-@media(min-width:1000px){.feed:not([hidden]){display:block}}
-.fi{display:flex;gap:11px;align-items:flex-start;background:rgba(255,255,255,.09);border:1px solid rgba(220,227,249,.26);border-radius:10px;padding:11px 13px;color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:fin 4.5s var(--suave) both}
-.fi svg{flex:none;width:28px;height:28px;padding:5px;border-radius:6px;background:#DCE3F9;margin-top:1px}
-.fi svg path{fill:none;stroke:#23468F;stroke-width:2;stroke-linejoin:round}
-.fi .ft{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.fi .ft b{font:600 15px/1.3 var(--tit)}
-.fi .ft span{font-size:13px;color:#A9B4D0;white-space:nowrap}
-.fi .fs{font-size:14px;line-height:1.35;color:#DCE3F9;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-@keyframes fin{0%{opacity:0;transform:translateY(10px)}10%{opacity:1;transform:none}88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
-@media(prefers-reduced-motion:reduce){.fi{animation:none}}
 .tabs{display:flex;flex-wrap:wrap;gap:0;margin-top:30px;position:relative}
 .tabs button{font:500 15px var(--tit);border:0;background:transparent;color:#B9C4E4;padding:14px 4px 15px;margin-right:22px;cursor:pointer;min-height:48px;border-radius:0;position:relative;z-index:1}
 .tabs button:hover{color:#fff}
 .tabs button[aria-selected=true]{color:#fff;font-weight:600}
 .tabs .sh{display:none}
 .tabs .ind{position:absolute;bottom:0;height:3px;border-radius:0;background:#fff;z-index:2}
-main{padding-top:26px;padding-bottom:40px}
+main{padding-top:26px;padding-bottom:40px;position:relative;z-index:1}
+#prog{position:fixed;left:0;right:0;top:0;height:3px;background:var(--azul);transform:scaleX(0);transform-origin:0 50%;z-index:40;pointer-events:none}
+#trilho{position:fixed;right:0;top:0;height:100vh;width:min(460px,34vw);pointer-events:none;z-index:0;display:none}
+#trilho path{fill:none;stroke:var(--lav);stroke-opacity:.55;stroke-width:1.5}
+@media(min-width:1000px){#trilho{display:block}}
+@media(prefers-reduced-motion:reduce){#prog,#trilho{display:none!important}}
 h2{font:600 19px/1.25 var(--tit);margin:0 0 6px;letter-spacing:-.01em}
 h3{font:600 15px var(--tit);margin:18px 0 6px}
 .grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:24px;align-items:start}
@@ -142,6 +136,9 @@ li{margin:4px 0}
 .ck label{display:flex;gap:12px;align-items:flex-start;font:400 16px var(--txt);margin:0;cursor:pointer}
 .ck input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--verde)}
 .ck b{font:500 15px var(--tit)}
+.cks{font:600 15px var(--tit);margin:20px 0 2px;color:var(--ink)}
+.ckg{columns:2;column-gap:28px}.ckg li{break-inside:avoid}
+@media(max-width:860px){.ckg{columns:1}}
 .ck li:has(input:checked) b{color:var(--verde)}
 .progress{height:6px;background:var(--line);border-radius:2px;overflow:hidden;flex:1;min-width:60px}
 .progress i{display:block;height:100%;background:var(--verde);border-radius:2px}
@@ -164,7 +161,7 @@ li{margin:4px 0}
 .explain div{border-top:3px solid var(--line2);padding-top:10px;font-size:16px}
 .explain div.on{border-top-color:var(--azul)}
 .explain b{font:600 15px var(--tit);display:block;margin-bottom:3px}
-footer{background:#14265C;color:#DCE3F9;font-size:15px;padding-block:22px calc(22px + env(safe-area-inset-bottom,0px))}
+footer{position:relative;z-index:1;background:#14265C;color:#DCE3F9;font-size:15px;padding-block:22px calc(22px + env(safe-area-inset-bottom,0px))}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer svg{height:16px;width:auto}
 .mini{display:none}
@@ -180,7 +177,6 @@ footer svg{height:16px;width:auto}
 <div class="wrap">
 <div class="brand" id="brand"><svg viewBox="8 5 716 73" role="img" aria-label="Fundaseg"><path fill="#fff" d="M406 5h9v1.4h-9zM201 6h6v1.4h-6zM403 6h15v1.4h-15zM665 6h34v1.4h-34zM22 7h68v1.4h-68zM104 7h15v1.4h-15zM159 7h15v1.4h-15zM199 7h10v1.4h-10zM245 7h18v1.4h-18zM285 7h48v1.4h-48zM400 7h21v1.4h-21zM480 7h53v1.4h-53zM561 7h69v1.4h-69zM661 7h39v1.4h-39zM20 8h71v1.4h-71zM103 8h17v1.4h-17zM158 8h17v1.4h-17zM197 8h14v1.4h-14zM244 8h19v1.4h-19zM284 8h53v1.4h-53zM399 8h24v1.4h-24zM477 8h56v1.4h-56zM560 8h70v1.4h-70zM658 8h42v1.4h-42zM19 9h72v1.4h-72zM102 9h18v1.4h-18zM157 9h18v1.4h-18zM196 9h15v1.4h-15zM244 9h19v1.4h-19zM283 9h57v1.4h-57zM397 9h27v1.4h-27zM475 9h58v1.4h-58zM559 9h71v1.4h-71zM656 9h44v1.4h-44zM18 10h72v1.4h-72zM102 10h19v1.4h-19zM157 10h19v1.4h-19zM196 10h16v1.4h-16zM244 10h19v1.4h-19zM283 10h59v1.4h-59zM396 10h29v1.4h-29zM474 10h58v1.4h-58zM558 10h72v1.4h-72zM654 10h46v1.4h-46zM18 11h71v1.4h-71zM102 11h19v1.4h-19zM157 11h19v1.4h-19zM195 11h18v1.4h-18zM244 11h19v1.4h-19zM283 11h61v1.4h-61zM395 11h31v1.4h-31zM472 11h60v1.4h-60zM557 11h72v1.4h-72zM653 11h47v1.4h-47zM17 12h72v1.4h-72zM102 12h19v1.4h-19zM157 12h19v1.4h-19zM195 12h19v1.4h-19zM244 12h19v1.4h-19zM283 12h63v1.4h-63zM394 12h33v1.4h-33zM471 12h60v1.4h-60zM557 12h71v1.4h-71zM651 12h49v1.4h-49zM16 13h72v1.4h-72zM102 13h19v1.4h-19zM157 13h19v1.4h-19zM195 13h20v1.4h-20zM244 13h19v1.4h-19zM283 13h64v1.4h-64zM393 13h35v1.4h-35zM470 13h60v1.4h-60zM556 13h72v1.4h-72zM650 13h50v1.4h-50zM16 14h72v1.4h-72zM102 14h19v1.4h-19zM157 14h19v1.4h-19zM195 14h21v1.4h-21zM244 14h19v1.4h-19zM283 14h66v1.4h-66zM392 14h37v1.4h-37zM469 14h61v1.4h-61zM556 14h71v1.4h-71zM649 14h51v1.4h-51zM15 15h72v1.4h-72zM102 15h19v1.4h-19zM157 15h19v1.4h-19zM195 15h22v1.4h-22zM244 15h19v1.4h-19zM283 15h67v1.4h-67zM392 15h38v1.4h-38zM468 15h61v1.4h-61zM555 15h72v1.4h-72zM648 15h52v1.4h-52zM15 16h71v1.4h-71zM102 16h19v1.4h-19zM157 16h19v1.4h-19zM195 16h23v1.4h-23zM244 16h19v1.4h-19zM283 16h68v1.4h-68zM391 16h39v1.4h-39zM467 16h61v1.4h-61zM554 16h72v1.4h-72zM647 16h53v1.4h-53zM14 17h72v1.4h-72zM102 17h19v1.4h-19zM157 17h19v1.4h-19zM195 17h24v1.4h-24zM244 17h19v1.4h-19zM283 17h69v1.4h-69zM390 17h41v1.4h-41zM467 17h61v1.4h-61zM554 17h71v1.4h-71zM646 17h54v1.4h-54zM13 18h72v1.4h-72zM102 18h19v1.4h-19zM157 18h19v1.4h-19zM195 18h25v1.4h-25zM244 18h19v1.4h-19zM283 18h70v1.4h-70zM390 18h41v1.4h-41zM466 18h61v1.4h-61zM553 18h72v1.4h-72zM645 18h55v1.4h-55zM13 19h71v1.4h-71zM102 19h19v1.4h-19zM157 19h19v1.4h-19zM195 19h26v1.4h-26zM244 19h19v1.4h-19zM283 19h71v1.4h-71zM390 19h42v1.4h-42zM466 19h61v1.4h-61zM552 19h72v1.4h-72zM644 19h56v1.4h-56zM12 20h72v1.4h-72zM102 20h19v1.4h-19zM157 20h19v1.4h-19zM195 20h27v1.4h-27zM244 20h19v1.4h-19zM283 20h72v1.4h-72zM389 20h43v1.4h-43zM465 20h61v1.4h-61zM552 20h71v1.4h-71zM643 20h57v1.4h-57zM11 21h72v1.4h-72zM102 21h19v1.4h-19zM157 21h19v1.4h-19zM195 21h28v1.4h-28zM244 21h19v1.4h-19zM283 21h72v1.4h-72zM389 21h44v1.4h-44zM465 21h60v1.4h-60zM551 21h72v1.4h-72zM642 21h58v1.4h-58zM11 22h71v1.4h-71zM102 22h19v1.4h-19zM157 22h19v1.4h-19zM195 22h29v1.4h-29zM244 22h19v1.4h-19zM283 22h73v1.4h-73zM388 22h45v1.4h-45zM465 22h59v1.4h-59zM550 22h72v1.4h-72zM642 22h58v1.4h-58zM10 23h71v1.4h-71zM102 23h19v1.4h-19zM157 23h19v1.4h-19zM195 23h30v1.4h-30zM244 23h19v1.4h-19zM283 23h74v1.4h-74zM388 23h46v1.4h-46zM464 23h59v1.4h-59zM550 23h71v1.4h-71zM641 23h58v1.4h-58zM10 24h19v1.4h-19zM102 24h19v1.4h-19zM157 24h19v1.4h-19zM195 24h31v1.4h-31zM244 24h19v1.4h-19zM283 24h19v1.4h-19zM331 24h26v1.4h-26zM387 24h47v1.4h-47zM464 24h20v1.4h-20zM550 24h19v1.4h-19zM641 24h30v1.4h-30zM10 25h18v1.4h-18zM102 25h19v1.4h-19zM157 25h19v1.4h-19zM195 25h31v1.4h-31zM244 25h19v1.4h-19zM283 25h19v1.4h-19zM334 25h24v1.4h-24zM387 25h21v1.4h-21zM413 25h21v1.4h-21zM464 25h18v1.4h-18zM549 25h19v1.4h-19zM640 25h27v1.4h-27zM10 26h18v1.4h-18zM102 26h19v1.4h-19zM157 26h19v1.4h-19zM195 26h32v1.4h-32zM244 26h19v1.4h-19zM283 26h19v1.4h-19zM336 26h22v1.4h-22zM386 26h21v1.4h-21zM414 26h21v1.4h-21zM464 26h17v1.4h-17zM549 26h19v1.4h-19zM640 26h24v1.4h-24zM10 27h18v1.4h-18zM102 27h19v1.4h-19zM157 27h19v1.4h-19zM195 27h33v1.4h-33zM244 27h19v1.4h-19zM283 27h19v1.4h-19zM337 27h22v1.4h-22zM386 27h20v1.4h-20zM415 27h20v1.4h-20zM464 27h17v1.4h-17zM549 27h19v1.4h-19zM639 27h24v1.4h-24zM10 28h18v1.4h-18zM102 28h19v1.4h-19zM157 28h19v1.4h-19zM195 28h34v1.4h-34zM244 28h19v1.4h-19zM283 28h19v1.4h-19zM338 28h21v1.4h-21zM385 28h21v1.4h-21zM415 28h21v1.4h-21zM464 28h17v1.4h-17zM549 28h19v1.4h-19zM639 28h22v1.4h-22zM10 29h18v1.4h-18zM102 29h19v1.4h-19zM157 29h19v1.4h-19zM195 29h35v1.4h-35zM244 29h19v1.4h-19zM283 29h19v1.4h-19zM339 29h21v1.4h-21zM385 29h20v1.4h-20zM416 29h20v1.4h-20zM464 29h17v1.4h-17zM549 29h19v1.4h-19zM639 29h21v1.4h-21zM10 30h18v1.4h-18zM102 30h19v1.4h-19zM157 30h19v1.4h-19zM195 30h36v1.4h-36zM244 30h19v1.4h-19zM283 30h19v1.4h-19zM340 30h20v1.4h-20zM384 30h21v1.4h-21zM416 30h21v1.4h-21zM464 30h18v1.4h-18zM549 30h19v1.4h-19zM638 30h21v1.4h-21zM10 31h18v1.4h-18zM102 31h19v1.4h-19zM157 31h19v1.4h-19zM195 31h37v1.4h-37zM244 31h19v1.4h-19zM283 31h19v1.4h-19zM341 31h19v1.4h-19zM384 31h20v1.4h-20zM417 31h20v1.4h-20zM464 31h18v1.4h-18zM549 31h19v1.4h-19zM638 31h20v1.4h-20zM10 32h20v1.4h-20zM102 32h19v1.4h-19zM157 32h19v1.4h-19zM195 32h38v1.4h-38zM244 32h19v1.4h-19zM283 32h19v1.4h-19zM341 32h20v1.4h-20zM383 32h21v1.4h-21zM417 32h21v1.4h-21zM464 32h20v1.4h-20zM549 32h20v1.4h-20zM638 32h20v1.4h-20zM10 33h64v1.4h-64zM102 33h19v1.4h-19zM157 33h19v1.4h-19zM195 33h39v1.4h-39zM244 33h19v1.4h-19zM283 33h19v1.4h-19zM342 33h19v1.4h-19zM383 33h21v1.4h-21zM418 33h20v1.4h-20zM464 33h54v1.4h-54zM549 33h65v1.4h-65zM637 33h20v1.4h-20zM694 33h29v1.4h-29zM10 34h64v1.4h-64zM102 34h19v1.4h-19zM157 34h19v1.4h-19zM195 34h40v1.4h-40zM244 34h19v1.4h-19zM283 34h19v1.4h-19zM342 34h19v1.4h-19zM383 34h20v1.4h-20zM418 34h21v1.4h-21zM465 34h56v1.4h-56zM549 34h65v1.4h-65zM637 34h20v1.4h-20zM693 34h30v1.4h-30zM10 35h64v1.4h-64zM102 35h19v1.4h-19zM157 35h19v1.4h-19zM195 35h41v1.4h-41zM244 35h19v1.4h-19zM283 35h19v1.4h-19zM342 35h19v1.4h-19zM382 35h21v1.4h-21zM419 35h20v1.4h-20zM465 35h58v1.4h-58zM549 35h65v1.4h-65zM637 35h19v1.4h-19zM692 35h31v1.4h-31zM10 36h63v1.4h-63zM102 36h19v1.4h-19zM157 36h19v1.4h-19zM195 36h42v1.4h-42zM244 36h19v1.4h-19zM283 36h19v1.4h-19zM343 36h18v1.4h-18zM382 36h20v1.4h-20zM419 36h21v1.4h-21zM465 36h60v1.4h-60zM549 36h64v1.4h-64zM637 36h19v1.4h-19zM691 36h32v1.4h-32zM10 37h63v1.4h-63zM102 37h19v1.4h-19zM157 37h19v1.4h-19zM195 37h43v1.4h-43zM244 37h19v1.4h-19zM283 37h19v1.4h-19zM343 37h19v1.4h-19zM381 37h21v1.4h-21zM420 37h20v1.4h-20zM466 37h60v1.4h-60zM549 37h63v1.4h-63zM637 37h18v1.4h-18zM691 37h32v1.4h-32zM10 38h62v1.4h-62zM102 38h19v1.4h-19zM157 38h19v1.4h-19zM195 38h44v1.4h-44zM244 38h19v1.4h-19zM283 38h19v1.4h-19zM343 38h19v1.4h-19zM381 38h20v1.4h-20zM420 38h21v1.4h-21zM466 38h62v1.4h-62zM549 38h63v1.4h-63zM637 38h18v1.4h-18zM690 38h33v1.4h-33zM10 39h61v1.4h-61zM102 39h19v1.4h-19zM157 39h19v1.4h-19zM195 39h45v1.4h-45zM244 39h19v1.4h-19zM283 39h19v1.4h-19zM343 39h19v1.4h-19zM380 39h21v1.4h-21zM420 39h21v1.4h-21zM467 39h62v1.4h-62zM549 39h62v1.4h-62zM636 39h19v1.4h-19zM689 39h34v1.4h-34zM10 40h61v1.4h-61zM102 40h19v1.4h-19zM157 40h19v1.4h-19zM195 40h46v1.4h-46zM244 40h19v1.4h-19zM283 40h19v1.4h-19zM343 40h19v1.4h-19zM380 40h20v1.4h-20zM421 40h20v1.4h-20zM467 40h63v1.4h-63zM549 40h61v1.4h-61zM636 40h19v1.4h-19zM689 40h34v1.4h-34zM10 41h60v1.4h-60zM102 41h19v1.4h-19zM157 41h19v1.4h-19zM195 41h47v1.4h-47zM243 41h20v1.4h-20zM283 41h19v1.4h-19zM343 41h19v1.4h-19zM379 41h21v1.4h-21zM421 41h21v1.4h-21zM468 41h62v1.4h-62zM549 41h61v1.4h-61zM636 41h19v1.4h-19zM688 41h35v1.4h-35zM10 42h59v1.4h-59zM102 42h19v1.4h-19zM157 42h19v1.4h-19zM195 42h20v1.4h-20zM217 42h46v1.4h-46zM283 42h19v1.4h-19zM343 42h19v1.4h-19zM379 42h20v1.4h-20zM422 42h20v1.4h-20zM469 42h62v1.4h-62zM549 42h60v1.4h-60zM636 42h19v1.4h-19zM687 42h36v1.4h-36zM10 43h59v1.4h-59zM102 43h19v1.4h-19zM157 43h19v1.4h-19zM195 43h19v1.4h-19zM218 43h45v1.4h-45zM283 43h19v1.4h-19zM343 43h19v1.4h-19zM378 43h21v1.4h-21zM422 43h21v1.4h-21zM470 43h62v1.4h-62zM549 43h60v1.4h-60zM636 43h19v1.4h-19zM687 43h36v1.4h-36zM10 44h58v1.4h-58zM102 44h19v1.4h-19zM157 44h19v1.4h-19zM195 44h19v1.4h-19zM219 44h44v1.4h-44zM283 44h19v1.4h-19zM343 44h19v1.4h-19zM378 44h20v1.4h-20zM423 44h20v1.4h-20zM471 44h61v1.4h-61zM549 44h59v1.4h-59zM637 44h18v1.4h-18zM686 44h37v1.4h-37zM10 45h58v1.4h-58zM102 45h19v1.4h-19zM157 45h19v1.4h-19zM195 45h19v1.4h-19zM220 45h43v1.4h-43zM283 45h19v1.4h-19zM343 45h19v1.4h-19zM377 45h21v1.4h-21zM423 45h21v1.4h-21zM472 45h61v1.4h-61zM549 45h58v1.4h-58zM637 45h19v1.4h-19zM686 45h37v1.4h-37zM10 46h57v1.4h-57zM102 46h19v1.4h-19zM157 46h19v1.4h-19zM195 46h19v1.4h-19zM221 46h42v1.4h-42zM283 46h19v1.4h-19zM342 46h19v1.4h-19zM377 46h20v1.4h-20zM424 46h20v1.4h-20zM474 46h59v1.4h-59zM549 46h58v1.4h-58zM637 46h19v1.4h-19zM685 46h38v1.4h-38zM10 47h56v1.4h-56zM102 47h19v1.4h-19zM157 47h19v1.4h-19zM195 47h19v1.4h-19zM221 47h42v1.4h-42zM283 47h19v1.4h-19zM342 47h19v1.4h-19zM376 47h21v1.4h-21zM424 47h21v1.4h-21zM475 47h59v1.4h-59zM549 47h57v1.4h-57zM637 47h19v1.4h-19zM684 47h39v1.4h-39zM10 48h55v1.4h-55zM102 48h19v1.4h-19zM157 48h19v1.4h-19zM195 48h19v1.4h-19zM222 48h41v1.4h-41zM283 48h19v1.4h-19zM342 48h19v1.4h-19zM376 48h21v1.4h-21zM425 48h20v1.4h-20zM478 48h56v1.4h-56zM549 48h56v1.4h-56zM637 48h20v1.4h-20zM684 48h39v1.4h-39zM10 49h53v1.4h-53zM102 49h19v1.4h-19zM157 49h19v1.4h-19zM195 49h19v1.4h-19zM223 49h40v1.4h-40zM283 49h19v1.4h-19zM341 49h20v1.4h-20zM376 49h20v1.4h-20zM425 49h21v1.4h-21zM482 49h52v1.4h-52zM549 49h54v1.4h-54zM637 49h20v1.4h-20zM685 49h38v1.4h-38zM10 50h19v1.4h-19zM102 50h19v1.4h-19zM157 50h19v1.4h-19zM195 50h19v1.4h-19zM224 50h39v1.4h-39zM283 50h19v1.4h-19zM340 50h21v1.4h-21zM375 50h21v1.4h-21zM426 50h20v1.4h-20zM515 50h19v1.4h-19zM549 50h19v1.4h-19zM638 50h20v1.4h-20zM704 50h19v1.4h-19zM10 51h18v1.4h-18zM102 51h19v1.4h-19zM157 51h19v1.4h-19zM195 51h19v1.4h-19zM225 51h38v1.4h-38zM283 51h19v1.4h-19zM340 51h21v1.4h-21zM375 51h20v1.4h-20zM426 51h21v1.4h-21zM517 51h17v1.4h-17zM549 51h19v1.4h-19zM638 51h20v1.4h-20zM705 51h18v1.4h-18zM10 52h18v1.4h-18zM102 52h19v1.4h-19zM157 52h19v1.4h-19zM195 52h19v1.4h-19zM226 52h37v1.4h-37zM283 52h19v1.4h-19zM339 52h21v1.4h-21zM374 52h21v1.4h-21zM426 52h21v1.4h-21zM517 52h18v1.4h-18zM549 52h19v1.4h-19zM638 52h21v1.4h-21zM705 52h18v1.4h-18zM10 53h18v1.4h-18zM102 53h19v1.4h-19zM157 53h19v1.4h-19zM195 53h19v1.4h-19zM227 53h36v1.4h-36zM283 53h19v1.4h-19zM338 53h22v1.4h-22zM374 53h20v1.4h-20zM427 53h21v1.4h-21zM517 53h18v1.4h-18zM549 53h19v1.4h-19zM639 53h21v1.4h-21zM705 53h18v1.4h-18zM10 54h18v1.4h-18zM102 54h20v1.4h-20zM156 54h20v1.4h-20zM195 54h19v1.4h-19zM228 54h35v1.4h-35zM283 54h19v1.4h-19zM337 54h23v1.4h-23zM373 54h21v1.4h-21zM427 54h21v1.4h-21zM517 54h18v1.4h-18zM549 54h19v1.4h-19zM639 54h22v1.4h-22zM705 54h18v1.4h-18zM10 55h18v1.4h-18zM102 55h20v1.4h-20zM155 55h20v1.4h-20zM195 55h19v1.4h-19zM229 55h34v1.4h-34zM283 55h19v1.4h-19zM336 55h23v1.4h-23zM373 55h20v1.4h-20zM428 55h20v1.4h-20zM517 55h18v1.4h-18zM549 55h19v1.4h-19zM639 55h24v1.4h-24zM705 55h18v1.4h-18zM10 56h18v1.4h-18zM102 56h21v1.4h-21zM155 56h20v1.4h-20zM195 56h19v1.4h-19zM230 56h33v1.4h-33zM283 56h19v1.4h-19zM334 56h25v1.4h-25zM372 56h21v1.4h-21zM428 56h21v1.4h-21zM517 56h18v1.4h-18zM549 56h19v1.4h-19zM640 56h24v1.4h-24zM705 56h18v1.4h-18zM10 57h18v1.4h-18zM102 57h22v1.4h-22zM153 57h22v1.4h-22zM195 57h19v1.4h-19zM231 57h32v1.4h-32zM283 57h19v1.4h-19zM332 57h27v1.4h-27zM372 57h20v1.4h-20zM429 57h20v1.4h-20zM516 57h18v1.4h-18zM549 57h19v1.4h-19zM640 57h27v1.4h-27zM704 57h19v1.4h-19zM10 58h18v1.4h-18zM103 58h24v1.4h-24zM151 58h24v1.4h-24zM195 58h19v1.4h-19zM232 58h31v1.4h-31zM283 58h20v1.4h-20zM328 58h30v1.4h-30zM371 58h21v1.4h-21zM429 58h21v1.4h-21zM477 58h57v1.4h-57zM549 58h20v1.4h-20zM641 58h82v1.4h-82zM10 59h18v1.4h-18zM103 59h72v1.4h-72zM195 59h19v1.4h-19zM233 59h30v1.4h-30zM283 59h75v1.4h-75zM371 59h20v1.4h-20zM430 59h20v1.4h-20zM474 59h60v1.4h-60zM549 59h72v1.4h-72zM641 59h82v1.4h-82zM10 60h18v1.4h-18zM103 60h71v1.4h-71zM195 60h19v1.4h-19zM234 60h29v1.4h-29zM283 60h74v1.4h-74zM370 60h21v1.4h-21zM430 60h21v1.4h-21zM473 60h61v1.4h-61zM549 60h73v1.4h-73zM642 60h81v1.4h-81zM10 61h18v1.4h-18zM103 61h71v1.4h-71zM195 61h19v1.4h-19zM235 61h28v1.4h-28zM283 61h73v1.4h-73zM370 61h20v1.4h-20zM431 61h20v1.4h-20zM473 61h60v1.4h-60zM549 61h74v1.4h-74zM643 61h80v1.4h-80zM10 62h18v1.4h-18zM104 62h70v1.4h-70zM195 62h19v1.4h-19zM236 62h27v1.4h-27zM283 62h73v1.4h-73zM369 62h21v1.4h-21zM431 62h21v1.4h-21zM472 62h61v1.4h-61zM549 62h74v1.4h-74zM644 62h78v1.4h-78zM10 63h18v1.4h-18zM104 63h69v1.4h-69zM195 63h19v1.4h-19zM236 63h27v1.4h-27zM283 63h72v1.4h-72zM369 63h21v1.4h-21zM432 63h20v1.4h-20zM472 63h61v1.4h-61zM549 63h75v1.4h-75zM644 63h78v1.4h-78zM10 64h18v1.4h-18zM105 64h68v1.4h-68zM195 64h19v1.4h-19zM237 64h26v1.4h-26zM283 64h71v1.4h-71zM369 64h20v1.4h-20zM432 64h21v1.4h-21zM471 64h61v1.4h-61zM549 64h76v1.4h-76zM645 64h77v1.4h-77zM10 65h18v1.4h-18zM105 65h67v1.4h-67zM195 65h19v1.4h-19zM238 65h25v1.4h-25zM283 65h70v1.4h-70zM368 65h21v1.4h-21zM433 65h20v1.4h-20zM470 65h61v1.4h-61zM549 65h76v1.4h-76zM646 65h75v1.4h-75zM10 66h18v1.4h-18zM106 66h66v1.4h-66zM195 66h19v1.4h-19zM239 66h24v1.4h-24zM283 66h69v1.4h-69zM368 66h20v1.4h-20zM433 66h21v1.4h-21zM470 66h61v1.4h-61zM549 66h77v1.4h-77zM647 66h74v1.4h-74zM10 67h18v1.4h-18zM107 67h64v1.4h-64zM195 67h19v1.4h-19zM240 67h23v1.4h-23zM283 67h68v1.4h-68zM367 67h21v1.4h-21zM433 67h21v1.4h-21zM469 67h61v1.4h-61zM549 67h78v1.4h-78zM648 67h72v1.4h-72zM10 68h18v1.4h-18zM108 68h62v1.4h-62zM195 68h19v1.4h-19zM241 68h22v1.4h-22zM283 68h67v1.4h-67zM367 68h20v1.4h-20zM434 68h21v1.4h-21zM468 68h61v1.4h-61zM549 68h78v1.4h-78zM649 68h70v1.4h-70zM10 69h18v1.4h-18zM109 69h60v1.4h-60zM195 69h19v1.4h-19zM242 69h21v1.4h-21zM283 69h66v1.4h-66zM366 69h21v1.4h-21zM434 69h21v1.4h-21zM468 69h60v1.4h-60zM549 69h79v1.4h-79zM651 69h68v1.4h-68zM10 70h18v1.4h-18zM110 70h58v1.4h-58zM195 70h19v1.4h-19zM243 70h20v1.4h-20zM283 70h65v1.4h-65zM366 70h20v1.4h-20zM435 70h20v1.4h-20zM467 70h60v1.4h-60zM549 70h80v1.4h-80zM652 70h66v1.4h-66zM10 71h18v1.4h-18zM111 71h56v1.4h-56zM195 71h19v1.4h-19zM244 71h19v1.4h-19zM283 71h63v1.4h-63zM365 71h21v1.4h-21zM435 71h21v1.4h-21zM466 71h60v1.4h-60zM549 71h80v1.4h-80zM654 71h63v1.4h-63zM10 72h18v1.4h-18zM112 72h53v1.4h-53zM195 72h19v1.4h-19zM245 72h18v1.4h-18zM283 72h61v1.4h-61zM365 72h20v1.4h-20zM436 72h20v1.4h-20zM466 72h59v1.4h-59zM549 72h81v1.4h-81zM655 72h60v1.4h-60zM10 73h18v1.4h-18zM114 73h49v1.4h-49zM195 73h19v1.4h-19zM246 73h16v1.4h-16zM283 73h59v1.4h-59zM364 73h21v1.4h-21zM436 73h21v1.4h-21zM465 73h58v1.4h-58zM550 73h80v1.4h-80zM657 73h57v1.4h-57zM11 74h16v1.4h-16zM117 74h44v1.4h-44zM195 74h19v1.4h-19zM247 74h14v1.4h-14zM284 74h54v1.4h-54zM364 74h20v1.4h-20zM437 74h20v1.4h-20zM465 74h55v1.4h-55zM550 74h80v1.4h-80zM660 74h52v1.4h-52zM12 75h14v1.4h-14zM121 75h36v1.4h-36zM195 75h19v1.4h-19zM248 75h12v1.4h-12zM285 75h48v1.4h-48zM365 75h17v1.4h-17zM439 75h17v1.4h-17zM466 75h50v1.4h-50zM552 75h77v1.4h-77zM663 75h47v1.4h-47zM196 76h17v1.4h-17zM249 76h10v1.4h-10zM667 76h40v1.4h-40zM251 77h5v1.4h-5z"/></svg></div>
 <h1 id="ttl">Calculadora de reajuste de contratos</h1>
-<div class="feed" id="feed" aria-hidden="true" hidden></div>
 <div class="tabs" role="tablist" id="tabs">
 <span class="ind" id="ind"></span>
 <button role="tab" aria-selected="true" data-t="r"><span class="lg">Reajuste por índice</span><span class="sh">Reajuste</span></button>
@@ -189,6 +185,8 @@ footer svg{height:16px;width:auto}
 </div>
 </div></header>
 
+<div id="prog" aria-hidden="true"></div>
+<svg id="trilho" viewBox="0 0 420 1000" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g id="trilhoG"></g></svg>
 <main class="gut">
 <div class="wrap">
 
@@ -302,15 +300,15 @@ footer svg{height:16px;width:auto}
 <div class="bar"><button type="button" class="btn" id="cp">Copiar memória</button><span class="hint" id="cpm"></span></div>
 </div>
 <div class="panel">
-<h2>Minuta de apostila</h2>
+<h2>Minuta de apostila<button type="button" class="tip" aria-label="Modelo padronizado aprovado pelo Despacho nº 32/2026-PRES (protocolo 25.290.307-0). Usado sem alteração, dispensa nova análise da DJU, desde que conste nos autos a certificação de uso integral (Informação nº 004/2026-DJU)." data-tip="Modelo padronizado aprovado pelo Despacho nº 32/2026-PRES (protocolo 25.290.307-0). Usado sem alteração, dispensa nova análise da DJU, desde que conste nos autos a certificação de uso integral (Informação nº 004/2026-DJU).">?</button></h2>
 <textarea class="mem" id="apo" readonly></textarea>
 <div class="bar"><button type="button" class="btn" id="cpa">Copiar minuta</button><span class="hint" id="cpam"></span></div>
 </div>
 </div>
 
 <div class="panel sect">
-<div class="head"><h2>Peças do processo de reajuste</h2><div class="bar" style="margin:0;flex:1 1 200px;max-width:360px;flex-wrap:nowrap"><div class="progress"><i id="ckBar"></i></div><span class="hint" id="ckS" style="margin:0"></span></div></div>
-<div class="two" style="gap:0 28px;margin-top:8px"><ol class="ck" id="ck1"></ol><ol class="ck" id="ck2"></ol></div>
+<div class="head"><h2>Lista de verificação do reajuste<button type="button" class="tip" aria-label="Lista de verificação aprovada com as minutas padronizadas de apostilamento (Despacho nº 32/2026-PRES, protocolo 25.290.307-0)." data-tip="Lista de verificação aprovada com as minutas padronizadas de apostilamento (Despacho nº 32/2026-PRES, protocolo 25.290.307-0).">?</button></h2><div class="bar" style="margin:0;flex:1 1 200px;max-width:360px;flex-wrap:nowrap"><div class="progress"><i id="ckBar"></i></div><span class="hint" id="ckS" style="margin:0"></span></div></div>
+<div id="ckBox" style="margin-top:4px"></div>
 <div class="bar"><button type="button" class="btn ghost sm" id="ckC">Limpar marcações</button></div>
 </div>
 
@@ -479,7 +477,7 @@ function itemsHTML(){$('#ti tbody').innerHTML=items.map((r,i)=>{const x=itemsEx[
 
 let focus=null,last=null,drawSig='';
 {const para=(x,y,w,h,k,r)=>{const P=[[x,y+h],[x+k,y],[x+k+w,y],[x+w,y+h]];let d='';for(let i=0;i<4;i++){const p0=P[(i+3)%4],p1=P[i],p2=P[(i+1)%4];const u=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);return [dx/L,dy/L]};const a1=u(p1,p0),a2=u(p1,p2);const s1=[p1[0]+a1[0]*r,p1[1]+a1[1]*r],s2=[p1[0]+a2[0]*r,p1[1]+a2[1]*r];d+=(i?'L':'M')+s1[0].toFixed(1)+','+s1[1].toFixed(1)+'Q'+p1[0]+','+p1[1]+' '+s2[0].toFixed(1)+','+s2[1].toFixed(1)}return d+'Z'};
- const G=[[330,40,560,130,90],[150,250,520,130,90]];let h='';for(const [x,y,w,hh,k] of G)for(let i=0;i<3;i++)h+=`<path d="${para(x+i*42,y+i*42,w,hh,k,34)}"/>`;document.getElementById('deco').innerHTML=h}
+ const G=[[330,40,560,130,90],[150,250,520,130,90]];let h='';for(const [x,y,w,hh,k] of G)for(let i=0;i<3;i++)h+=`<path d="${para(x+i*42,y+i*42,w,hh,k,34)}"/>`;document.getElementById('deco').innerHTML=h;window.paraD=para}
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MO=()=>(!RM&&window.Motion&&window.Motion.animate)?window.Motion:null;
 const TW={};
@@ -684,52 +682,65 @@ function mem(r){
  const t=new Date();L.push('','Cálculo elaborado em '+fD({y:t.getFullYear(),m:t.getMonth(),d:t.getDate()})+'.');
  $('#mem').value=(EXR?'EXEMPLO ILUSTRATIVO: substitua pelos dados do contrato.\n\n':'')+L.join('\n');
 }
+const MESX=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const mX=a=>MESX[a%12]+' de '+Math.floor(a/12);
+function ext(v){
+ const U=['zero','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','quatorze','quinze','dezesseis','dezessete','dezoito','dezenove'],
+  D=['','','vinte','trinta','quarenta','cinquenta','sessenta','setenta','oitenta','noventa'],
+  C=['','cento','duzentos','trezentos','quatrocentos','quinhentos','seiscentos','setecentos','oitocentos','novecentos'],
+  G=[['',''],['mil','mil'],['milhão','milhões'],['bilhão','bilhões']];
+ const t3=x=>{if(x===100)return'cem';const p=[],h=Math.floor(x/100),r=x%100;if(h)p.push(C[h]);if(r)p.push(r<20?U[r]:D[Math.floor(r/10)]+(r%10?' e '+U[r%10]:''));return p.join(' e ')};
+ const int=x=>{const ps=[];while(x>0){ps.push(x%1000);x=Math.floor(x/1000)}const o=[];
+  for(let k=ps.length-1;k>=0;k--){const n=ps[k];if(!n)continue;o.push({n,s:k===1&&n===1?'mil':t3(n)+(k?' '+G[k][n===1?0:1]:'')})}
+  return o.map((g,i)=>i===0?g.s:((i===o.length-1&&(g.n<100||g.n%100===0))?' e ':' ')+g.s).join('')};
+ const c=Math.round(Math.abs(v)*100),R=Math.floor(c/100),cv=c%100,p=[];
+ if(R)p.push(int(R)+(R>=1e6&&R%1e6===0?' de':'')+(R===1?' real':' reais'));
+ if(cv)p.push(t3(cv)+(cv===1?' centavo':' centavos'));
+ return p.length?p.join(' e '):'zero real'}
 function apost(r){
  const {app,F=r.fin}=r;if(!app.length){$('#apo').value='Não há reajuste devido para apostilar até '+fD(r.R)+'.';return}
- const L=[];const lastY=app[app.length-1];
- L.push('TERMO DE APOSTILAMENTO Nº ____/____','');
- L.push('CONTRATO: '+fvt('#r_ctr'));L.push('CONTRATADA: '+fvt('#r_emp'));L.push('PROTOCOLO: '+fvt('#r_prot'),'');
- L.push('A Fundação de Apoio à Segurança Pública - FUNDASEG, por sua Diretoria Administrativa e Financeira, com fundamento no art. 136, inciso I, da Lei nº 14.133/2021 e na cláusula de reajuste do contrato, e considerando a decisão do Diretor-Presidente constante do protocolo acima, registra por apostila o reajuste de preços do contrato, nos seguintes termos:','');
- L.push(`1. Índice: ${fonteTxt(r.k)}. Data-base: ${fD(r.D0)} (${critTxt(r)}).`);
- L.push('2. Reajuste concedido:');
- app.forEach((y,j)=>L.push(`   ${y.c}º ciclo: índice de ${mL(y.s)} a ${mL(y.s+11)}, variação acumulada de ${fP(y.pct,4)}%, com efeitos a partir de ${fD(fromN(F.E[j]))}.`));
- if(r.md==='itens'){L.push(`3. Os preços unitários passam a ser os seguintes, a partir de ${fD(fromN(F.E[F.E.length-1]))}:`);IT().forEach((it,i)=>{if(usado(it))L.push(`   ${it.d||'Item '+(i+1)}: de ${fU(r.P[0][i],r.dec)} para ${fU(r.P[r.P.length-1][i],r.dec)}.`)})}
- else L.push(`3. O valor ${r.nat} passa de ${fR(r.M[0])} para ${fR(lastY.after)}, a partir de ${fD(fromN(F.E[F.E.length-1]))}.`);
- if(F.ok){L.push(`4. O valor mensal estimado passa de ${fR(r.pago)} para ${fR(lastY.after)}`+(F.glob!==undefined?` e o valor global do contrato passa de ${fR(F.glob0)} para ${fR(F.glob)}.`:'.'));
-  if(F.retro>0)L.push(`5. As diferenças do período anterior a esta apostila, estimadas em ${fR(F.retro)}, serão pagas conforme decidido nos autos, mediante nota fiscal complementar por competência.`);}
- L.push(`${F.ok&&F.retro>0?'6':'5'}. A despesa correrá à conta da dotação orçamentária ________, Nota de Empenho nº ______${F.ok?', complementada em '+fR(F.emp)+' no exercício de '+F.ano:''}.`);
- L.push(`${F.ok&&F.retro>0?'7':'6'}. Permanecem inalteradas as demais cláusulas do contrato.`,'');
- L.push('Curitiba, ____ de ______________ de ______.','','','______________________________________','Diretor(a) Administrativo(a) e Financeiro(a)');
- $('#apo').value=(EXR?'EXEMPLO ILUSTRATIVO: substitua pelos dados do contrato.\n\n':'')+L.join('\n');
+ const L=[],last=app[app.length-1],ix=S[r.k];
+ const ctr=(fv('#r_ctr')||'').replace(/^\s*contrato\s*(n\.?\s*[º°o]\.?\s*)?/i,'').replace(/\s*[-–]\s*GMS\s*$/i,'').trim()||'XXXX/202X';
+ const prot=(fv('#r_prot')||'').trim()||'XXXXXXXXXX';
+ const nome=ix.fonte==='manual'?'ÍNDICE':ix.nome+(ix.org?'/'+ix.org:'');
+ const nm=r.INI&&r.FIM?Math.round((dN(r.FIM)+1-dN(r.INI))/30.4375):null,per=nm?nm+' meses':'XXX ANOS/MESES';
+ const vx=x=>fR(x)+' ('+ext(x)+')',XX='R$XXXXXX (XXXXXX)';
+ L.push('TERMO DE APOSTILAMENTO Nº XX/202X','');
+ L.push('A FUNDAÇÃO DE APOIO À SEGURANÇA PÚBLICA – FUNDASEG, fundação pública com personalidade jurídica de direito privado, com sede na Rua Coronel Dulcídio, nº 800, Bairro Batel, no município de Curitiba, Estado do Paraná, inscrita no CNPJ sob o nº 60.947.575/0001-48, neste ato representada por:','');
+ L.push('I – seu Diretor-Presidente, Sr. Renan Barbosa Lopes Ferreira, nomeado pelo Decreto nº 9.437/2025;','OU','II – seu Diretor XXXXX, Sr. XXXXXXX, no uso das atribuições que lhe foram delegadas pelo art. XX, inciso XXX, da Resolução/Instrumento nº XXXX/ano,','');
+ L.push(`doravante denominada CONTRATANTE, considerando os documentos constantes no protocolo nº ${prot}, resolve APROVAR o Xº Termo de Apostilamento ao Contrato nº ${ctr}–GMS, firmado com a CONTRATADA, relativo à contratação de COMPLETAR DE ACORDO COM O OBJETO, mediante as cláusulas e condições a seguir estabelecidas:`,'');
+ L.push('CLÁUSULA PRIMEIRA – DO OBJETO');
+ const ind=app.map(y=>`${fP(y.pct,4)}% do ${nome}, apurado no período de ${mX(y.s)} a ${mX(y.s+11)}`);
+ L.push(`1.1. O objeto do presente instrumento é a concessão de reajuste, conforme previsto na Cláusula XXXXX do contrato, com base no índice de ${ind.join('; e no índice de ')}.`,'');
+ L.push('CLÁUSULA SEGUNDA – DO FUNDAMENTO LEGAL','2.1. O presente Termo de Apostilamento fundamenta-se no art. 136 da Lei Federal nº 14.133/2021, que autoriza o apostilamento para registro de alterações que não caracterizam alteração contratual.','');
+ L.push('CLÁUSULA TERCEIRA – DO VALOR CONTRATUAL');
+ const ok=F.ok&&F.glob!==undefined,a0=r2(r.pago*12),a1=r2(last.after*12);
+ L.push(`3.1. O valor atual anual estimado da contratação é de ${ok?vx(a0):XX}, perfazendo o montante para o período de ${per}, de ${ok?vx(F.glob0):XX}.`);
+ L.push(`3.2. O reajuste resulta no valor anual de ${ok?vx(r2(a1-a0)):XX}, perfazendo o montante para o período de ${per}, de ${ok?vx(r2(F.glob-F.glob0)):XX}.`);
+ L.push(`3.3 Com o reajuste, o valor anual estimado da contratação passa a ser de ${ok?vx(a1):XX}, totalizando, para o período de ${per}, o montante de ${ok?vx(F.glob):XX}.`,'');
+ L.push('Quadro Demonstrativo:','Item | Especificação | Unidade | Qtd. | Valor Unitário | Valor Total');
+ const rows=aj=>{if(r.md==='itens'){const P=r.P[aj?r.P.length-1:0];return IT().map((it,i)=>usado(it)?`${i+1} | ${it.d||'OBJETO'} | XX | ${fP(it.q||0,0)} | ${fU(P[i],r.dec)} | ${fR(r2((it.q||0)*P[i]))}`:null).filter(Boolean)}
+  const m=aj?last.after:r.pago;return r.nat==='mensal'?[`1 | COMPLETAR DE ACORDO COM O OBJETO | mês | 12 | ${fR(m)} | ${fR(r2(m*12))}`]:['1 | OBJETO | XX | XX | R$ XXX,XX | R$ XXXXX']};
+ L.push('Preço Anterior',...rows(false),'Preço Reajustado',...rows(true),'');
+ L.push('CLÁUSULA QUARTA – DA DOTAÇÃO ORÇAMENTÁRIA','4.1. As despesas decorrentes do presente Termo de Apostilamento correrão à conta de recursos específicos consignados no orçamento da FUNDASEG, conforme a seguinte dotação orçamentária:','I – Gestão/Unidade: XXXXXXX;','II – Fonte de Recursos: XXXXXXX;','III – Programa de Trabalho: XXXXXXX;','IV – Elemento de Despesa: XXXXXXX;','V – Subelemento de Despesa (se houver): XXXXXXX;','VI – Nota(s) de Empenho: XXXXXXX.','');
+ L.push('CLÁUSULA QUINTA – DA RATIFICAÇÃO','5.1. Permanecem ratificadas todas as demais cláusulas e condições do contrato que não tenham sido expressamente alteradas pelo presente Termo de Apostilamento.','');
+ L.push('Curitiba, ___ de __________ de 202X.','','Renan Barbosa Lopes Ferreira','Diretor-Presidente','Fundação de Apoio à Segurança Pública – FUNDASEG','OU','Nome do Diretor Delegado','Diretor-xxxxxxxxxxx','Resolução/Instrumento nº xxxx/ano','Fundação de Apoio à Segurança Pública – FUNDASEG');
+ const av=[];if(EXR)av.push('EXEMPLO ILUSTRATIVO: substitua pelos dados do contrato.');
+ if(app.length>1)av.push('ATENÇÃO: esta apostila reúne '+app.length+' ciclos e a Cláusula Primeira foi adaptada ao modelo padronizado. Com a adaptação, a minuta deve ser submetida à DJU (Informação nº 004/2026-DJU, item 4).');
+ $('#apo').value=(av.length?av.join('\n')+'\n\n':'')+L.join('\n');
 }
 
 /* checklist */
-const CK=[['Capa do protocolo'],
-['Pedido da contratada'],
-['Comprovação dos poderes do signatário do pedido'],
-['Comprovação do índice e da data-base'],
-['Cópia do contrato, com a cláusula de reajuste'],
-['Portaria de designação do gestor e do fiscal'],
-['Manifestação do fiscal e do gestor'],
-['Informação da Coordenadoria de Contratos'],
-['Despacho da DAF que designa o responsável pela memória de cálculo'],
-['Memória de cálculo'],
-['Apuração das diferenças por competência'],
-['Regularidade fiscal e manutenção das condições de habilitação'],
-['Complementação da garantia contratual'],
-['Parecer da DJU'],
-['Disponibilidade orçamentária e empenho complementar'],
-['Decisão do Diretor-Presidente'],
-['Termo de apostilamento'],
-['Registro no GMS, publicação e comunicação à contratada']];
-let CKS={};try{CKS=JSON.parse(localStorage.getItem('reaj-ck')||'{}')||{}}catch(e){CKS={}}
-function ckHTML(a,b){return CK.slice(a,b).map((c,i)=>{const n=a+i;return `<li><label><input type="checkbox" data-ck="${n}"${CKS[n]?' checked':''}><span><b>${n+1}. ${esc(c[0])}</b></span></label></li>`}).join('')}
-function ckRender(){$('#ck1').innerHTML=ckHTML(0,9);$('#ck2').innerHTML=ckHTML(9,18);ckCount()}
-function ckCount(){const n=Object.values(CKS).filter(Boolean).length;$('#ckS').textContent=n+' de 18';$('#ckBar').style.width=(n/18*100)+'%'}
-document.addEventListener('change',e=>{const n=e.target.dataset&&e.target.dataset.ck;if(n===undefined)return;CKS[n]=e.target.checked;try{localStorage.setItem('reaj-ck',JSON.stringify(CKS))}catch(x){}ckCount()});
+const CK=[["Documentos de instrução", ["Cópia da solicitação de reajuste apresentada pela contratada", "Parecer técnico sobre a viabilidade do apostilamento, assinado pelo fiscal e pelo gestor", "Verificação, pelo fiscal e pelo gestor, de que o prazo entre a proposta e o adimplemento não decorreu de culpa da contratada, com o relatório de avaliação dos IMR dos meses correspondentes", "Extrato de publicação da portaria de fiscalização e gestão contratual", "Quadro resumo financeiro do contrato, assinado pelo fiscal e pelo gestor", "Aviso DOS/SEAP", "Resumo financeiro com o(s) período(s) e o(s) valor(es) a reajustar, assinado pelo responsável", "Tabela da memória de cálculo, assinada pelo responsável", "Cópia do edital de licitação publicado", "Cópia da proposta apresentada pela empresa", "Cópia da planilha orçamentária do processo licitatório", "Cópia do contrato formalizado", "Publicações: extrato do contrato no Diário Oficial, extrato no GMS e comprovantes de publicação do contrato e dos aditivos anteriores no PNCP", "Cópia da apólice de garantia de execução do contrato, com a Guia de Recolhimento de Caução (GRC)", "Cópia dos termos aditivos e termos de apostilamento, se houver", "Relatório de saldo financeiro do contrato (saldo contratual x adimplidos)", "Declaração da quantidade de termos aditivos e termos de apostilamento", "Cópia do decreto de nomeação do Diretor-Presidente", "Cópia do instrumento de delegação de competências, se houver", "Cópia do parecer da Diretoria Jurídica", "Minuta de termo de apostilamento", "Convocação da contratada"]], ["Habilitação, regularidade fiscal e trabalhista", ["Certidão de regularidade com a Fazenda Federal, inclusive quanto aos débitos e às contribuições previdenciárias", "Certidão de regularidade com a Fazenda Estadual do Paraná", "Certidão de regularidade com a Fazenda do estado de origem, quando sediada em outro estado", "Certidão de regularidade com a Fazenda Municipal", "Certidão de regularidade perante a Justiça do Trabalho", "Certificado de regularidade com o FGTS", "Certidão de falência e concordata", "Certificado de Regularidade Fiscal (GMS)", "Prova de inscrição ativa no CNPJ", "Cadastro atualizado da empresa no GMS da SEAP"]], ["Documentos orçamentários e financeiros", ["Informação do setor competente indicando a dotação orçamentária e a previsão de recursos para o exercício em curso, conforme o cronograma físico-financeiro", "Quadro de Detalhamento da Despesa (QDD) ou documento equivalente", "Declaração de Adequação da Despesa e de Regularidade do Pedido (DAD)", "Ato de autorização para a realização da despesa", "Cópia da nota de empenho, após a autorização"]], ["Consultas prévias obrigatórias", ["Consulta à relação de empresas suspensas ou impedidas de contratar (GMS)", "Consulta ao TCU (certidão que inclui TCU, CNJ, CEIS e CNEP)", "Consulta ao TCE-PR", "Consulta ao SICAF", "Consulta ao CADIN/SEFA do Paraná"]], ["Atualizações obrigatórias pela contratada ou pelo setor competente", ["Certidões de regularidade fiscal em plena validade (FGTS, conjunta federal, estadual, municipal e trabalhista)", "Certidão de falência e concordata", "Cadastro atualizado da empresa no GMS da SEAP", "Endosso do seguro-garantia validado, abrangendo o novo valor contratual", "Validação do seguro recebido junto ao emissor", "Conferência do seguro-garantia junto à SUSEP", "Guia de Recolhimento de Caução (GRC)"]], ["Lançamentos obrigatórios", ["Lançamento na planilha de controle principal do Setor de Contratos", "Lançamento do apostilamento no sistema GMS", "Relatório de pendências do contrato (GMS)", "Informe ao fiscal e ao gestor sobre a anotação realizada", "Informe às unidades de controle interno, considerando as atualizações junto aos órgãos de controle", "Arquivamento no drive ou pasta específica: cópia do termo, registro no GMS, publicação se houver, informações orçamentárias, empenho e apólice de garantia atualizada"]]];
+let CKS={};try{CKS=JSON.parse(localStorage.getItem('reaj-ck2')||'{}')||{}}catch(e){CKS={}}
+const CKN=CK.reduce((t,x)=>t+x[1].length,0);
+function ckHTML(){let n=0;return CK.map(([t,it])=>`<h3 class="cks">${esc(t)}</h3><ol class="ck ckg">`+it.map(c=>{const i=n++;return `<li><label><input type="checkbox" data-ck="${i}"${CKS[i]?' checked':''}><span><b>${i+1}. ${esc(c)}</b></span></label></li>`}).join('')+'</ol>').join('')}
+function ckRender(){$('#ckBox').innerHTML=ckHTML();ckCount()}
+function ckCount(){const n=Object.values(CKS).filter(Boolean).length;$('#ckS').textContent=n+' de '+CKN;$('#ckBar').style.width=(n/CKN*100)+'%'}
+document.addEventListener('change',e=>{const n=e.target.dataset&&e.target.dataset.ck;if(n===undefined)return;CKS[n]=e.target.checked;try{localStorage.setItem('reaj-ck2',JSON.stringify(CKS))}catch(x){}ckCount()});
 document.addEventListener('click',e=>{const t=e.target.closest('.tip');document.querySelectorAll('.tip.on').forEach(x=>{if(x!==t)x.classList.remove('on')});if(t){e.preventDefault();t.classList.toggle('on')}});
 $('#goItens').addEventListener('click',()=>{const p=$('#itensPanel');p.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});const f=p.querySelector('input');if(f)f.focus({preventScroll:true})});
-$('#ckC').addEventListener('click',()=>{CKS={};try{localStorage.removeItem('reaj-ck')}catch(x){}ckRender()});
+$('#ckC').addEventListener('click',()=>{CKS={};try{localStorage.removeItem('reaj-ck2')}catch(x){}ckRender()});
 ckRender();
 
 async function copy(id,msg){const ta=$(id);try{await navigator.clipboard.writeText(ta.value);$(msg).textContent='Copiado.'}catch(e){ta.removeAttribute('readonly');ta.select();ta.setAttribute('readonly','');$(msg).textContent='Texto selecionado. Copiar com Ctrl+C ou Cmd+C.'}}
@@ -836,18 +847,6 @@ $('#lnkB').addEventListener('click',async()=>{const u=location.href.split('#')[0
  catch(e){const t=$('#lnkT');t.value=u;t.hidden=false;t.select();$('#lnkM').textContent='Copiar o link abaixo (Ctrl+C ou Cmd+C).'}});
 carregar();
 render();idxRows();setTimeout(()=>online(false),400);
-/* resumo animado no cabeçalho: percorre os resultados do cálculo atual */
-(function(){const F=$('#feed');if(!F)return;let i=0;const T=id=>{const e=$(id);return e?e.textContent.trim():''};const ok=v=>v&&v!=='-';
-function msgs(){const L=[],sel=$('#r_ind'),nm=sel&&sel.selectedOptions[0]?sel.selectedOptions[0].textContent:'';
- if(nm)L.push(['Índice',nm,T('#indS')]);
- if(ok(T('#k2')))L.push(['Ciclo','Variação de '+T('#k2'),T('#k2s')]);
- if(ok(T('#k1')))L.push(['Valor',T('#k1l').replace(/\s*\(.*\)/,'')+': '+T('#k1'),T('#k1s')]);
- if(ok(T('#f1')))L.push(['Retroativo','Retroativo de '+T('#f1'),T('#f1s')]);
- if(ok(T('#k3')))L.push(['Próximo','Próximo reajuste em '+T('#k3'),T('#k3s')]);return L}
-function show(){const L=msgs();if(!L.length){F.hidden=true;return}F.hidden=false;const m=L[i%L.length];i++;
- F.innerHTML=`<div class="fi"><svg viewBox="0 0 24 24"><path d="M8 5h12l-4 14H4z"/></svg><div style="flex:1"><div class="ft"><b>${esc(m[1])}</b></div><div class="fs">${esc(m[2])}</div></div></div>`}
- if(RM){setTimeout(()=>{i=2;show()},1200);setInterval(()=>{if(!document.hidden)show()},8000);return}
- setTimeout(()=>{show();setInterval(()=>{if(!document.hidden&&matchMedia('(min-width:1000px)').matches)show()},4500)},1200)})();
 moveInd();movePill();
 try{document.fonts.ready.then(()=>{moveInd();movePill()})}catch(e){}
 try{const M=MO();if(M){const st=M.stagger;
@@ -857,6 +856,17 @@ try{const M=MO();if(M){const st=M.stagger;
  M.animate('#tab-r .kpi',{opacity:[0,1],transform:['translateY(12px)','translateY(0)']},{delay:st(.06,{startDelay:.35}),duration:.55,ease:[.2,.8,.2,1]});
  M.animate('#fr fieldset',{opacity:[0,1],transform:['translateX(-10px)','translateX(0)']},{delay:st(.05,{startDelay:.3}),duration:.5,ease:[.2,.8,.2,1]});
  M.animate('#tl .dot',{transform:['scale(0)','scale(1)']},{delay:st(.08,{startDelay:.8}),duration:.45,ease:[.3,1.5,.5,1]});
+}}catch(e){}
+/* rolagem: barra de progresso, timbrado que se desenha na lateral e painéis que entram ao aparecer */
+try{const M=MO();if(M&&M.scroll&&M.inView&&window.paraD){
+ let h='';for(let i=0;i<6;i++)h+=`<path d="${paraD(60+(i%2)*70,30+i*160,300,128,88,30)}"/>`;$('#trilhoG').innerHTML=h;
+ const tp=[...document.querySelectorAll('#trilhoG path')].map(e=>{const L=e.getTotalLength();e.style.strokeDasharray=L;e.style.strokeDashoffset=L;return [e,L]});
+ const g=$('#trilhoG'),pb=$('#prog'),n=tp.length;
+ M.scroll(pr=>{pb.style.transform=`scaleX(${pr})`;g.style.transform=`translateY(${-pr*140}px)`;
+  tp.forEach(([e,L],i)=>{const a=i/n*.85,f=Math.min(1,Math.max(0,(pr-a)/.3));e.style.strokeDashoffset=L*(1-f)})});
+ document.querySelectorAll('#tab-r .panel.sect, #tab-r .two>.panel').forEach(el=>{const r=el.getBoundingClientRect();if(!r.height||r.top<innerHeight*.9)return;
+  el.style.opacity=0;el.style.transform='translateY(28px)';
+  M.inView(el,()=>{M.animate(el,{opacity:[0,1],transform:['translateY(28px)','translateY(0)']},{duration:.7,ease:[.2,.8,.2,1]})},{margin:'0px 0px -12% 0px'})})
 }}catch(e){}
 const io=new IntersectionObserver(es=>{for(const e of es)$('#mini').classList.toggle('off',e.isIntersecting)});io.observe($('#k1'));
 }
