@@ -206,7 +206,8 @@ footer svg{height:16px;width:auto}
 <div id="boxValor"><div class="row2"><div><label for="r_val">Valor a reajustar (R$)</label><input id="r_val" inputmode="decimal" placeholder="10.000,00" data-ex="10.000,00"></div><div><label for="r_nat">Esse valor é</label><select id="r_nat"><option>mensal</option><option>anual</option><option>unitário</option><option>do saldo a executar</option><option>global do contrato</option></select></div></div></div>
 <div id="boxItens" hidden><div class="hint" style="margin-top:8px">Preencha a tabela "Itens do contrato", abaixo do resultado.</div>
 <div class="row2"><div><label for="r_dec">Casas decimais do preço</label><select id="r_dec"><option value="2">2 casas</option><option value="4">4 casas</option></select></div><div><label for="r_arr">Arredondamento</label><select id="r_arr"><option value="ciclo">A cada ciclo</option><option value="acum">Fator acumulado, uma vez</option></select></div></div></div>
-<label for="r_ja">Os preços informados já incluem</label><select id="r_ja"><option value="0">nenhum reajuste (preço da data-base)</option></select>
+<label for="r_ja">Os preços informados estão no nível de</label><select id="r_ja"><option value="0">preço da data-base (nenhum reajuste)</option></select>
+<div class="hint">Em adesão a ata, o preço assinado pode já incluir ciclos de reajuste da ata, mesmo sem apostila neste contrato. Compare com a tabela de preços por vigência do órgão gerenciador.</div>
 <label for="r_pago">Valor mensal faturado hoje (R$, opcional)</label><input id="r_pago" inputmode="decimal" placeholder="igual ao valor informado">
 <div class="hint">Use quando o contrato foi assinado com preços arredondados ou diferentes dos da tabela.</div>
 </fieldset>
@@ -500,7 +501,7 @@ function calc(){
   cyc.push({c,A,due,s,ms:x.ms,miss:x.miss,pct,src,key,partial:x.miss&&x.miss<12?r4((x.f-1)*100):null});if(!due)break}
  const nDue=cyc.filter(y=>y.due).length;
  const sel=$('#r_ja');const ja=Math.min((JA_PEND!==null?JA_PEND:+sel.value)||0,nDue);JA_PEND=null;
- sel.innerHTML='<option value="0">nenhum reajuste (preço da data-base)</option>'+cyc.filter(y=>y.due).map(y=>`<option value="${y.c}">reajustes até o ${y.c}º ciclo (${fD(y.A)})</option>`).join('');sel.value=String(ja);
+ sel.innerHTML='<option value="0">preço da data-base (nenhum reajuste)</option>'+cyc.filter(y=>y.due).map(y=>`<option value="${y.c}">${y.c}º ciclo já aplicado (${fD(y.A)})</option>`).join('');sel.value=String(ja);
  const app=[];let blocked=false;
  for(const y of cyc){if(!y.due)continue;if(y.c<=ja){y.st='já aplicado';continue}if(blocked||y.pct===null){blocked=true;y.st='índices pendentes';continue}y.eff=(y.pct<0&&!neg)?0:y.pct;y.st='devido';app.push(y)}
  /* valores por etapa */
@@ -598,7 +599,7 @@ function render(){
   if(t.length)al.push(`<div class="ok">Acumulado correto deste ciclo: ${fP(C.pct,4)}% (${mL(C.s)} a ${mL(C.s+11)}). Janelas vizinhas, que não devem ser usadas: ${t.join('; ')}.</div>`)}
  if(C.pct===null)al.push(`<div class="alert">Faltam índices neste ciclo. ${S[k].fonte==='manual'?'Digite os meses, os números-índice ou o acumulado.':'O mês ainda não foi divulgado ou não foi carregado. Informe I0 e I, o acumulado publicado ou digite os valores.'}</div>`);
  if(C.pct!==null&&C.pct<0)al.push(`<div class="alert">Variação negativa no ciclo. ${r.neg?'O valor foi reduzido.':'O valor foi mantido.'} Verifique o que a cláusula prevê.</div>`);
- if(r.nDue>1&&r.ja===0&&!r.vencidos.length)al.push(`<div class="alert">Há ${r.nDue} ciclos devidos. Se o preço informado já foi reajustado, indique em "Os preços informados já incluem".</div>`);
+ if(r.nDue>1&&r.ja===0&&!r.vencidos.length)al.push(`<div class="alert">Há ${r.nDue} ciclos devidos. Se o preço informado já foi reajustado, indique em "Os preços informados estão no nível de".</div>`);
  if(r.md==='itens'&&r.dec===4)al.push(`<div class="note">Preços com 4 casas e arredondamento ${r.arr==='ciclo'?'a cada ciclo':'pelo fator acumulado'}. Registre o método na memória; o faturamento arredonda o total a 2 casas.</div>`);
  $('#alerts').innerHTML=al.join('');
  $('#chtT').textContent=C.pct!==null?`${S[k].nome} acumulou ${fP(C.pct,4)}% no ${C.c}º ciclo`:`${S[k].nome}: ${C.c}º ciclo em apuração`;
