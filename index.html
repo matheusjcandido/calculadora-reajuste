@@ -57,6 +57,12 @@ fieldset:first-child{border-top:0;margin-top:0;padding-top:0}
 legend{font:600 16px var(--tit);color:var(--ink);padding:0}
 legend{float:left;width:100%;margin-bottom:6px}legend+*{clear:left}
 label{display:block;font:500 14px var(--tit);margin:12px 0 5px;color:var(--ink)}
+.tip{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:6px;padding:0;border-radius:50%;border:1px solid var(--line2);background:var(--panel);color:var(--mute);font:600 12px/1 var(--tit);cursor:help;vertical-align:1px}
+.tip:hover,.tip.on{border-color:var(--azul);color:var(--azul)}
+label:has(>.tip),legend:has(>.tip),h2:has(>.tip),h3:has(>.tip){position:relative}
+.tip::after{content:attr(data-tip);position:absolute;left:0;right:0;top:calc(100% + 6px);max-width:340px;background:#1E293B;color:#fff;font:400 14px/1.45 var(--txt);text-align:left;padding:8px 11px;border-radius:6px;visibility:hidden;z-index:30;pointer-events:none;white-space:normal}
+.tip:hover::after,.tip:focus-visible::after,.tip.on::after{visibility:visible}
+.formula{font:500 15px var(--txt);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;display:inline-block;margin:2px 0 4px;font-variant-numeric:tabular-nums}
 .hint{font-size:15px;color:var(--mute);font-weight:400;margin-top:4px;line-height:1.4}
 input,select,textarea{font:17px var(--txt);color:var(--ink);background:var(--field);border:1px solid var(--line2);border-radius:6px;padding:9px 11px;width:100%}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--azul);outline-offset:-1px;border-color:var(--azul)}
@@ -186,38 +192,33 @@ footer svg{height:16px;width:auto}
 </fieldset>
 
 <fieldset><legend>Data-base</legend>
-<label for="r_orc">Data do orçamento estimado</label><input type="date" id="r_orc" data-ex="1" value="2025-06-16"><div class="hint">Data-base do reajuste (Lei 14.133/2021, art. 25, § 7º, e art. 92, § 3º).</div>
+<label for="r_orc">Data do orçamento estimado<button type="button" class="tip" aria-label="Data-base do reajuste (Lei 14.133/2021, art. 25, § 7º, e art. 92, § 3º)." data-tip="Data-base do reajuste (Lei 14.133/2021, art. 25, § 7º, e art. 92, § 3º).">?</button></label><input type="date" id="r_orc" data-ex="1" value="2025-06-16">
 </fieldset>
 
 <fieldset><legend>Índice</legend>
 <label for="r_ind">Índice previsto no contrato</label><select id="r_ind"></select><div class="hint" id="indS"></div>
-<label for="r_conv">Meses do índice</label>
+<label for="r_conv">Meses do índice<button type="button" class="tip" aria-label="No padrão, I0 é o número-índice do mês anterior à data-base e I, o do mês anterior ao aniversário." data-tip="No padrão, I0 é o número-índice do mês anterior à data-base e I, o do mês anterior ao aniversário.">?</button></label>
 <select id="r_conv"><option value="A">Do mês da data-base ao mês anterior ao aniversário (padrão)</option><option value="B">Do mês seguinte à data-base ao mês do aniversário</option></select>
-<div class="hint">No padrão, I0 é o número-índice do mês anterior à data-base e I, o do mês anterior ao aniversário.</div>
 <label class="chk"><input type="checkbox" id="r_neg" checked> Aplicar variação negativa, se houver</label>
 </fieldset>
 
 <fieldset><legend>Valor</legend>
 <div class="seg" role="radiogroup" aria-label="Forma do cálculo"><span class="pill" id="segPill"></span><label><input type="radio" name="r_modo" value="valor" checked>Valor único</label><label><input type="radio" name="r_modo" value="itens">Por item</label></div>
 <div id="boxValor"><div class="row2"><div><label for="r_val">Valor a reajustar (R$)</label><input id="r_val" inputmode="decimal" placeholder="10.000,00" data-ex="10.000,00"></div><div><label for="r_nat">Esse valor é</label><select id="r_nat"><option>mensal</option><option>anual</option><option>unitário</option><option>do saldo a executar</option><option>global do contrato</option></select></div></div></div>
-<div id="boxItens" hidden><div class="hint" style="margin-top:8px">Informar os itens na tabela "Itens do contrato", abaixo dos resultados.</div>
+<div id="boxItens" hidden><button type="button" class="btn ghost sm" id="goItens" style="margin-top:10px">Ir para a tabela de itens</button>
 <div class="row2"><div><label for="r_dec">Casas decimais do preço</label><select id="r_dec"><option value="2">2 casas</option><option value="4">4 casas</option></select></div><div><label for="r_arr">Arredondamento</label><select id="r_arr"><option value="ciclo">A cada ciclo</option><option value="acum">Fator acumulado, uma vez</option></select></div></div></div>
-<label for="r_ja">Os preços informados estão no nível de</label><select id="r_ja"><option value="0">preço da data-base (nenhum reajuste)</option></select>
-<div class="hint">Em adesão a ata de registro de preços, verificar na tabela de preços do órgão gerenciador quantos ciclos de reajuste o preço contratado já contempla.</div>
-<label for="r_pago">Valor mensal faturado hoje (R$, opcional)</label><input id="r_pago" inputmode="decimal" placeholder="igual ao valor informado">
-<div class="hint">Preencher somente se o valor faturado for diferente da soma dos itens, por exemplo quando o contrato arredondou os preços.</div>
+<label for="r_ja">Os preços informados estão no nível de<button type="button" class="tip" aria-label="Em adesão a ata de registro de preços, verificar na tabela de preços do órgão gerenciador quantos ciclos de reajuste o preço contratado já contempla." data-tip="Em adesão a ata de registro de preços, verificar na tabela de preços do órgão gerenciador quantos ciclos de reajuste o preço contratado já contempla.">?</button></label><select id="r_ja"><option value="0">preço da data-base (nenhum reajuste)</option></select>
+<label for="r_pago">Valor mensal faturado hoje (R$, opcional)<button type="button" class="tip" aria-label="Preencher somente se o valor faturado for diferente da soma dos itens, por exemplo quando o contrato arredondou os preços." data-tip="Preencher somente se o valor faturado for diferente da soma dos itens, por exemplo quando o contrato arredondou os preços.">?</button></label><input id="r_pago" inputmode="decimal" placeholder="igual ao valor informado">
 </fieldset>
 
-<fieldset><legend>Datas do cálculo</legend>
+<fieldset><legend>Datas do cálculo<button type="button" class="tip" aria-label="O retroativo é apurado do início dos efeitos financeiros até o dia anterior à assinatura da apostila." data-tip="O retroativo é apurado do início dos efeitos financeiros até o dia anterior à assinatura da apostila.">?</button></legend>
 <div class="row2"><div><label for="r_ref">Calcular até</label><input type="date" id="r_ref"></div><div><label for="r_apo">Apostila prevista</label><input type="date" id="r_apo"></div></div>
-<div class="hint">O retroativo é apurado do início dos efeitos financeiros até o dia anterior à assinatura da apostila.</div>
 <label for="r_venc">Ciclo vencido antes da assinatura</label>
 <select id="r_venc"><option value="prox">Efeitos só no aniversário seguinte (assinado sem ressalva)</option><option value="ini">Efeitos desde o início da vigência (com ressalva)</option></select>
 </fieldset>
-<fieldset><legend>Link do cálculo</legend>
+<fieldset><legend>Link do cálculo<button type="button" class="tip" aria-label="Os dados preenchidos ficam no endereço do link e não são armazenados pela página." data-tip="Os dados preenchidos ficam no endereço do link e não são armazenados pela página.">?</button></legend>
 <div class="bar" style="margin-top:0"><button type="button" class="btn ghost sm" id="lnkB">Copiar link deste cálculo</button><span class="hint" id="lnkM" style="margin:0"></span></div>
 <input id="lnkT" readonly hidden aria-label="Link deste cálculo" style="margin-top:8px">
-<div class="hint">Os dados preenchidos ficam no endereço do link e não são armazenados pela página.</div>
 </fieldset>
 </form>
 
@@ -260,8 +261,7 @@ footer svg{height:16px;width:auto}
 </div>
 
 <div class="panel sect" id="itensPanel" hidden>
-<h2>Itens do contrato</h2>
-<div class="hint">Informar a quantidade mensal estimada e o preço unitário vigente de cada item. A apostila deve registrar os preços unitários reajustados.</div>
+<h2>Itens do contrato<button type="button" class="tip" aria-label="Informar a quantidade mensal estimada e o preço unitário vigente de cada item. A apostila deve registrar os preços unitários reajustados." data-tip="Informar a quantidade mensal estimada e o preço unitário vigente de cada item. A apostila deve registrar os preços unitários reajustados.">?</button></h2>
 <div class="scroll"><table id="ti"><thead><tr><th>Item</th><th class="n">Qtd/mês</th><th class="n">Preço atual</th><th class="n">Preço reajustado</th><th class="n">Mensal atual</th><th class="n">Mensal reajustado</th><th></th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
 <div class="bar"><button type="button" class="btn ghost sm" id="i_add">Adicionar item</button></div>
 </div>
@@ -271,8 +271,8 @@ footer svg{height:16px;width:auto}
 <h2 id="mT">Índices do ciclo</h2>
 <div class="hint" id="mS"></div>
 <div class="scroll"><table id="tm"><thead><tr><th>Mês</th><th class="n">Variação (%)</th><th>Fonte</th></tr></thead><tbody></tbody></table></div>
-<h3>Números-índice (opcional)</h3>
-<div class="hint">Informados I0 e I, a variação é calculada por (I - I0) / I0, conforme as séries oficiais do IBGE, do Ipea e da FGV.</div>
+<h3>Números-índice (opcional)<button type="button" class="tip" aria-label="Números-índice das séries oficiais do IBGE, do Ipea e da FGV." data-tip="Números-índice das séries oficiais do IBGE, do Ipea e da FGV.">?</button></h3>
+<div class="formula">variação = (I − I0) ÷ I0</div>
 <div class="row2"><div><label for="ni0" id="ni0l">I0</label><input id="ni0" inputmode="decimal" placeholder="ex.: 7.331,98"></div><div><label for="ni1" id="ni1l">I</label><input id="ni1" inputmode="decimal" placeholder="ex.: 7.657,73"></div></div>
 <label for="acu">Acumulado de 12 meses publicado (%, opcional)</label><input id="acu" inputmode="decimal" placeholder="ex.: 4,4491">
 </div>
@@ -715,6 +715,8 @@ function ckHTML(a,b){return CK.slice(a,b).map((c,i)=>{const n=a+i;return `<li><l
 function ckRender(){$('#ck1').innerHTML=ckHTML(0,9);$('#ck2').innerHTML=ckHTML(9,18);ckCount()}
 function ckCount(){const n=Object.values(CKS).filter(Boolean).length;$('#ckS').textContent=n+' de 18';$('#ckBar').style.width=(n/18*100)+'%'}
 document.addEventListener('change',e=>{const n=e.target.dataset&&e.target.dataset.ck;if(n===undefined)return;CKS[n]=e.target.checked;try{localStorage.setItem('reaj-ck',JSON.stringify(CKS))}catch(x){}ckCount()});
+document.addEventListener('click',e=>{const t=e.target.closest('.tip');document.querySelectorAll('.tip.on').forEach(x=>{if(x!==t)x.classList.remove('on')});if(t){e.preventDefault();t.classList.toggle('on')}});
+$('#goItens').addEventListener('click',()=>{const p=$('#itensPanel');p.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});const f=p.querySelector('input');if(f)f.focus({preventScroll:true})});
 $('#ckC').addEventListener('click',()=>{CKS={};try{localStorage.removeItem('reaj-ck')}catch(x){}ckRender()});
 ckRender();
 
