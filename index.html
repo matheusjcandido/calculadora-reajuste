@@ -7,20 +7,20 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400..700&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: ferramenta institucional da Fundaseg para gestores e fiscais
    IDEA o timbrado da Fundaseg: faixa azul-noite, logotipo, paralelogramos arredondados em traço fino
    PICTURE o resultado vivo: valor reajustado, degraus do índice e a linha do tempo da data-base ao aniversário
    COLOUR papel #F4F6FB, tinta #1E293B, azul-marca #23468F, azul #045CB4, lavanda #9CACEC, dourado #C8961E para atenção
-   TYPE Lexend (títulos e números) + Alegreya Sans (texto), as fontes do site fundaseg.com.br
+   TYPE Source Sans 3 em toda a página; cores chapadas, sem gradientes
    LAYOUT faixa azul com logo e abas; abaixo, entradas à esquerda e resultado à direita; celular: resultado, entradas */
 :root{color-scheme:light dark;
 --bg:light-dark(#F4F6FB,#0B1533);--panel:light-dark(#FFFFFF,#111F47);--field:light-dark(#FFFFFF,#0B1533);
 --ink:light-dark(#1E293B,#E9EDF8);--mute:light-dark(#56617A,#A9B4D0);--line:light-dark(#DDE2EC,#24356A);--line2:light-dark(#B7C0D3,#34488A);
 --azul:light-dark(#045CB4,#7FA8F0);--marca:light-dark(#23468F,#9CACEC);--noite:#14265C;--lav:#9CACEC;--lavc:light-dark(#DCE3F9,#1A2C63);
 --ouro:light-dark(#9A6F0E,#E2B54A);--ourobg:light-dark(#FFF7E3,#2E2610);--verde:light-dark(#1C7C54,#5CC79A);--verdebg:light-dark(#E6F4EE,#0F2C22);
---suave:cubic-bezier(.2,.8,.2,1);--tit:"Lexend",system-ui,sans-serif;--txt:"Alegreya Sans",system-ui,sans-serif}
+--suave:cubic-bezier(.2,.8,.2,1);--tit:"Source Sans 3",system-ui,sans-serif;--txt:"Source Sans 3",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -28,13 +28,13 @@ html{background:var(--bg)}
 body{background:var(--bg);color:var(--ink);font:17px/1.5 var(--txt);overflow-x:clip;margin:0}
 .gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto;position:relative}
-.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(120deg,#14265C 0%,#1B3577 45%,#23468F 75%,#045CB4 130%);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 26px);padding-bottom:0}
+.hero{position:relative;overflow:hidden;color:#fff;background:#14265C;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 26px);padding-bottom:0}
 .hero .deco{position:absolute;right:-60px;top:-30px;width:min(760px,80vw);height:150%;pointer-events:none}
 .hero .deco path{fill:none;stroke:#9CACEC;stroke-opacity:.32;stroke-width:1.6}
 .brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .brand svg{height:26px;width:auto;flex:none}
 .brand .unit{font:400 14px var(--txt);color:#DCE3F9;border-left:1px solid rgba(220,227,249,.35);padding-left:16px;line-height:1.25}
-h1{font:600 clamp(30px,4.4vw,50px)/1.04 var(--tit);letter-spacing:-.025em;margin:34px 0 12px;max-width:16ch}
+h1{font:600 clamp(30px,4.4vw,48px)/1.1 var(--tit);letter-spacing:0;margin:34px 0 12px;max-width:22ch}
 .lede{color:#DCE3F9;margin:0;max-width:62ch;font-size:18px}
 .tabs{display:flex;flex-wrap:wrap;gap:4px;margin-top:30px;position:relative}
 .tabs button{font:500 15px var(--tit);border:0;background:transparent;color:#DCE3F9;padding:14px 18px 16px;cursor:pointer;min-height:48px;border-radius:12px 12px 0 0;position:relative;z-index:1;transition:color .25s}
@@ -80,7 +80,7 @@ button:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
 .kpi{background:var(--panel);padding:14px 16px}
 .kpi .k{font:500 13px var(--tit);color:var(--mute)}
 .kpi .v{font:600 23px/1.2 var(--tit);letter-spacing:-.015em;white-space:nowrap;font-variant-numeric:tabular-nums;margin-top:4px}
-.kpi.main{background:linear-gradient(160deg,var(--panel) 40%,var(--lavc))}
+.kpi.main{background:var(--panel)}
 .kpi.main .v{font-size:clamp(28px,2.8vw,38px);color:var(--marca)}
 .kpi .s{font-size:15px;color:var(--mute);line-height:1.35;margin-top:2px}
 .fig{position:relative;height:270px;margin-top:12px}
@@ -622,11 +622,11 @@ function draw(C){
  let g='';for(let v=Math.ceil(mn/st)*st;v<=mx+1e-9;v+=st){g+=`<line x1="${L}" x2="${W-Rm}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="${Math.abs(v)<1e-9?1.5:1}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${fP(Math.abs(v)<1e-9?0:v,Math.abs(v%1)>1e-9?1:0)}%</text>`}
  let d=`M${x(0)},${y(0)}`;for(let i=1;i<pts.length;i++){d+=` L${x(i-1)},${y(pts[i])} L${x(i)},${y(pts[i])}`}
  const n=pts.length-1;
- const area=n?`<path d="${d} L${x(n)},${y(0)} L${x(0)},${y(0)} Z" fill="url(#gA)"/><path id="stepLine" d="${d}" fill="none" stroke="var(--azul)" stroke-width="2.5" stroke-linejoin="round"/>`:'';
+ const area=n?`<path d="${d} L${x(n)},${y(0)} L${x(0)},${y(0)} Z" fill="var(--azul)" fill-opacity=".08"/><path id="stepLine" d="${d}" fill="none" stroke="var(--azul)" stroke-width="2.5" stroke-linejoin="round"/>`:'';
  let lab='';const step=W<520?3:(W<700?2:1);
  C.ms.forEach((m,i)=>{const cx=x(i)+bw/2;if(i%step===0)lab+=`<text x="${cx}" y="${H-B+18}" text-anchor="middle">${MES[m.a%12]}</text>`;if(W>=520)lab+=`<text x="${cx}" y="${H-B+36}" text-anchor="middle" style="font-size:12px;fill:${m.r&&m.r.v<0?'var(--ouro)':'var(--mute)'}">${m.r?fP(m.r.v,2):'?'}</text>`;if(!m.r)lab+=`<rect x="${x(i)+2}" y="${T}" width="${bw-4}" height="${H-T-B}" fill="var(--ouro)" fill-opacity=".08"/>`});
  let top='';if(n){const v=pts[n];const tx=x(n),ty=y(v);top=`<circle id="endDot" cx="${tx}" cy="${ty}" r="5" fill="var(--azul)" stroke="var(--panel)" stroke-width="2"/><text id="endLab" x="${Math.min(tx,W-Rm)}" y="${ty-13}" text-anchor="end" style="font-size:17px;font-weight:600;fill:var(--marca)">${fP(v,4)}%</text>`}
- s.innerHTML=`<defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--azul)" stop-opacity=".28"/><stop offset="1" stop-color="var(--azul)" stop-opacity=".02"/></linearGradient></defs>`+g+area+lab+top;
+ s.innerHTML=``+g+area+lab+top;
  const sig=C.key+'|'+pts.length+'|'+W;if(sig!==drawSig){drawSig=sig;animChart()}
 }
 const ro=new ResizeObserver(()=>{if(last&&!last.err){const C=last.cyc.find(y=>y.c===focus);if(C)draw(C)}});ro.observe($('#fig'));
@@ -831,6 +831,7 @@ $('#lnkB').addEventListener('click',async()=>{const u=location.href.split('#')[0
 carregar();
 render();idxRows();setTimeout(()=>online(false),400);
 moveInd();movePill();
+try{document.fonts.ready.then(()=>{moveInd();movePill()})}catch(e){}
 try{const M=MO();if(M){const st=M.stagger;
  M.animate('#brand',{opacity:[0,1],transform:['translateY(-8px)','translateY(0)']},{duration:.6,ease:[.2,.8,.2,1]});
  M.animate(document.querySelectorAll('#ttl,#lede,#tabs'),{opacity:[0,1],transform:['translateY(18px)','translateY(0)']},{delay:st(.09,{startDelay:.1}),duration:.7,ease:[.2,.8,.2,1]});
