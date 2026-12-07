@@ -120,7 +120,6 @@ li{margin:4px 0}
 .ck label{display:flex;gap:12px;align-items:flex-start;font:400 16px var(--txt);margin:0;cursor:pointer}
 .ck input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--verde)}
 .ck b{font:500 15px var(--tit)}
-.ck .who{display:block;color:var(--mute);font-size:14px}
 .ck li:has(input:checked) b{color:var(--verde)}
 .progress{height:6px;background:var(--line);border-radius:2px;overflow:hidden;flex:1;min-width:60px}
 .progress i{display:block;height:100%;background:var(--verde);border-radius:2px}
@@ -294,7 +293,6 @@ footer svg{height:16px;width:auto}
 
 <div class="panel sect">
 <div class="head"><h2>Peças do processo de reajuste</h2><div class="bar" style="margin:0;flex:1 1 200px;max-width:360px;flex-wrap:nowrap"><div class="progress"><i id="ckBar"></i></div><span class="hint" id="ckS" style="margin:0"></span></div></div>
-<div class="hint">Documentos do processo de reajuste, na ordem de tramitação. As marcações ficam gravadas apenas neste navegador.</div>
 <div class="two" style="gap:0 28px;margin-top:8px"><ol class="ck" id="ck1"></ol><ol class="ck" id="ck2"></ol></div>
 <div class="bar"><button type="button" class="btn ghost sm" id="ckC">Limpar marcações</button></div>
 </div>
@@ -708,7 +706,7 @@ const CK=[['Capa do protocolo com assunto e interessado corretos','Contrato; Apo
 ['Termo de apostilamento','Preços unitários por item, percentual, período do índice e início dos efeitos; assinado pela DAF.','Setor de Contratos'],
 ['Registro no GMS, publicação e resposta à contratada','DIOE e PNCP.','Setor de Contratos']];
 let CKS={};try{CKS=JSON.parse(localStorage.getItem('reaj-ck')||'{}')||{}}catch(e){CKS={}}
-function ckHTML(a,b){return CK.slice(a,b).map((c,i)=>{const n=a+i;return `<li><label><input type="checkbox" data-ck="${n}"${CKS[n]?' checked':''}><span><b>${n+1}. ${esc(c[0])}</b>${c[1]?' '+esc(c[1]):''}<span class="who">${esc(c[2])}</span></span></label></li>`}).join('')}
+function ckHTML(a,b){return CK.slice(a,b).map((c,i)=>{const n=a+i;return `<li><label><input type="checkbox" data-ck="${n}"${CKS[n]?' checked':''}><span><b>${n+1}. ${esc(c[0])}</b>${c[1]?' '+esc(c[1]):''}</span></label></li>`}).join('')}
 function ckRender(){$('#ck1').innerHTML=ckHTML(0,9);$('#ck2').innerHTML=ckHTML(9,18);ckCount()}
 function ckCount(){const n=Object.values(CKS).filter(Boolean).length;$('#ckS').textContent=n+' de 18';$('#ckBar').style.width=(n/18*100)+'%'}
 document.addEventListener('change',e=>{const n=e.target.dataset&&e.target.dataset.ck;if(n===undefined)return;CKS[n]=e.target.checked;try{localStorage.setItem('reaj-ck',JSON.stringify(CKS))}catch(x){}ckCount()});
