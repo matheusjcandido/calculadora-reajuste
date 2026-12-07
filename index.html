@@ -302,7 +302,7 @@ footer svg{height:16px;width:auto}
 <div class="panel">
 <h2>Minuta de apostila<button type="button" class="tip" aria-label="Modelo padronizado aprovado pelo Despacho nº 32/2026-PRES (protocolo 25.290.307-0). Usado sem alteração, dispensa nova análise da DJU, desde que conste nos autos a certificação de uso integral (Informação nº 004/2026-DJU)." data-tip="Modelo padronizado aprovado pelo Despacho nº 32/2026-PRES (protocolo 25.290.307-0). Usado sem alteração, dispensa nova análise da DJU, desde que conste nos autos a certificação de uso integral (Informação nº 004/2026-DJU).">?</button></h2>
 <textarea class="mem" id="apo" readonly></textarea>
-<div class="bar"><button type="button" class="btn" id="cpa">Copiar minuta</button><span class="hint" id="cpam"></span></div>
+<div class="bar"><button type="button" class="btn" id="dcx">Baixar minuta (.docx)</button><button type="button" class="btn ghost" id="cpa">Copiar texto</button><span class="hint" id="cpam"></span><span class="hint" id="dcxm"></span></div>
 </div>
 </div>
 
@@ -697,38 +697,85 @@ function ext(v){
  if(R)p.push(int(R)+(R>=1e6&&R%1e6===0?' de':'')+(R===1?' real':' reais'));
  if(cv)p.push(t3(cv)+(cv===1?' centavo':' centavos'));
  return p.length?p.join(' e '):'zero real'}
+let MIN=null;
+const mkRuns=t=>t.split(/(\*\*[^*]+\*\*|\[\[[^\]]+\]\]|!![^!]+!!)/).filter(Boolean).map(s=>s.startsWith('**')?{x:s.slice(2,-2),b:1}:s.startsWith('[[')?{x:s.slice(2,-2),b:1,h:1}:s.startsWith('!!')?{x:s.slice(2,-2),b:1,red:1}:{x:s});
+const plain=t=>mkRuns(t).map(r=>r.x).join('');
 function apost(r){
- const {app,F=r.fin}=r;if(!app.length){$('#apo').value='Não há reajuste devido para apostilar até '+fD(r.R)+'.';return}
- const L=[],last=app[app.length-1],ix=S[r.k];
- const ctr=(fv('#r_ctr')||'').replace(/^\s*contrato\s*(n\.?\s*[º°o]\.?\s*)?/i,'').replace(/\s*[-–]\s*GMS\s*$/i,'').trim()||'XXXX/202X';
- const prot=(fv('#r_prot')||'').trim()||'XXXXXXXXXX';
- const nome=ix.fonte==='manual'?'ÍNDICE':ix.nome+(ix.org?'/'+ix.org:'');
- const nm=r.INI&&r.FIM?Math.round((dN(r.FIM)+1-dN(r.INI))/30.4375):null,per=nm?nm+' meses':'XXX ANOS/MESES';
- const vx=x=>fR(x)+' ('+ext(x)+')',XX='R$XXXXXX (XXXXXX)';
- L.push('TERMO DE APOSTILAMENTO Nº XX/202X','');
- L.push('A FUNDAÇÃO DE APOIO À SEGURANÇA PÚBLICA – FUNDASEG, fundação pública com personalidade jurídica de direito privado, com sede na Rua Coronel Dulcídio, nº 800, Bairro Batel, no município de Curitiba, Estado do Paraná, inscrita no CNPJ sob o nº 60.947.575/0001-48, neste ato representada por:','');
- L.push('I – seu Diretor-Presidente, Sr. Renan Barbosa Lopes Ferreira, nomeado pelo Decreto nº 9.437/2025;','OU','II – seu Diretor XXXXX, Sr. XXXXXXX, no uso das atribuições que lhe foram delegadas pelo art. XX, inciso XXX, da Resolução/Instrumento nº XXXX/ano,','');
- L.push(`doravante denominada CONTRATANTE, considerando os documentos constantes no protocolo nº ${prot}, resolve APROVAR o Xº Termo de Apostilamento ao Contrato nº ${ctr}–GMS, firmado com a CONTRATADA, relativo à contratação de COMPLETAR DE ACORDO COM O OBJETO, mediante as cláusulas e condições a seguir estabelecidas:`,'');
- L.push('CLÁUSULA PRIMEIRA – DO OBJETO');
- const ind=app.map(y=>`${fP(y.pct,4)}% do ${nome}, apurado no período de ${mX(y.s)} a ${mX(y.s+11)}`);
- L.push(`1.1. O objeto do presente instrumento é a concessão de reajuste, conforme previsto na Cláusula XXXXX do contrato, com base no índice de ${ind.join('; e no índice de ')}.`,'');
- L.push('CLÁUSULA SEGUNDA – DO FUNDAMENTO LEGAL','2.1. O presente Termo de Apostilamento fundamenta-se no art. 136 da Lei Federal nº 14.133/2021, que autoriza o apostilamento para registro de alterações que não caracterizam alteração contratual.','');
- L.push('CLÁUSULA TERCEIRA – DO VALOR CONTRATUAL');
- const ok=F.ok&&F.glob!==undefined,a0=r2(r.pago*12),a1=r2(last.after*12);
- L.push(`3.1. O valor atual anual estimado da contratação é de ${ok?vx(a0):XX}, perfazendo o montante para o período de ${per}, de ${ok?vx(F.glob0):XX}.`);
- L.push(`3.2. O reajuste resulta no valor anual de ${ok?vx(r2(a1-a0)):XX}, perfazendo o montante para o período de ${per}, de ${ok?vx(r2(F.glob-F.glob0)):XX}.`);
- L.push(`3.3 Com o reajuste, o valor anual estimado da contratação passa a ser de ${ok?vx(a1):XX}, totalizando, para o período de ${per}, o montante de ${ok?vx(F.glob):XX}.`,'');
- L.push('Quadro Demonstrativo:','Item | Especificação | Unidade | Qtd. | Valor Unitário | Valor Total');
- const rows=aj=>{if(r.md==='itens'){const P=r.P[aj?r.P.length-1:0];return IT().map((it,i)=>usado(it)?`${i+1} | ${it.d||'OBJETO'} | XX | ${fP(it.q||0,0)} | ${fU(P[i],r.dec)} | ${fR(r2((it.q||0)*P[i]))}`:null).filter(Boolean)}
-  const m=aj?last.after:r.pago;return r.nat==='mensal'?[`1 | COMPLETAR DE ACORDO COM O OBJETO | mês | 12 | ${fR(m)} | ${fR(r2(m*12))}`]:['1 | OBJETO | XX | XX | R$ XXX,XX | R$ XXXXX']};
- L.push('Preço Anterior',...rows(false),'Preço Reajustado',...rows(true),'');
- L.push('CLÁUSULA QUARTA – DA DOTAÇÃO ORÇAMENTÁRIA','4.1. As despesas decorrentes do presente Termo de Apostilamento correrão à conta de recursos específicos consignados no orçamento da FUNDASEG, conforme a seguinte dotação orçamentária:','I – Gestão/Unidade: XXXXXXX;','II – Fonte de Recursos: XXXXXXX;','III – Programa de Trabalho: XXXXXXX;','IV – Elemento de Despesa: XXXXXXX;','V – Subelemento de Despesa (se houver): XXXXXXX;','VI – Nota(s) de Empenho: XXXXXXX.','');
- L.push('CLÁUSULA QUINTA – DA RATIFICAÇÃO','5.1. Permanecem ratificadas todas as demais cláusulas e condições do contrato que não tenham sido expressamente alteradas pelo presente Termo de Apostilamento.','');
- L.push('Curitiba, ___ de __________ de 202X.','','Renan Barbosa Lopes Ferreira','Diretor-Presidente','Fundação de Apoio à Segurança Pública – FUNDASEG','OU','Nome do Diretor Delegado','Diretor-xxxxxxxxxxx','Resolução/Instrumento nº xxxx/ano','Fundação de Apoio à Segurança Pública – FUNDASEG');
- const av=[];if(EXR)av.push('EXEMPLO ILUSTRATIVO: substitua pelos dados do contrato.');
+ const {app,F=r.fin}=r;MIN=null;const bt=$('#dcx');if(bt)bt.disabled=!app.length;
+ if(!app.length){$('#apo').value='Não há reajuste devido para apostilar até '+fD(r.R)+'.';return}
+ const B=[],P=(t,o={})=>B.push({t,...o}),last=app[app.length-1],ix=S[r.k];
+ const c0=(fv('#r_ctr')||'').replace(/^\s*contrato\s*(n\.?\s*[º°o]\.?\s*)?/i,'').replace(/\s*[-–]\s*GMS\s*$/i,'').trim();
+ const ctr=c0?'**'+c0+'**':'[[XXXX/202X]]',p0=(fv('#r_prot')||'').trim(),prot=p0||'[[XXXXXXXXXX]]';
+ const nome=ix.fonte==='manual'?'[[ÍNDICE]]':'**'+ix.nome+(ix.org?'/'+ix.org:'')+'**';
+ const nm=r.INI&&r.FIM?Math.round((dN(r.FIM)+1-dN(r.INI))/30.4375):null,per=nm?nm+' meses':'[[XXX ANOS/MESES]]';
+ const ok=F.ok&&F.glob!==undefined,a0=r2(r.pago*12),a1=r2(last.after*12),vx=x=>ok?`**${fR(x)}** (${ext(x)})`:'[[R$XXXXXX (XXXXXX)]]';
+ const av=[];if(EXR)av.push('EXEMPLO ILUSTRATIVO: substituir pelos dados do contrato.');
  if(app.length>1)av.push('ATENÇÃO: esta apostila reúne '+app.length+' ciclos e a Cláusula Primeira foi adaptada ao modelo padronizado. Com a adaptação, a minuta deve ser submetida à DJU (Informação nº 004/2026-DJU, item 4).');
- $('#apo').value=(av.length?av.join('\n')+'\n\n':'')+L.join('\n');
+ av.forEach(a=>P('!!'+a+'!!'));
+ P('**TERMO DE APOSTILAMENTO Nº **[[XX/202X]]',{al:'c'});
+ P('A **FUNDAÇÃO DE APOIO À SEGURANÇA PÚBLICA – FUNDASEG**, fundação pública com personalidade jurídica de direito privado, com sede na Rua Coronel Dulcídio, nº 800, Bairro Batel, no município de Curitiba, Estado do Paraná, inscrita no CNPJ sob o nº 60.947.575/0001-48, neste ato representada por:');
+ P('**I – **seu **Diretor-Presidente**, **Sr. Renan Barbosa Lopes Ferreira**, nomeado pelo Decreto nº 9.437/2025;');
+ P('!!OU!!');
+ P(`**II – **seu **Diretor **[[XXXXX]]**, Sr. **[[XXXXXXX]], no uso das atribuições que lhe foram delegadas pelo art. [[XX]], inciso [[XXX]], da **Resolução/Instrumento nº **[[XXXX/ano]], doravante denominada **CONTRATANTE**, considerando os documentos constantes no protocolo nº ${prot}, resolve **APROVAR** o [[Xº]]** Termo de Apostilamento** ao Contrato nº ${ctr}**–GMS**, firmado com a **CONTRATADA**, relativo à contratação de [[COMPLETAR DE ACORDO COM O OBJETO]], mediante as cláusulas e condições a seguir estabelecidas:`);
+ P('**CLÁUSULA PRIMEIRA – DO OBJETO**',{k:1});
+ const ind=app.map(y=>`**${fP(y.pct,4)}%** do ${nome}, apurado no período de **${mX(y.s)}** a **${mX(y.s+11)}**`);
+ P(`1.1. O objeto do presente instrumento é a concessão de reajuste, conforme previsto na **Cláusula **[[XXXXX]] do contrato, com base no índice de ${ind.join('; e no índice de ')}.`);
+ P('**CLÁUSULA SEGUNDA – DO FUNDAMENTO LEGAL**',{k:1});
+ P('2.1. O presente Termo de Apostilamento fundamenta-se no art. 136 da Lei Federal nº 14.133/2021, que autoriza o apostilamento para registro de alterações que não caracterizam alteração contratual.');
+ P('**CLÁUSULA TERCEIRA – DO VALOR CONTRATUAL**',{k:1});
+ P(`3.1. O valor atual anual estimado da contratação é de ${vx(a0)}, perfazendo o montante para o período de ${per}, de ${vx(F.glob0)}.`);
+ P(`3.2. O reajuste resulta no valor anual de ${vx(r2(a1-a0))}, perfazendo o montante para o período de ${per}, de ${vx(r2(F.glob-F.glob0))}.`);
+ P(`3.3 Com o reajuste, o valor anual estimado da contratação passa a ser de ${vx(a1)}, totalizando, para o período de ${per}, o montante de ${vx(F.glob)}.`);
+ P('**Quadro Demonstrativo:**',{k:1});
+ const rows=aj=>{if(r.md==='itens'){const Pz=r.P[aj?r.P.length-1:0];return IT().map((it,i)=>usado(it)?[String(i+1),it.d?it.d:'[[OBJETO]]','[[XX]]',fP(it.q||0,0),fU(Pz[i],r.dec),fR(r2((it.q||0)*Pz[i]))]:null).filter(Boolean)}
+  const m=aj?last.after:r.pago;return r.nat==='mensal'?[['1','[[COMPLETAR DE ACORDO COM O OBJETO]]','mês','12',fR(m),fR(r2(m*12))]]:[['1','[[OBJETO]]','[[XX]]','[[XX]]','[[R$ XXX,XX]]','[[R$ XXXXX]]']]};
+ B.push({tb:{h:['Item','Especificação','Unidade','Qtd.','Valor Unitário','Valor Total'],g:[['Preço Anterior',rows(false)],['Preço Reajustado',rows(true)]]}});
+ P('**CLÁUSULA QUARTA – DA DOTAÇÃO ORÇAMENTÁRIA**',{k:1});
+ P('4.1. As despesas decorrentes do presente Termo de Apostilamento correrão à conta de recursos específicos consignados no orçamento da FUNDASEG, conforme a seguinte dotação orçamentária:');
+ ['Gestão/Unidade','Fonte de Recursos','Programa de Trabalho','Elemento de Despesa','Subelemento de Despesa (se houver)','Nota(s) de Empenho'].forEach((x,i,a)=>P(`${['I','II','III','IV','V','VI'][i]} – ${x}: [[XXXXXXX]]${i<a.length-1?';':'.'}`,{tight:i<a.length-1}));
+ P('**CLÁUSULA QUINTA – DA RATIFICAÇÃO**',{k:1});
+ P('5.1. Permanecem ratificadas todas as demais cláusulas e condições do contrato que não tenham sido expressamente alteradas pelo presente Termo de Apostilamento.');
+ P('Curitiba, ___ de __________ de 202X.',{al:'r'});
+ [['**Renan Barbosa Lopes Ferreira**',1],['Diretor-Presidente',1],['Fundação de Apoio à Segurança Pública – FUNDASEG',0],['!!OU!!',0],['**Nome do Diretor Delegado**',1],['Diretor-[[xxxxxxxxxxx]]',1],['Resolução/Instrumento nº [[xxxx/ano]]',1],['Fundação de Apoio à Segurança Pública – FUNDASEG',0]].forEach(([t,tg],i)=>P(t,{al:'c',tight:tg,sig:i===0}));
+ MIN={B,nome:'Minuta-apostila-reajuste'+(c0?'-'+c0.replace(/[^\w.-]+/g,'-'):'')+'.docx'};
+ $('#apo').value=B.map(b=>{if(b.tb)return ['Item | Especificação | Unidade | Qtd. | Valor Unitário | Valor Total',...b.tb.g.flatMap(([t,rs])=>[t,...rs.map(x=>x.map(plain).join(' | '))])].join('\n')+'\n';return plain(b.t)+(b.tight||b.k?'':'\n')}).join('\n');
 }
+/* minuta em .docx no papel timbrado, montada no navegador (sem biblioteca externa) */
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+function zipStore(files){const en=new TextEncoder(),parts=[],cent=[];let off=0;
+ for(const f of files){const nm=en.encode(f.n),d=typeof f.d==='string'?en.encode(f.d):f.d,c=crc32(d);
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);
+  parts.push(new Uint8Array(h.buffer),nm,d);
+  const e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint16(8,0x0800,true);e.setUint16(14,0x21,true);e.setUint32(16,c,true);e.setUint32(20,d.length,true);e.setUint32(24,d.length,true);e.setUint16(28,nm.length,true);e.setUint32(42,off,true);
+  cent.push(new Uint8Array(e.buffer),nm);off+=30+nm.length+d.length}
+ const cs=cent.reduce((t,x)=>t+x.length,0),z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,files.length,true);z.setUint16(10,files.length,true);z.setUint32(12,cs,true);z.setUint32(16,off,true);
+ return new Blob([...parts,...cent,new Uint8Array(z.buffer)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
+const xe=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const W='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+function wRuns(t,sz){return mkRuns(t).map(r=>`<w:r><w:rPr>${r.b?'<w:b/>':''}${r.red?'<w:color w:val="C00000"/>':''}${sz?`<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/>`:''}${r.h?'<w:highlight w:val="yellow"/>':''}</w:rPr><w:t xml:space="preserve">${xe(r.x)}</w:t></w:r>`).join('')}
+function wPara(t,o={}){const jc={c:'center',r:'right',l:'left'}[o.al]||'both';return `<w:p><w:pPr>${o.k?'<w:keepNext/>':''}<w:spacing w:before="${o.sig?720:0}" w:after="${o.tight?0:o.k?80:200}" w:line="276" w:lineRule="auto"/><w:jc w:val="${jc}"/></w:pPr>${wRuns(t,o.sz)}</w:p>`}
+function wTable(tb){const wd=[640,3100,1100,900,1700,1774],bd='<w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="single" w:sz="4" w:space="0" w:color="808080"/>`).join('')+'</w:tblBorders>';
+ const cell=(t,i,o={})=>`<w:tc><w:tcPr><w:tcW w:w="${o.span?9214:wd[i]}" w:type="dxa"/>${o.span?'<w:gridSpan w:val="6"/>':''}${o.sh?'<w:shd w:val="clear" w:color="auto" w:fill="D9D9D9"/>':''}<w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:spacing w:before="40" w:after="40"/><w:jc w:val="${o.al||(i>=3?'right':'left')}"/></w:pPr>${wRuns(o.b?'**'+t+'**':t,20)}</w:p></w:tc>`;
+ const tr=c=>`<w:tr><w:trPr><w:cantSplit/></w:trPr>${c}</w:tr>`;
+ return `<w:tbl><w:tblPr><w:tblW w:w="9214" w:type="dxa"/>${bd}<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${wd.map(x=>`<w:gridCol w:w="${x}"/>`).join('')}</w:tblGrid>`+
+  tr(tb.h.map((h,i)=>cell(h,i,{b:1,sh:1,al:'center'})).join(''))+tb.g.map(([t,rs])=>tr(cell(t,0,{span:1,b:1,sh:1,al:'center'}))+rs.map(r=>tr(r.map((x,i)=>cell(x,i,{al:i===0?'center':undefined})).join(''))).join('')).join('')+'</w:tbl><w:p><w:pPr><w:spacing w:after="120"/></w:pPr></w:p>'}
+async function baixarDocx(){const m=$('#dcxm');if(!MIN){m.textContent='Não há minuta para gerar.';return}m.textContent='Gerando...';
+ let img=null;for(const u of ['timbrado.png','https://raw.githubusercontent.com/matheusjcandido/calculadora-reajuste/main/timbrado.png']){try{const rp=await fetch(u);if(rp.ok){img=new Uint8Array(await rp.arrayBuffer());break}}catch(e){}}
+ const body=MIN.B.map(b=>b.tb?wTable(b.tb):wPara(b.t,b)).join('');
+ const sect=`<w:sectPr>${img?'<w:headerReference w:type="default" r:id="rIdH"/>':''}<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1843" w:right="991" w:bottom="1843" w:left="1701" w:header="284" w:footer="709" w:gutter="0"/></w:sectPr>`;
+ const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W}><w:body>${body}${sect}</w:body></w:document>`;
+ const sty=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="pt-BR"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style></w:styles>`;
+ const hdr=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr ${W} xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:p><w:r><w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="0" behindDoc="1" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="page"><wp:posOffset>0</wp:posOffset></wp:positionH><wp:positionV relativeFrom="page"><wp:posOffset>0</wp:posOffset></wp:positionV><wp:extent cx="7560310" cy="10692130"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:wrapNone/><wp:docPr id="1" name="Timbrado"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="0" name="timbrado.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdI"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="7560310" cy="10692130"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:anchor></w:drawing></w:r></w:p></w:hdr>`;
+ const R='http://schemas.openxmlformats.org/officeDocument/2006/relationships/',rel=x=>`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${x}</Relationships>`;
+ const files=[
+  {n:'[Content_Types].xml',d:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>${img?'<Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>':''}</Types>`},
+  {n:'_rels/.rels',d:rel(`<Relationship Id="rId1" Type="${R}officeDocument" Target="word/document.xml"/>`)},
+  {n:'word/document.xml',d:doc},{n:'word/styles.xml',d:sty},
+  {n:'word/_rels/document.xml.rels',d:rel(`<Relationship Id="rIdS" Type="${R}styles" Target="styles.xml"/>`+(img?`<Relationship Id="rIdH" Type="${R}header" Target="header1.xml"/>`:''))}];
+ if(img)files.push({n:'word/header1.xml',d:hdr},{n:'word/_rels/header1.xml.rels',d:rel(`<Relationship Id="rIdI" Type="${R}image" Target="media/timbrado.png"/>`)},{n:'word/media/timbrado.png',d:img});
+ const blob=zipStore(files),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=MIN.nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ m.textContent=img?'Arquivo gerado.':'Arquivo gerado sem o timbrado (imagem não encontrada).'}
 
 /* checklist */
 const CK=[["Documentos de instrução", ["Cópia da solicitação de reajuste apresentada pela contratada", "Parecer técnico sobre a viabilidade do apostilamento, assinado pelo fiscal e pelo gestor", "Verificação, pelo fiscal e pelo gestor, de que o prazo entre a proposta e o adimplemento não decorreu de culpa da contratada, com o relatório de avaliação dos IMR dos meses correspondentes", "Extrato de publicação da portaria de fiscalização e gestão contratual", "Quadro resumo financeiro do contrato, assinado pelo fiscal e pelo gestor", "Aviso DOS/SEAP", "Resumo financeiro com o(s) período(s) e o(s) valor(es) a reajustar, assinado pelo responsável", "Tabela da memória de cálculo, assinada pelo responsável", "Cópia do edital de licitação publicado", "Cópia da proposta apresentada pela empresa", "Cópia da planilha orçamentária do processo licitatório", "Cópia do contrato formalizado", "Publicações: extrato do contrato no Diário Oficial, extrato no GMS e comprovantes de publicação do contrato e dos aditivos anteriores no PNCP", "Cópia da apólice de garantia de execução do contrato, com a Guia de Recolhimento de Caução (GRC)", "Cópia dos termos aditivos e termos de apostilamento, se houver", "Relatório de saldo financeiro do contrato (saldo contratual x adimplidos)", "Declaração da quantidade de termos aditivos e termos de apostilamento", "Cópia do decreto de nomeação do Diretor-Presidente", "Cópia do instrumento de delegação de competências, se houver", "Cópia do parecer da Diretoria Jurídica", "Minuta de termo de apostilamento", "Convocação da contratada"]], ["Habilitação, regularidade fiscal e trabalhista", ["Certidão de regularidade com a Fazenda Federal, inclusive quanto aos débitos e às contribuições previdenciárias", "Certidão de regularidade com a Fazenda Estadual do Paraná", "Certidão de regularidade com a Fazenda do estado de origem, quando sediada em outro estado", "Certidão de regularidade com a Fazenda Municipal", "Certidão de regularidade perante a Justiça do Trabalho", "Certificado de regularidade com o FGTS", "Certidão de falência e concordata", "Certificado de Regularidade Fiscal (GMS)", "Prova de inscrição ativa no CNPJ", "Cadastro atualizado da empresa no GMS da SEAP"]], ["Documentos orçamentários e financeiros", ["Informação do setor competente indicando a dotação orçamentária e a previsão de recursos para o exercício em curso, conforme o cronograma físico-financeiro", "Quadro de Detalhamento da Despesa (QDD) ou documento equivalente", "Declaração de Adequação da Despesa e de Regularidade do Pedido (DAD)", "Ato de autorização para a realização da despesa", "Cópia da nota de empenho, após a autorização"]], ["Consultas prévias obrigatórias", ["Consulta à relação de empresas suspensas ou impedidas de contratar (GMS)", "Consulta ao TCU (certidão que inclui TCU, CNJ, CEIS e CNEP)", "Consulta ao TCE-PR", "Consulta ao SICAF", "Consulta ao CADIN/SEFA do Paraná"]], ["Atualizações obrigatórias pela contratada ou pelo setor competente", ["Certidões de regularidade fiscal em plena validade (FGTS, conjunta federal, estadual, municipal e trabalhista)", "Certidão de falência e concordata", "Cadastro atualizado da empresa no GMS da SEAP", "Endosso do seguro-garantia validado, abrangendo o novo valor contratual", "Validação do seguro recebido junto ao emissor", "Conferência do seguro-garantia junto à SUSEP", "Guia de Recolhimento de Caução (GRC)"]], ["Lançamentos obrigatórios", ["Lançamento na planilha de controle principal do Setor de Contratos", "Lançamento do apostilamento no sistema GMS", "Relatório de pendências do contrato (GMS)", "Informe ao fiscal e ao gestor sobre a anotação realizada", "Informe às unidades de controle interno, considerando as atualizações junto aos órgãos de controle", "Arquivamento no drive ou pasta específica: cópia do termo, registro no GMS, publicação se houver, informações orçamentárias, empenho e apólice de garantia atualizada"]]];
@@ -744,7 +791,7 @@ $('#ckC').addEventListener('click',()=>{CKS={};try{localStorage.removeItem('reaj
 ckRender();
 
 async function copy(id,msg){const ta=$(id);try{await navigator.clipboard.writeText(ta.value);$(msg).textContent='Copiado.'}catch(e){ta.removeAttribute('readonly');ta.select();ta.setAttribute('readonly','');$(msg).textContent='Texto selecionado. Copiar com Ctrl+C ou Cmd+C.'}}
-$('#cp').addEventListener('click',()=>copy('#mem','#cpm'));$('#cpa').addEventListener('click',()=>copy('#apo','#cpam'));
+$('#cp').addEventListener('click',()=>copy('#mem','#cpm'));$('#cpa').addEventListener('click',()=>copy('#apo','#cpam'));$('#dcx').addEventListener('click',()=>{baixarDocx().catch(e=>{$('#dcxm').textContent='Não foi possível gerar o arquivo.'})});
 $('#fr').addEventListener('input',e=>{if(digita(e.target))exitR(e.target);if(['r_ind','r_orc','r_conv'].includes(e.target.id))focus=null;render()});
 $('#fr').addEventListener('submit',e=>e.preventDefault());
 $('#tc').addEventListener('click',e=>{const tr=e.target.closest('tr[data-c]');if(tr){focus=+tr.dataset.c;render()}});
