@@ -137,8 +137,8 @@ li{margin:4px 0}
 .ck input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--verde)}
 .ck b{font:500 15px var(--tit)}
 .cks{font:600 15px var(--tit);margin:20px 0 2px;color:var(--ink)}
-.ckg{columns:2;column-gap:28px}.ckg li{break-inside:avoid}
-@media(max-width:860px){.ckg{columns:1}}
+.ckg,.cols2{columns:2;column-gap:28px}.ckg li,.cols2 li{break-inside:avoid}.cols2 li{margin:0 0 8px}
+@media(max-width:860px){.ckg,.cols2{columns:1}}
 .ck li:has(input:checked) b{color:var(--verde)}
 .progress{height:6px;background:var(--line);border-radius:2px;overflow:hidden;flex:1;min-width:60px}
 .progress i{display:block;height:100%;background:var(--verde);border-radius:2px}
@@ -268,7 +268,6 @@ footer svg{height:16px;width:auto}
 </div>
 
 </div>
-</div>
 
 <div class="panel sect" id="itensPanel" hidden>
 <h2>Itens do contrato<button type="button" class="tip" aria-label="Informar a quantidade mensal estimada e o preço unitário vigente de cada item. A apostila deve registrar os preços unitários reajustados." data-tip="Informar a quantidade mensal estimada e o preço unitário vigente de cada item. A apostila deve registrar os preços unitários reajustados.">?</button></h2>
@@ -392,28 +391,31 @@ footer svg{height:16px;width:auto}
 
 <section id="tab-g" hidden>
 <div class="cards">
-<div class="panel"><h2>Data-base</h2>
-<p>A data-base é a data de referência dos preços do contrato. A partir dela contam-se a anualidade e o período do índice. Por exemplo, preço de junho de 2025 é corrigido pela variação do índice a partir de junho de 2025.</p>
-<p>A data-base corresponde à data do orçamento estimado, elaborado na fase preparatória com base na pesquisa de preços (Lei 14.133/2021, arts. 23, 25, § 7º, e 92, § 3º).</p>
-<p>O prazo de 12 meses para o reajuste conta-se da data-base (Lei 10.192/2001, art. 2º, § 1º). A cláusula de reajuste deve indicar a data-base e o índice.</p></div>
-<div class="panel"><h2>Preço desatualizado na assinatura</h2>
-<p>Se o contrato for assinado após um aniversário da data-base, o preço deveria ter sido reajustado antes da assinatura, ou o contrato assinado com ressalva expressa.</p>
-<p>Sem ressalva, a assinatura pode caracterizar aceitação do preço até o aniversário seguinte (preclusão lógica). A calculadora apresenta os dois cenários. A definição depende de parecer da DJU.</p>
-<p>Em adesão a ata, verificar qual ciclo de preço da ata vigorava na data da assinatura.</p></div>
+<div class="panel"><h2>Regras</h2>
+<ul>
+<li>O contrato deve prever o índice, a data-base e a periodicidade do reajuste (Lei 14.133/2021, art. 92, V).</li>
+<li>A periodicidade mínima é de 12 meses. Cláusula com prazo menor é nula (Lei 10.192/2001, art. 2º, § 1º).</li>
+<li>Aplica-se o índice previsto no contrato. A troca de índice altera cláusula contratual e exige termo aditivo.</li>
+<li>O reajuste previsto no contrato é registrado por apostila (Lei 14.133/2021, art. 136, I), na minuta padronizada (Despacho nº 32/2026-PRES).</li>
+<li>Se o índice tiver variação negativa no ciclo, seguir o que a cláusula de reajuste prevê.</li>
+</ul></div>
 <div class="panel"><h2>Reajuste, repactuação e revisão</h2>
 <p><b>Reajuste por índice</b>: contratos em geral e serviços contínuos sem dedicação exclusiva de mão de obra (arts. 25, § 7º, e 92, § 3º).</p>
 <p><b>Repactuação</b>: serviços contínuos com dedicação exclusiva ou predominância de mão de obra, a pedido, com planilha (arts. 25, § 8º, II, e 135).</p>
 <p><b>Revisão (reequilíbrio)</b>: fato imprevisível, a qualquer tempo, por termo aditivo (art. 124, II, d). Não se aplica esta calculadora.</p></div>
-<div class="panel"><h2>Pontos de atenção</h2>
-<ul>
+<div class="panel"><h2>Contrato assinado depois do aniversário</h2>
+<p>Se o contrato foi assinado depois de completados 12 meses da data-base, o preço deveria ter sido reajustado antes da assinatura, ou o contrato assinado com ressalva expressa.</p>
+<p>Sem ressalva, a assinatura pode caracterizar aceitação do preço até o aniversário seguinte (preclusão lógica). A definição depende de parecer da DJU.</p></div>
+<div class="panel wide"><h2>Cuidados</h2>
+<ul class="cols2">
+<li>Conferir se o índice do último mês do ciclo já foi publicado.</li>
 <li>Acumulado de 12 meses terminado no mês errado.</li>
 <li>Percentual arredondado (4,44%) no lugar do calculado (4,4430%).</li>
-<li>Reajuste antes de completar 12 meses ou aplicado duas vezes.</li>
+<li>Reajuste antes de completar 12 meses ou aplicado duas vezes no mesmo ciclo.</li>
 <li>Apostila só com percentual, sem a tabela de preços unitários.</li>
 <li>Reajuste de parcela de execução instantânea ou de item de aditivo antes da sua anualidade.</li>
 <li>Retroativo não incluído no empenho do exercício.</li>
-</ul>
-<p class="hint">Adotar o índice e a data-base previstos na cláusula de reajuste do contrato.</p></div>
+</ul></div>
 <div class="panel wide"><h2>Índices disponíveis</h2>
 <p>Fontes: Banco Central (SGS), IBGE (SIDRA) e Ipea. As séries são atualizadas automaticamente às segundas e quintas-feiras. Ao abrir a página, o Banco Central e o IBGE também são consultados.</p>
 <div class="scroll"><table id="tIdx"><thead><tr><th>Índice</th><th>Órgão</th><th>Aplicação usual</th><th class="n">Dados até</th></tr></thead><tbody></tbody></table></div>
