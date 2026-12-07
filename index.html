@@ -309,7 +309,7 @@ footer svg{height:16px;width:auto}
 <div class="head"><h2>Lista de verificação do reajuste<button type="button" class="tip" aria-label="Itens 1 a 6 da lista de verificação aprovada com as minutas padronizadas de apostilamento (Despacho nº 32/2026-PRES, protocolo 25.290.307-0), a cargo do gestor e do fiscal." data-tip="Itens 1 a 6 da lista de verificação aprovada com as minutas padronizadas de apostilamento (Despacho nº 32/2026-PRES, protocolo 25.290.307-0), a cargo do gestor e do fiscal.">?</button></h2><div class="bar" style="margin:0;flex:1 1 200px;max-width:360px;flex-wrap:nowrap"><div class="progress"><i id="ckBar"></i></div><span class="hint" id="ckS" style="margin:0"></span></div></div>
 <div id="ckBox" style="margin-top:4px"></div>
 <p style="margin:12px 0 0">Os demais documentos da lista de verificação (itens 7 a 55) serão juntados pelos demais setores.</p>
-<div class="bar"><button type="button" class="btn ghost sm" id="ckC">Limpar marcações</button></div>
+<div class="bar"><button type="button" class="btn ghost sm" id="lvd">Baixar lista completa (.docx)</button><button type="button" class="btn ghost sm" id="ckC">Limpar marcações</button><span class="hint" id="lvm"></span></div>
 </div>
 
 <div class="panel sect">
@@ -764,9 +764,10 @@ function wTable(tb){const wd=[640,3100,1100,900,1700,1774],bd='<w:tblBorders>'+[
  return `<w:tbl><w:tblPr><w:tblW w:w="9214" w:type="dxa"/>${bd}<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${wd.map(x=>`<w:gridCol w:w="${x}"/>`).join('')}</w:tblGrid>`+
   tr(tb.h.map((h,i)=>cell(h,i,{b:1,sh:1,al:'center'})).join(''))+tb.g.map(([t,rs])=>tr(cell(t,0,{span:1,b:1,sh:1,al:'center'}))+rs.map(r=>tr(r.map((x,i)=>cell(x,i,{al:i===0?'center':undefined})).join(''))).join('')).join('')+'</w:tbl><w:p><w:pPr><w:spacing w:after="120"/></w:pPr></w:p>'}
 const DLP=(window.claude&&typeof claude.use==='function')?claude.use('downloads').catch(()=>null):Promise.resolve(null);
-async function baixarDocx(){const m=$('#dcxm');if(!MIN){m.textContent='Não há minuta para gerar.';return}m.textContent='Gerando...';
+async function baixarDocx(){const m=$('#dcxm');if(!MIN){m.textContent='Não há minuta para gerar.';return}
+ await gerarDocx(MIN.B.map(b=>b.tb?wTable(b.tb):wPara(b.t,b)).join(''),MIN.nome,m)}
+async function gerarDocx(body,nome,m){m.textContent='Gerando...';
  let img=null;for(const u of ['timbrado.png','https://raw.githubusercontent.com/matheusjcandido/calculadora-reajuste/main/timbrado.png']){try{const rp=await fetch(u);if(rp.ok){img=new Uint8Array(await rp.arrayBuffer());break}}catch(e){}}
- const body=MIN.B.map(b=>b.tb?wTable(b.tb):wPara(b.t,b)).join('');
  const sect=`<w:sectPr>${img?'<w:headerReference w:type="default" r:id="rIdH"/>':''}<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1843" w:right="991" w:bottom="1843" w:left="1701" w:header="284" w:footer="709" w:gutter="0"/></w:sectPr>`;
  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W}><w:body>${body}${sect}</w:body></w:document>`;
  const sty=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="pt-BR"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style></w:styles>`;
@@ -780,9 +781,91 @@ async function baixarDocx(){const m=$('#dcxm');if(!MIN){m.textContent='Não há 
  if(img)files.push({n:'word/header1.xml',d:hdr},{n:'word/_rels/header1.xml.rels',d:rel(`<Relationship Id="rIdI" Type="${R}image" Target="media/timbrado.png"/>`)},{n:'word/media/timbrado.png',d:img});
  const blob=zipStore(files);
  const dl=await Promise.race([DLP,new Promise(r=>setTimeout(()=>r(null),1500))]);
- if(dl){try{await dl.save({filename:MIN.nome,data:blob})}catch(e){m.textContent='Download cancelado.';return}}
- else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=MIN.nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+ if(dl){try{await dl.save({filename:nome,data:blob})}catch(e){m.textContent='Download cancelado.';return}}
+ else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
  m.textContent=img?'Arquivo gerado.':'Arquivo gerado sem o timbrado (imagem não encontrada).'}
+
+/* lista de verificação completa (.docx) */
+function wTbl(w,rows){const tot=w.reduce((a,b)=>a+b,0),bd='<w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(x=>`<w:${x} w:val="single" w:sz="4" w:space="0" w:color="808080"/>`).join('')+'</w:tblBorders>';
+ const cell=(c,i)=>{const sp=c.span||1,wd=w.slice(i,i+sp).reduce((a,b)=>a+b,0);return `<w:tc><w:tcPr><w:tcW w:w="${wd}" w:type="dxa"/>${sp>1?`<w:gridSpan w:val="${sp}"/>`:''}${c.sh?'<w:shd w:val="clear" w:color="auto" w:fill="D9D9D9"/>':''}<w:vAlign w:val="${c.va||'center'}"/></w:tcPr>`+String(c.t).split('\n').map(l=>`<w:p><w:pPr><w:spacing w:before="30" w:after="30"/><w:jc w:val="${c.al||'left'}"/></w:pPr>${wRuns(c.b&&l?'**'+l+'**':l,c.sz||20)}</w:p>`).join('')+'</w:tc>'};
+ return `<w:tbl><w:tblPr><w:tblW w:w="${tot}" w:type="dxa"/>${bd}<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${w.map(x=>`<w:gridCol w:w="${x}"/>`).join('')}</w:tblGrid>`+
+  rows.map(r=>{let i=0;return `<w:tr><w:trPr><w:cantSplit/></w:trPr>`+r.map(c=>{const h=cell(c,i);i+=c.span||1;return h}).join('')+'</w:tr>'}).join('')+'</w:tbl>'}
+const AP='Ato posterior',CTR='Contratos',FIN='Financeiro';
+const LV=[[null,[
+ ['Cópia da solicitação de reajuste exarada pela empresa contratada','Fiscal'],
+ ['Parecer técnico sobre a viabilidade do apostilamento (assinado pelo fiscal e pelo gestor)\nObs.:\n2.1 Se o contrato possui cláusula regularizando o direito da contratada ao reajuste (Lei nº 14.133/2021, art. 92, § 3º);\n2.2 se a referida cláusula disciplina a necessidade de observar o interregno mínimo de um ano, com data-base vinculada à data do orçamento estimado ou do último reajuste, para a concessão do reajuste pleiteado (Lei nº 14.133/2021, art. 92, §§ 3º e 4º, I);\n2.3 se o reajuste foi solicitado durante a vigência do contrato (Lei nº 14.133/2021, art. 131, parágrafo único).','Fiscal e gestor'],
+ ['Verificação, por parte do fiscal e do gestor do contrato, para determinar se o prazo entre a proposta e o adimplemento não ocorreu por culpa da empresa contratada, devidamente assinada pelo fiscal e pelo gestor\n3.1 Anexar relatório de avaliação dos IMR dos meses correspondentes para reajuste','Fiscal e gestor'],
+ ['Extrato de publicação da portaria da fiscalização e gestão contratual','Fiscal'],
+ ['Quadro resumo financeiro do contrato (assinado pelo fiscal e pelo gestor)','Fiscal'],
+ ['Aviso DOS/SEAP','Fiscal'],
+ ['Resumo financeiro indicando o(s) período(s) e valor(es) a ser(em) reajustado(s), devidamente assinado pelo responsável','Financeiro/ contador/ colaborador indicado'],
+ ['Tabela da memória de cálculo, devidamente assinada pelo responsável','Financeiro/ contador/ colaborador indicado'],
+ ['Cópia do edital de licitação publicado (incluído como anexo)',FIN],
+ ['Cópia da proposta apresentada pela empresa',CTR],
+ ['Cópia da planilha orçamentária do processo licitatório',CTR],
+ ['Cópia do contrato formalizado',CTR],
+ ['Publicações:\n13.1 Extrato de publicação do contrato no Diário Oficial;\n13.2 Extrato de publicação no sistema GMS*;\n13.3 Comprovante de publicação do contrato no PNCP (Lei nº 14.133/2021, art. 94);\n13.4 Comprovante de publicação dos aditivos anteriores no PNCP, se houver (Lei nº 14.133/2021, art. 94)',CTR],
+ ['Cópia da apólice de garantia de execução do contrato acompanhada da devida GRC (Guia de Recolhimento de Caução)',CTR],
+ ['Cópia dos termos aditivos e termos de apostilamento, se houver',CTR],
+ ['Relatório de saldo financeiro do contrato (saldo contratual x adimplidos)',CTR],
+ ['Declaração da quantidade de termos aditivos e termos de apostilamento',CTR],
+ ['Cópia do decreto de nomeação do Diretor-Presidente',CTR],
+ ['Cópia do instrumento de delegação de competências (se houver)',CTR],
+ ['Cópia do parecer da Diretoria Jurídica - FUNDASEG','Núcleo jurídico'],
+ ['Minuta de Termo de Apostilamento',CTR],
+ ['Convocação**',CTR]],
+ ['* Verificar se há protocolos tramitando paralelamente na aba "Solicitações de Aditivos", a fim de evitar conflitos de informações.','!!** A convocação é realizada por e-mail enviado à empresa contratada, visando à apresentação das documentações atualizadas e à emissão do endosso da garantia contemplando o novo valor.!!']],
+ ['HABILITAÇÃO, REGULARIDADE FISCAL E TRABALHISTA',[
+ ['Certidão de Regularidade com a Fazenda Federal, inclusive quanto aos débitos e às contribuições previdenciárias',CTR],
+ ['Certidão de Regularidade com a Fazenda Estadual do Paraná',CTR],
+ ['Certidão de Regularidade com a Fazenda do Estado de origem (quando sediada em outro Estado)',CTR],
+ ['Certidão de Regularidade com a Fazenda Municipal',CTR],
+ ['Certidão de Regularidade perante a Justiça do Trabalho',CTR],
+ ['Certificado de Regularidade com o Fundo de Garantia por Tempo de Serviço - FGTS',CTR],
+ ['Certidão de Falência e Concordata',CTR,AP],
+ ['Certificado de Regularidade Fiscal - GMS',CTR],
+ ['Prova de inscrição ativa no Cadastro Nacional de Pessoa Jurídica - CNPJ',CTR],
+ ['Cadastro atualizado da empresa no sistema de Gestão de Materiais e Serviços - GMS da SEAP',CTR,AP]]],
+ ['DOCUMENTOS ORÇAMENTÁRIOS E FINANCEIROS',[
+ ['Informação do setor competente indicando a dotação orçamentária, conforme cronograma físico-financeiro, demonstrando a existência de previsão de recursos que assegurem o pagamento das obrigações relativas ao exercício financeiro em curso',FIN],
+ ['Quadro de Detalhamento da Despesa - QDD ou documento equivalente',FIN],
+ ['Declaração de Adequação da Despesa e de Regularidade do Pedido - DAD',FIN],
+ ['Ato de autorização para a realização da despesa','Diretor-Presidente'],
+ ['Cópia da nota de empenho (após a autorização)',FIN]]],
+ ['CONSULTAS PRÉVIAS OBRIGATÓRIAS',[
+ ['Consulta à relação de empresas suspensas ou impedidas de contratar - GMS\nhttps://www.gms.pr.gov.br/gms/registrarOcorrencia2.do?action=iniciarProcesso',CTR],
+ ['Consulta ao TCU\nhttps://certidoes-apf.apps.tcu.gov.br\n(este site inclui a consulta no TCU, CNJ, Portal da Transparência - CEIS e CNEP)',CTR],
+ ['Consulta ao TCE\nhttps://crcap.tce.pr.gov.br/ConsultarImpedidos.aspx',CTR],
+ ['Consulta SICAF\nhttps://www3.comprasnet.gov.br/sicaf-web/index.jsf',CTR],
+ ['Consulta ao CADIN/SEFA do Estado do Paraná\nhttps://www.cadin.pr.gov.br/Pagina/Estou-Inscrito',CTR]]],
+ ['ATUALIZAÇÕES OBRIGATÓRIAS POR PARTE DA CONTRATADA/SETOR COMPETENTE',[
+ ['Certidões de regularidade fiscal em plena validade (FGTS, Certidão Conjunta Tributária e Dívida para com a União, Estaduais e Municipais e Certidão Negativa Trabalhista)',CTR,AP],
+ ['Certidão de Falência e Concordata',CTR,AP],
+ ['Cadastro atualizado da empresa no sistema de Gestão de Materiais e Serviços - GMS da SEAP',CTR,AP],
+ ['Endosso do seguro-garantia validado (abrangendo o novo valor contratual)',CTR,AP],
+ ['Validação do seguro recebido junto ao emissor','',''],
+ ['Conferência do seguro-garantia junto à SUSEP',CTR,AP],
+ ['Guia de Recolhimento de Caução - GRC',CTR,AP]]],
+ ['LANÇAMENTOS OBRIGATÓRIOS',[
+ ['Lançamento na planilha de controle principal do Setor de Contratos',CTR,AP],
+ ['Lançamento do apostilamento no sistema GMS',CTR,AP],
+ ['Relatório de pendências do contrato - GMS',CTR,AP],
+ ['Remeter informe ao fiscal/gestor da anotação realizada',CTR,AP],
+ ['Remeter informe às unidades de controle interno, considerando as atualizações junto aos órgãos de controle',CTR,AP],
+ ['Inserir no drive ou pasta específica (cópia do termo, registro no sistema GMS, publicação se houver, informações orçamentárias e empenho, apólice de garantia contratual atualizada)',CTR,AP]]]];
+async function baixarLista(){const m=$('#lvm');
+ const ctr=EXR?'':$('#r_ctr').value.trim(),prot=EXR?'':$('#r_prot').value.trim();
+ const w=[600,5414,1800,1400],rows=[[{t:'Protocolo nº '+(prot||''),span:4}],[{t:'Contrato nº '+(ctr.replace(/^contrato\s*n[º°o.]*\s*/i,'')||''),span:4}],
+  [{t:'',sh:1},{t:'DOCUMENTOS DE INSTRUÇÃO',b:1,sh:1,al:'center'},{t:'SETOR RESPONSÁVEL',b:1,sh:1,al:'center'},{t:'FOLHAS',b:1,sh:1,al:'center'}]];
+ let n=0;for(const [sec,its,notas] of LV){if(sec)rows.push([{t:sec,span:4,b:1,sh:1,al:'center'}]);
+  for(const [d,st,fl] of its){n++;rows.push([{t:String(n),al:'center'},{t:d,al:'both'},{t:st,al:'center'},{t:fl||'',al:'center'}])}
+  if(notas)rows.push([{t:notas.join('\n'),span:4,al:'both'}])}
+ const nota=wTbl([9214],[[{t:'Nota explicativa:\nI. A publicação do termo de apostilamento não é obrigatória, pois não se trata de uma alteração do contrato.\nII. **BASE LEGAL**\n**1. Legislação Federal:**\nArt. 136, inciso IV, da Lei nº 14.133/2021.\nArts. 45 e 48 da Lei Complementar nº 101/2000.',al:'left'}]]);
+ const ass=wTbl([4607,4607],[[{t:'__________, ___ de __________ de _____.',al:'center'},{t:'__________, ___ de __________ de _____.',al:'center'}],[{t:'(local)',al:'center'},{t:'(local)',al:'center'}],[{t:'xxxxxxxxxx\n(função)\nFUNDASEG\n(preenchido por)',al:'center'},{t:'xxxxxxxxxx\n(coordenador da área)\nFUNDASEG\n(revisado por)',al:'center'}]]);
+ const gap='<w:p><w:pPr><w:spacing w:after="120"/></w:pPr></w:p>';
+ const body=wPara('**LISTA DE VERIFICAÇÃO**',{al:'c',k:1})+wPara('**INSTRUÇÃO PRÉVIA AO TERMO DE APOSTILAMENTO DE REAJUSTE NO VALOR DO CONTRATO**',{al:'c',sz:22})+wTbl(w,rows)+gap+nota+gap+ass;
+ const nm='Lista-verificacao-reajuste'+(ctr?'-'+ctr.replace(/^contrato\s*n[º°o.]*\s*/i,'').replace(/-?GMS$/i,'').replace(/[^\w-]+/g,'-').replace(/^-+|-+$/g,''):'')+'.docx';
+ await gerarDocx(body,nm,m)}
 
 /* checklist */
 const CK=[["Gestor e fiscal", ["Cópia da solicitação de reajuste apresentada pela contratada", "Parecer técnico sobre a viabilidade do apostilamento, assinado pelo fiscal e pelo gestor", "Verificação, pelo fiscal e pelo gestor, de que o prazo entre a proposta e o adimplemento não decorreu de culpa da contratada, com o relatório de avaliação dos IMR dos meses correspondentes", "Extrato de publicação da portaria de fiscalização e gestão contratual", "Quadro resumo financeiro do contrato, assinado pelo fiscal e pelo gestor", "Aviso DOS/SEAP"]]];
@@ -794,6 +877,7 @@ function ckCount(){const n=Object.values(CKS).filter(Boolean).length;$('#ckS').t
 document.addEventListener('change',e=>{const n=e.target.dataset&&e.target.dataset.ck;if(n===undefined)return;CKS[n]=e.target.checked;try{localStorage.setItem('reaj-ck3',JSON.stringify(CKS))}catch(x){}ckCount()});
 document.addEventListener('click',e=>{const t=e.target.closest('.tip');document.querySelectorAll('.tip.on').forEach(x=>{if(x!==t)x.classList.remove('on')});if(t){e.preventDefault();t.classList.toggle('on')}});
 $('#goItens').addEventListener('click',()=>{const p=$('#itensPanel');p.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});const f=p.querySelector('input');if(f)f.focus({preventScroll:true})});
+$('#lvd').addEventListener('click',()=>{baixarLista().catch(e=>{$('#lvm').textContent='Não foi possível gerar o arquivo.'})});
 $('#ckC').addEventListener('click',()=>{CKS={};try{localStorage.removeItem('reaj-ck3')}catch(x){}ckRender()});
 ckRender();
 
