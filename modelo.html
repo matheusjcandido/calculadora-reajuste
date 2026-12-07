@@ -597,7 +597,7 @@ function render(){
  draw(C);mem(r);apost(r);timeline(r);
  const lm=lastM(k);
  $('#upBcb').hidden=!S[k].sgs;
- $('#upInfo').innerHTML=upTxt(k,lm);$('#indS').textContent=S[k].desc+(lm?' Dados até '+mL(lm)+'.':'');
+ $('#upInfo').innerHTML=upTxt(k,lm);$('#indS').textContent=(k==='manual'?S[k].desc:'')+(lm?(k==='manual'?' ':'')+'Dados até '+mL(lm)+'.':'');
  const lk=$('#bcbLink');if(S[k].sgs){lk.href='https://api.bcb.gov.br/dados/serie/bcdata.sgs.'+S[k].sgs+'/dados?formato=json&dataInicial=01/01/2016';lk.textContent='abrir série '+S[k].sgs+' ('+S[k].nome+') no Banco Central'}
 }
 
