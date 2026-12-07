@@ -181,7 +181,7 @@ footer svg{height:16px;width:auto}
 <section id="tab-r">
 <div class="grid">
 <form class="panel" id="fr" autocomplete="off">
-<div class="note exn" id="exR"><b>Exemplo ilustrativo.</b> Os textos em cinza somem quando você digita, e as datas de exemplo são apagadas na primeira edição. <button type="button" class="btn ghost sm" id="exRb">Começar do zero</button></div>
+<div class="note exn" id="exR"><b>Dados fictícios.</b> O formulário está preenchido com um exemplo. Os dados de exemplo são removidos quando qualquer campo é alterado. <button type="button" class="btn ghost sm" id="exRb">Limpar formulário</button></div>
 <fieldset><legend>CONTRATO</legend>
 <label for="r_ctr">Contrato</label><input id="r_ctr" placeholder="Contrato nº 000/2025 (exemplo)" data-ex="Contrato nº 000/2025 (exemplo)">
 <div class="row2"><div><label for="r_emp">Contratada</label><input id="r_emp" placeholder="Empresa Exemplo Ltda." data-ex="Empresa Exemplo Ltda."></div><div><label for="r_prot">Protocolo</label><input id="r_prot" placeholder="00.000.000-0" data-ex="00.000.000-0"></div></div>
@@ -190,38 +190,38 @@ footer svg{height:16px;width:auto}
 </fieldset>
 
 <fieldset><legend>DATA-BASE</legend>
-<label for="r_orc">Data do orçamento estimado</label><input type="date" id="r_orc" data-ex="1" value="2025-06-16"><div class="hint">Data da pesquisa de preços que formou o valor estimado (art. 23). É a data-base do reajuste (Lei 14.133, art. 25, § 7º, e art. 92, § 3º).</div>
+<label for="r_orc">Data do orçamento estimado</label><input type="date" id="r_orc" data-ex="1" value="2025-06-16"><div class="hint">Data-base do reajuste (Lei 14.133/2021, art. 25, § 7º, e art. 92, § 3º). Consta da cláusula de reajuste ou do mapa de preços da fase preparatória.</div>
 </fieldset>
 
 <fieldset><legend>ÍNDICE</legend>
 <label for="r_ind">Índice previsto no contrato</label><select id="r_ind"></select><div class="hint" id="indS"></div>
 <label for="r_conv">Meses do índice</label>
 <select id="r_conv"><option value="A">Do mês da data-base ao mês anterior ao aniversário (padrão)</option><option value="B">Do mês seguinte à data-base ao mês do aniversário</option></select>
-<div class="hint">Padrão: I0 = número-índice do mês anterior à data-base; I = do mês anterior ao aniversário.</div>
+<div class="hint">No padrão, I0 é o número-índice do mês anterior à data-base e I, o do mês anterior ao aniversário.</div>
 <label class="chk"><input type="checkbox" id="r_neg" checked> Aplicar variação negativa, se houver</label>
 </fieldset>
 
 <fieldset><legend>VALOR</legend>
 <div class="seg" role="radiogroup" aria-label="Forma do cálculo"><span class="pill" id="segPill"></span><label><input type="radio" name="r_modo" value="valor" checked>Valor único</label><label><input type="radio" name="r_modo" value="itens">Por item</label></div>
 <div id="boxValor"><div class="row2"><div><label for="r_val">Valor a reajustar (R$)</label><input id="r_val" inputmode="decimal" placeholder="10.000,00" data-ex="10.000,00"></div><div><label for="r_nat">Esse valor é</label><select id="r_nat"><option>mensal</option><option>anual</option><option>unitário</option><option>do saldo a executar</option><option>global do contrato</option></select></div></div></div>
-<div id="boxItens" hidden><div class="hint" style="margin-top:8px">Preencha a tabela "Itens do contrato", abaixo do resultado.</div>
+<div id="boxItens" hidden><div class="hint" style="margin-top:8px">Informar os itens na tabela "Itens do contrato", abaixo dos resultados.</div>
 <div class="row2"><div><label for="r_dec">Casas decimais do preço</label><select id="r_dec"><option value="2">2 casas</option><option value="4">4 casas</option></select></div><div><label for="r_arr">Arredondamento</label><select id="r_arr"><option value="ciclo">A cada ciclo</option><option value="acum">Fator acumulado, uma vez</option></select></div></div></div>
 <label for="r_ja">Os preços informados estão no nível de</label><select id="r_ja"><option value="0">preço da data-base (nenhum reajuste)</option></select>
-<div class="hint">Em adesão a ata, o preço assinado pode já incluir ciclos de reajuste da ata, mesmo sem apostila neste contrato. Compare com a tabela de preços por vigência do órgão gerenciador.</div>
+<div class="hint">Em adesão a ata de registro de preços, verificar na tabela de preços do órgão gerenciador quantos ciclos de reajuste o preço contratado já contempla.</div>
 <label for="r_pago">Valor mensal faturado hoje (R$, opcional)</label><input id="r_pago" inputmode="decimal" placeholder="igual ao valor informado">
-<div class="hint">Use quando o contrato foi assinado com preços arredondados ou diferentes dos da tabela.</div>
+<div class="hint">Preencher somente se o valor faturado for diferente da soma dos itens, por exemplo quando o contrato arredondou os preços.</div>
 </fieldset>
 
 <fieldset><legend>DATAS DO CÁLCULO</legend>
 <div class="row2"><div><label for="r_ref">Calcular até</label><input type="date" id="r_ref"></div><div><label for="r_apo">Apostila prevista</label><input type="date" id="r_apo"></div></div>
-<div class="hint">O retroativo vai do início dos efeitos até o dia anterior à apostila.</div>
+<div class="hint">O retroativo é apurado do início dos efeitos financeiros até o dia anterior à assinatura da apostila.</div>
 <label for="r_venc">Ciclo vencido antes da assinatura</label>
 <select id="r_venc"><option value="prox">Efeitos só no aniversário seguinte (assinado sem ressalva)</option><option value="ini">Efeitos desde o início da vigência (com ressalva)</option></select>
 </fieldset>
-<fieldset><legend>COMPARTILHAR</legend>
+<fieldset><legend>LINK DO CÁLCULO</legend>
 <div class="bar" style="margin-top:0"><button type="button" class="btn ghost sm" id="lnkB">Copiar link deste cálculo</button><span class="hint" id="lnkM" style="margin:0"></span></div>
 <input id="lnkT" readonly hidden aria-label="Link deste cálculo" style="margin-top:8px">
-<div class="hint">O link guarda os dados preenchidos no próprio endereço. Quem abrir verá o mesmo cálculo; nada é gravado em servidor.</div>
+<div class="hint">Os dados preenchidos ficam no endereço do link e não são armazenados pela página.</div>
 </fieldset>
 </form>
 
@@ -245,19 +245,19 @@ footer svg{height:16px;width:auto}
 </div>
 <div class="res2">
 <div class="panel" id="tlPanel">
-<div class="head"><h2>Da pesquisa de preços ao reajuste</h2><span class="hint" id="tlS"></span></div>
+<div class="head"><h2>Linha do tempo do contrato</h2><span class="hint" id="tlS"></span></div>
 <div class="tl" id="tl"><div class="bands" id="tlB"></div><div class="track" id="tlT"></div><div class="labs" id="tlL"></div></div>
 <div class="explain" id="explain">
-<div class="on"><b>Data-base</b>Data do orçamento estimado, resultado da pesquisa de preços (art. 23 da Lei 14.133) feita na fase preparatória. É a data a que a Lei vincula o reajuste (art. 25, § 7º, e art. 92, § 3º), mesmo que a licitação ou a dispensa ocorra meses depois.</div>
-<div><b>Anualidade</b>O reajuste só vale a cada 12 meses contados da data-base (Lei 10.192/2001, art. 2º, § 1º). O primeiro aniversário é a data-base mais um ano; os seguintes, a cada ano depois dele.</div>
-<div><b>Meses do índice</b>Doze meses, do mês da data-base ao mês anterior ao aniversário. Para data-base em junho, o primeiro ciclo usa o índice de junho a maio.</div>
+<div class="on"><b>Data-base</b>Data do orçamento estimado, elaborado na fase preparatória com base na pesquisa de preços (Lei 14.133/2021, art. 23). O reajuste é vinculado a essa data (art. 25, § 7º, e art. 92, § 3º), ainda que a contratação ocorra depois.</div>
+<div><b>Anualidade</b>Interregno mínimo de 12 meses contados da data-base (Lei 10.192/2001, art. 2º, § 1º). Os reajustes seguintes contam 12 meses do anterior.</div>
+<div><b>Meses do índice</b>Período de 12 meses, do mês da data-base ao mês anterior ao aniversário. Com data-base em junho, o índice vai de junho a maio.</div>
 </div>
 </div>
 </div>
 
 <div class="panel sect" style="margin-top:14px">
 <h2>Ciclos de reajuste</h2>
-<div class="hint">Clique em um ciclo para ver e editar os índices.</div>
+<div class="hint">Selecionar o ciclo para consultar ou alterar os índices mensais.</div>
 <div class="scroll"><table id="tc"><thead><tr><th>Ciclo</th><th>Aniversário</th><th>Meses do índice</th><th class="n">Variação</th><th class="n">Valor antes</th><th class="n">Valor depois</th><th>Efeitos a partir de</th><th>Situação</th></tr></thead><tbody></tbody></table></div>
 </div>
 
@@ -266,7 +266,7 @@ footer svg{height:16px;width:auto}
 
 <div class="panel sect" id="itensPanel" hidden>
 <h2>Itens do contrato</h2>
-<div class="hint">Quantidade mensal estimada e preço unitário vigente. A apostila deve fixar os preços unitários, não só o percentual.</div>
+<div class="hint">Informar a quantidade mensal estimada e o preço unitário vigente de cada item. A apostila deve registrar os preços unitários reajustados.</div>
 <div class="scroll"><table id="ti"><thead><tr><th>Item</th><th class="n">Qtd/mês</th><th class="n">Preço atual</th><th class="n">Preço reajustado</th><th class="n">Mensal atual</th><th class="n">Mensal reajustado</th><th></th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
 <div class="bar"><button type="button" class="btn ghost sm" id="i_add">Adicionar item</button></div>
 </div>
@@ -276,10 +276,10 @@ footer svg{height:16px;width:auto}
 <h2 id="mT">Índices do ciclo</h2>
 <div class="hint" id="mS"></div>
 <div class="scroll"><table id="tm"><thead><tr><th>Mês</th><th class="n">Variação (%)</th><th>Fonte</th></tr></thead><tbody></tbody></table></div>
-<h3>Ou informe os números-índice</h3>
-<div class="hint">Com I0 e I preenchidos, a variação é (I - I0) / I0, como na série oficial (SIDRA/IBGE, Ipea, FGV).</div>
+<h3>Números-índice (opcional)</h3>
+<div class="hint">Informados I0 e I, a variação é calculada por (I - I0) / I0, conforme as séries oficiais do IBGE, do Ipea e da FGV.</div>
 <div class="row2"><div><label for="ni0" id="ni0l">I0</label><input id="ni0" inputmode="decimal" placeholder="ex.: 7.331,98"></div><div><label for="ni1" id="ni1l">I</label><input id="ni1" inputmode="decimal" placeholder="ex.: 7.657,73"></div></div>
-<label for="acu">Ou o acumulado de 12 meses publicado (%)</label><input id="acu" inputmode="decimal" placeholder="ex.: 4,4491">
+<label for="acu">Acumulado de 12 meses publicado (%, opcional)</label><input id="acu" inputmode="decimal" placeholder="ex.: 4,4491">
 </div>
 <div class="panel">
 <h2>Retroativo por competência</h2>
@@ -303,7 +303,7 @@ footer svg{height:16px;width:auto}
 
 <div class="panel sect">
 <div class="head"><h2>Peças do processo de reajuste</h2><div class="bar" style="margin:0;flex:1 1 200px;max-width:360px;flex-wrap:nowrap"><div class="progress"><i id="ckBar"></i></div><span class="hint" id="ckS" style="margin:0"></span></div></div>
-<div class="hint">As 18 peças, na ordem de tramitação. Marque o que já está nos autos; as marcações ficam salvas neste navegador.</div>
+<div class="hint">Documentos do processo de reajuste, na ordem de tramitação. As marcações ficam gravadas apenas neste navegador.</div>
 <div class="two" style="gap:0 28px;margin-top:8px"><ol class="ck" id="ck1"></ol><ol class="ck" id="ck2"></ol></div>
 <div class="bar"><button type="button" class="btn ghost sm" id="ckC">Limpar marcações</button></div>
 </div>
@@ -314,9 +314,9 @@ footer svg{height:16px;width:auto}
 <div class="bar"><button type="button" class="btn ghost" id="liveB">Consultar índices on-line agora</button><span class="hint" id="liveM"></span></div>
 <div id="upBcb">
 <ol>
-<li>Sem internet na página, abra a série do índice selecionado: <a id="bcbLink" href="#" target="_blank" rel="noopener">abrir série no Banco Central</a>.</li>
-<li>Selecione todo o texto da página (Ctrl+A ou Cmd+A) e copie.</li>
-<li>Cole abaixo e clique em Importar. Os dados ficam salvos neste navegador.</li>
+<li>Se a consulta on-line não funcionar, abrir a série do índice no Banco Central: <a id="bcbLink" href="#" target="_blank" rel="noopener">abrir série no Banco Central</a>.</li>
+<li>Selecionar todo o texto da página (Ctrl+A ou Cmd+A) e copiar.</li>
+<li>Colar no campo abaixo e clicar em Importar. Os dados ficam gravados apenas neste navegador.</li>
 </ol>
 <textarea id="imp" rows="3" placeholder='[{"data":"01/08/2025","valor":"-0.11"}, ...]'></textarea>
 <div class="bar"><button type="button" class="btn ghost" id="impB">Importar</button><button type="button" class="btn ghost" id="impC">Descartar importações</button><span class="hint" id="impM"></span></div>
@@ -388,32 +388,32 @@ footer svg{height:16px;width:auto}
 
 <section id="tab-g" hidden>
 <div class="cards">
-<div class="panel"><h2>A data-base, explicada</h2>
-<p>A data-base é a data a que os preços do contrato se referem. Dela se conta a anualidade e dela parte o período do índice: um preço "de junho de 2025" só pode ser corrigido pela inflação a partir de junho de 2025.</p>
-<p><b>Orçamento estimado.</b> Vem da pesquisa de preços (art. 23 da Lei 14.133), feita na fase preparatória, antes de publicar o edital ou abrir a dispensa. É a data-base que a Lei manda usar (arts. 25, § 7º, e 92, § 3º): os licitantes cotam com os preços daquele mercado, mesmo que a licitação demore meses.</p>
-<p><b>Anualidade.</b> O reajuste conta 12 meses a partir da data-base (Lei 10.192/2001, art. 2º, § 1º), e não da assinatura do contrato. A cláusula de reajuste do contrato deve indicar essa data e o índice.</p></div>
+<div class="panel"><h2>Data-base</h2>
+<p>A data-base é a data de referência dos preços do contrato. A partir dela contam-se a anualidade e o período do índice. Por exemplo, preço de junho de 2025 é corrigido pela variação do índice a partir de junho de 2025.</p>
+<p>A data-base corresponde à data do orçamento estimado, elaborado na fase preparatória com base na pesquisa de preços (Lei 14.133/2021, arts. 23, 25, § 7º, e 92, § 3º).</p>
+<p>O prazo de 12 meses para o reajuste conta-se da data-base (Lei 10.192/2001, art. 2º, § 1º). A cláusula de reajuste deve indicar a data-base e o índice.</p></div>
 <div class="panel"><h2>Preço desatualizado na assinatura</h2>
-<p>Quando o contrato é assinado depois de um aniversário da data-base, o preço já está vencido: deveria ter sido reajustado antes da assinatura ou assinado com ressalva expressa.</p>
-<p>Sem ressalva, a assinatura pode ser lida como aceite do preço até o aniversário seguinte (preclusão lógica). A calculadora mostra os dois cenários e a diferença entre eles; a escolha depende de parecer da DJU.</p>
-<p>Em adesão a ata, confira qual ciclo de preço da ata estava vigente na data da assinatura.</p></div>
-<div class="panel"><h2>Qual instrumento usar</h2>
+<p>Se o contrato for assinado após um aniversário da data-base, o preço deveria ter sido reajustado antes da assinatura, ou o contrato assinado com ressalva expressa.</p>
+<p>Sem ressalva, a assinatura pode caracterizar aceitação do preço até o aniversário seguinte (preclusão lógica). A calculadora apresenta os dois cenários. A definição depende de parecer da DJU.</p>
+<p>Em adesão a ata, verificar qual ciclo de preço da ata vigorava na data da assinatura.</p></div>
+<div class="panel"><h2>Reajuste, repactuação e revisão</h2>
 <p><b>Reajuste por índice</b>: contratos em geral e serviços contínuos sem dedicação exclusiva de mão de obra (arts. 25, § 7º, e 92, § 3º).</p>
 <p><b>Repactuação</b>: serviços contínuos com dedicação exclusiva ou predominância de mão de obra, a pedido, com planilha (arts. 25, § 8º, II, e 135).</p>
-<p><b>Revisão (reequilíbrio)</b>: fato imprevisível, a qualquer tempo, por termo aditivo (art. 124, II, d). Não usa esta calculadora.</p></div>
-<div class="panel"><h2>Erros que esta calculadora ajuda a evitar</h2>
+<p><b>Revisão (reequilíbrio)</b>: fato imprevisível, a qualquer tempo, por termo aditivo (art. 124, II, d). Não se aplica esta calculadora.</p></div>
+<div class="panel"><h2>Pontos de atenção</h2>
 <ul>
 <li>Acumulado de 12 meses terminado no mês errado.</li>
 <li>Percentual arredondado (4,44%) no lugar do calculado (4,4430%).</li>
 <li>Reajuste antes de completar 12 meses ou aplicado duas vezes.</li>
 <li>Apostila só com percentual, sem a tabela de preços unitários.</li>
 <li>Reajuste de parcela de execução instantânea ou de item de aditivo antes da sua anualidade.</li>
-<li>Retroativo esquecido no empenho do exercício.</li>
+<li>Retroativo não incluído no empenho do exercício.</li>
 </ul>
-<p class="hint">O índice e a data-base são os da cláusula de reajuste do contrato.</p></div>
+<p class="hint">Adotar o índice e a data-base previstos na cláusula de reajuste do contrato.</p></div>
 <div class="panel wide"><h2>Índices disponíveis</h2>
-<p>Os dados vêm do Banco Central (SGS), do IBGE (SIDRA) e do Ipea. Uma rotina automática do repositório grava os meses novos duas vezes por semana; ao abrir, a página também consulta o Banco Central e o IBGE e completa os meses que faltarem.</p>
-<div class="scroll"><table id="tIdx"><thead><tr><th>Índice</th><th>Órgão</th><th>Uso comum</th><th class="n">Dados até</th></tr></thead><tbody></tbody></table></div>
-<p class="hint">Sem fonte automática: IST (Anatel), para telecomunicações, e CUB (Sinduscon-PR), para obras. Use "Outro índice (digitar)" e junte a publicação oficial aos autos.</p></div>
+<p>Fontes: Banco Central (SGS), IBGE (SIDRA) e Ipea. As séries são atualizadas automaticamente às segundas e quintas-feiras. Ao abrir a página, o Banco Central e o IBGE também são consultados.</p>
+<div class="scroll"><table id="tIdx"><thead><tr><th>Índice</th><th>Órgão</th><th>Aplicação usual</th><th class="n">Dados até</th></tr></thead><tbody></tbody></table></div>
+<p class="hint">O IST (Anatel, telecomunicações) e o CUB (Sinduscon-PR, obras) não têm atualização automática. Selecionar "Outro índice (digitar)" e juntar aos autos a publicação oficial.</p></div>
 </div>
 </section>
 
@@ -490,8 +490,8 @@ function calc(){
  const ASS=pD($('#r_ass').value),INI=pD($('#r_ini').value),FIM=pD($('#r_fim').value),APO=pD($('#r_apo').value),venc=$('#r_venc').value;
  const dec=+$('#r_dec').value,arr=$('#r_arr').value,nat=md==='itens'?'mensal':$('#r_nat').value;
  let V=md==='itens'?IT().reduce((t,r)=>t+r2(r.q*r.p),0):pN(fv('#r_val'));
- if(!D0)return {err:'Informe a data do orçamento estimado, que é a data-base do reajuste.'};
- if(!R||!(V>0))return {err:'Informe a data do cálculo e um valor maior que zero.'};
+ if(!D0)return {err:'Informar a data do orçamento estimado (data-base do reajuste).'};
+ if(!R||!(V>0))return {err:'Informar a data do cálculo e um valor maior que zero.'};
  const b=absM(D0),cyc=[];
  for(let c=1;c<=40;c++){const A=addY(D0,c),due=dN(A)<=dN(R),s=b+12*(c-1)+(conv==='B'?1:0),x=acc(k,s),key=k+'|'+c+'|'+conv+'|'+crit;
   let pct=x.miss?null:r4((x.f-1)*100),src=x.miss?null:'mensal';
@@ -571,7 +571,7 @@ function render(){
  $('#k3').textContent=next?fD(next.A):'-';$('#k3s').textContent=next?(next.c+'º ciclo; índice de '+mL(next.s)+' a '+mL(next.s+11)):'';
  if(F.ok){tw('#f1',F.retro);$('#f1s').textContent=F.retroRows.length?(mL(F.retroRows[0].a)+' a '+mL(F.retroRows[F.retroRows.length-1].a)+', '+F.retroRows.length+' competência(s)'):'sem meses anteriores à apostila';
   $('#f2l').textContent='Empenho complementar em '+F.ano;tw('#f2',F.emp);$('#f2s').textContent='retroativo + '+fR(F.rest)+' até dez/'+F.ano;
-  if(F.glob!==undefined)tw('#f3',F.glob);else $('#f3').textContent='-';$('#f3s').textContent=F.glob!==undefined?('antes '+fR(F.glob0)+'; acréscimo de '+fR(F.glob-F.glob0)):'informe início e fim da vigência'}
+  if(F.glob!==undefined)tw('#f3',F.glob);else $('#f3').textContent='-';$('#f3s').textContent=F.glob!==undefined?('antes '+fR(F.glob0)+'; acréscimo de '+fR(F.glob-F.glob0)):'informar início e fim da vigência'}
  else{for(const id of ['#f1','#f2','#f3']){$(id).textContent='-';TW[id]=undefined}const why=r.nat!=='mensal'?'requer valor mensal':'sem reajuste devido';for(const id of ['#f1s','#f2s','#f3s'])$(id).textContent=why}
  const Ed=F.E||[];
  $('#tc tbody').innerHTML=cyc.map(y=>{const j=app.indexOf(y);return `<tr class="click${y.c===focus?' sel':''}" data-c="${y.c}"><td>${y.c}º</td><td class="n">${fD(y.A)}</td><td>${mL(y.s)} a ${mL(y.s+11)}</td><td class="n">${y.pct!==null?fP(y.pct,4)+'%':(y.partial!==null?fP(y.partial,4)+'% parcial':'-')}</td><td class="n">${y.before!==undefined?fR(y.before):'-'}</td><td class="n">${y.after!==undefined?fR(y.after):'-'}</td><td class="n">${j>=0&&Ed[j]!==undefined?fD(fromN(Ed[j])):'-'}</td><td><span class="tag ${y.st==='índices pendentes'?'m':(y.st==='devido'?'d':(y.st==='já aplicado'?'j':''))}">${esc(y.due?y.st:'ainda não devido')}</span></td></tr>`}).join('');
@@ -580,29 +580,29 @@ function render(){
   $('#ti tfoot').innerHTML=`<tr><th>Total mensal</th><td></td><td></td><td></td><td class="n"><b>${fR(M[0])}</b></td><td class="n"><b>${fR(cur)}</b></td><td></td></tr>`}
  /* meses */
  $('#mT').textContent='Índices do '+C.c+'º ciclo ('+S[k].nome+')';
- $('#mS').textContent=S[k].fonte==='manual'?'Índice digitado: preencha os meses, os números-índice ou o acumulado do ciclo.':'Valores de '+fonteLonga(k)+'. Para corrigir ou completar, digite o percentual do mês.';
+ $('#mS').textContent=S[k].fonte==='manual'?'Índice digitado: preencha os meses, os números-índice ou o acumulado do ciclo.':'Fonte: '+fonteLonga(k)+'. Para corrigir ou completar, informar o percentual do mês.';
  $('#tm tbody').innerHTML=C.ms.map(m=>`<tr><td>${mL(m.a)}</td><td class="n"><input data-a="${m.a}" inputmode="decimal" value="${m.r?fP(m.r.v,S[k].dec):''}" placeholder="-" style="width:7.5em;text-align:right"></td><td>${m.r?`<span class="tag${m.r.src==='manual'?' m':m.r.src==='online'?' d':''}">${FONTE[m.r.src]||m.r.src}</span>`:'<span class="tag">sem dado</span>'}</td></tr>`).join('');
  const ni=NI[C.key]||{};$('#ni0l').textContent='I0 ('+mL(C.s-1)+')';$('#ni1l').textContent='I ('+mL(C.s+11)+')';
  if(document.activeElement!==$('#ni0'))$('#ni0').value=ni.i0?fP(ni.i0,2):'';
  if(document.activeElement!==$('#ni1'))$('#ni1').value=ni.i1?fP(ni.i1,2):'';
  if(document.activeElement!==$('#acu'))$('#acu').value=ACU[C.key]!==undefined?fP(ACU[C.key],4):'';
  /* retroativo */
- if(F.ok){$('#rtS').textContent='Devido com os preços reajustados menos o faturado a '+fR(r.pago)+' por mês, proporcional aos dias quando os efeitos começam no meio do mês. Confirme com as medições reais.';
+ if(F.ok){$('#rtS').textContent='Devido com os preços reajustados menos o faturado a '+fR(r.pago)+' por mês, proporcional aos dias no mês de início dos efeitos. Conferir com as medições.';
   $('#trt tbody').innerHTML=F.retroRows.map(x=>`<tr><td>${mL(x.a)}${x.full?'':' (parcial)'}</td><td class="n">${fR(x.dev)}</td><td class="n">${fR(x.pag)}</td><td class="n">${fR(x.dif)}</td></tr>`).join('')||'<tr><td colspan="4">Nenhuma competência entre o início dos efeitos e a apostila.</td></tr>';
   $('#trt tfoot').innerHTML=`<tr><th>Total</th><td></td><td></td><td class="n"><b>${fR(F.retro)}</b></td></tr>`}
  else{$('#rtS').textContent=r.nat!=='mensal'?'O retroativo exige valor mensal ou cálculo por item.':'Sem reajuste devido.';$('#trt tbody').innerHTML='';$('#trt tfoot').innerHTML=''}
  /* alertas */
  const al=[];
  if(r.vencidos.length){const v=r.vencidos.map(y=>y.c+'º ciclo ('+fD(y.A)+')').join(', ');const alt=r.finAlt;
-  al.push(`<div class="alert"><b>Preço desatualizado na assinatura.</b> O contrato foi assinado em ${fD(r.ASS)}, depois do aniversário do ${v}, e o preço informado não inclui esse reajuste. ${r.venc==='prox'?'O cálculo aplica esse ciclo só a partir do aniversário seguinte, como se a assinatura sem ressalva tivesse aceitado o preço.':'O cálculo aplica esse ciclo desde o início da vigência.'}${alt&&alt.ok?` No outro cenário, o retroativo seria ${fR(alt.retro)} (diferença de ${fR(alt.retro-F.retro)})${alt.glob!==undefined?' e o valor global '+fR(alt.glob):''}.`:''} Junte a ressalva, se houver, e peça parecer da DJU.</div>`)}
+  al.push(`<div class="alert"><b>Preço desatualizado na assinatura.</b> O contrato foi assinado em ${fD(r.ASS)}, depois do aniversário do ${v}, e o preço informado não inclui esse reajuste. ${r.venc==='prox'?'O cálculo aplica esse ciclo só a partir do aniversário seguinte, por ter havido assinatura sem ressalva.':'O cálculo aplica esse ciclo desde o início da vigência.'}${alt&&alt.ok?` No outro cenário, o retroativo seria ${fR(alt.retro)} (diferença de ${fR(alt.retro-F.retro)})${alt.glob!==undefined?' e o valor global '+fR(alt.glob):''}.`:''} Juntar a ressalva, se houver, e solicitar parecer da DJU.</div>`)}
  if(C.pct!==null&&C.src==='mensal'){const pr=acc(k,C.s-1),nx=acc(k,C.s+1);const t=[];if(!pr.miss)t.push(mL(C.s-1)+' a '+mL(C.s+10)+': '+fP(r4((pr.f-1)*100),4)+'%');if(!nx.miss)t.push(mL(C.s+1)+' a '+mL(C.s+12)+': '+fP(r4((nx.f-1)*100),4)+'%');
-  if(t.length)al.push(`<div class="ok">Acumulado correto deste ciclo: ${fP(C.pct,4)}% (${mL(C.s)} a ${mL(C.s+11)}). Janelas vizinhas, que não devem ser usadas: ${t.join('; ')}.</div>`)}
- if(C.pct===null)al.push(`<div class="alert">Faltam índices neste ciclo. ${S[k].fonte==='manual'?'Digite os meses, os números-índice ou o acumulado.':'O mês ainda não foi divulgado ou não foi carregado. Informe I0 e I, o acumulado publicado ou digite os valores.'}</div>`);
- if(C.pct!==null&&C.pct<0)al.push(`<div class="alert">Variação negativa no ciclo. ${r.neg?'O valor foi reduzido.':'O valor foi mantido.'} Verifique o que a cláusula prevê.</div>`);
- if(r.nDue>1&&r.ja===0&&!r.vencidos.length)al.push(`<div class="alert">Há ${r.nDue} ciclos devidos. Se o preço informado já foi reajustado, indique em "Os preços informados estão no nível de".</div>`);
- if(r.md==='itens'&&r.dec===4)al.push(`<div class="note">Preços com 4 casas e arredondamento ${r.arr==='ciclo'?'a cada ciclo':'pelo fator acumulado'}. Registre o método na memória; o faturamento arredonda o total a 2 casas.</div>`);
+  if(t.length)al.push(`<div class="ok">Variação acumulada do ciclo: ${fP(C.pct,4)}% (${mL(C.s)} a ${mL(C.s+11)}). Períodos deslocados em um mês, que não devem ser utilizados: ${t.join('; ')}.</div>`)}
+ if(C.pct===null)al.push(`<div class="alert">Índices incompletos neste ciclo. ${S[k].fonte==='manual'?'Informar os meses, os números-índice ou o acumulado.':'Mês ainda não divulgado ou não carregado. Informar I0 e I, o acumulado publicado ou os valores mensais.'}</div>`);
+ if(C.pct!==null&&C.pct<0)al.push(`<div class="alert">Variação negativa no ciclo. ${r.neg?'O valor foi reduzido.':'O valor foi mantido.'} Verificar a previsão contratual.</div>`);
+ if(r.nDue>1&&r.ja===0&&!r.vencidos.length)al.push(`<div class="alert">Há ${r.nDue} ciclos devidos. Caso o preço informado já esteja reajustado, indicar no campo "Os preços informados estão no nível de".</div>`);
+ if(r.md==='itens'&&r.dec===4)al.push(`<div class="note">Preços com 4 casas e arredondamento ${r.arr==='ciclo'?'a cada ciclo':'pelo fator acumulado'}. Registrar o método na memória de cálculo. O faturamento arredonda o total a 2 casas.</div>`);
  $('#alerts').innerHTML=al.join('');
- $('#chtT').textContent=C.pct!==null?`${S[k].nome} acumulou ${fP(C.pct,4)}% no ${C.c}º ciclo`:`${S[k].nome}: ${C.c}º ciclo em apuração`;
+ $('#chtT').textContent=C.pct!==null?`${S[k].nome}: variação acumulada de ${fP(C.pct,4)}% no ${C.c}º ciclo`:`${S[k].nome}: ${C.c}º ciclo em apuração`;
  $('#chtS').textContent='Variação acumulada mês a mês, de '+mL(C.s)+' a '+mL(C.s+11)+'. Aniversário em '+fD(C.A)+'.';
  draw(C);mem(r);apost(r);timeline(r);
  const lm=lastM(k);
@@ -726,7 +726,7 @@ document.addEventListener('change',e=>{const n=e.target.dataset&&e.target.datase
 $('#ckC').addEventListener('click',()=>{CKS={};try{localStorage.removeItem('reaj-ck')}catch(x){}ckRender()});
 ckRender();
 
-async function copy(id,msg){const ta=$(id);try{await navigator.clipboard.writeText(ta.value);$(msg).textContent='Copiado.'}catch(e){ta.removeAttribute('readonly');ta.select();ta.setAttribute('readonly','');$(msg).textContent='Texto selecionado. Use Ctrl+C ou Cmd+C.'}}
+async function copy(id,msg){const ta=$(id);try{await navigator.clipboard.writeText(ta.value);$(msg).textContent='Copiado.'}catch(e){ta.removeAttribute('readonly');ta.select();ta.setAttribute('readonly','');$(msg).textContent='Texto selecionado. Copiar com Ctrl+C ou Cmd+C.'}}
 $('#cp').addEventListener('click',()=>copy('#mem','#cpm'));$('#cpa').addEventListener('click',()=>copy('#apo','#cpam'));
 $('#fr').addEventListener('input',e=>{if(digita(e.target))exitR(e.target);if(['r_ind','r_orc','r_conv'].includes(e.target.id))focus=null;render()});
 $('#fr').addEventListener('submit',e=>e.preventDefault());
@@ -741,13 +741,13 @@ $('#i_add').addEventListener('click',()=>{exitR();items.push({d:'',q:null,p:null
 function exitR(keep){if(!EXR)return;EXR=false;document.querySelectorAll('#fr input[type=date][data-ex]').forEach(e=>{if(e!==keep)e.value=''});$('#exR').hidden=true;focus=null}
 $('#exRb').addEventListener('click',()=>{exitR();render()});
 const digita=t=>t&&t.tagName==='INPUT'&&!['radio','checkbox'].includes(t.type);
-$('#impB').addEventListener('click',()=>{const k=$('#r_ind').value;if(!S[k].sgs){$('#impM').textContent='Escolha um índice do Banco Central.';return}
+$('#impB').addEventListener('click',()=>{const k=$('#r_ind').value;if(!S[k].sgs){$('#impM').textContent='Selecionar um índice do Banco Central.';return}
  try{const j=JSON.parse($('#imp').value.trim());if(!Array.isArray(j))throw 0;let n=0,mx=0;IMP[k]=IMP[k]||{};
   for(const o of j){const p=String(o.data).split('/');const a=Number(p[2])*12+Number(p[1])-1;const v=Number(String(o.valor).replace(',','.'));if(a>0&&isFinite(v)){IMP[k][a]=v;n++;mx=Math.max(mx,a)}}
   if(!n)throw 0;try{localStorage.setItem('reaj-imp',JSON.stringify(IMP))}catch(e){}
   $('#impM').textContent=n+' meses importados para '+S[k].nome+', até '+mL(mx)+'.';$('#imp').value='';focus=null;render()}
- catch(e){$('#impM').textContent='Não foi possível ler o texto. Cole o conteúdo completo da página do Banco Central.'}});
-$('#impC').addEventListener('click',()=>{IMP={};try{localStorage.removeItem('reaj-imp')}catch(e){}$('#impM').textContent='Importações descartadas; valendo os dados embutidos.';render()});
+ catch(e){$('#impM').textContent='Não foi possível ler o texto. Colar o conteúdo completo da página do Banco Central.'}});
+$('#impC').addEventListener('click',()=>{IMP={};try{localStorage.removeItem('reaj-imp')}catch(e){}$('#impM').textContent='Importações descartadas. Serão utilizados os dados já carregados.';render()});
 itemsHTML();
 
 function moveInd(){const b=document.querySelector('.tabs button[aria-selected=true]'),i=$('#ind');if(!b)return;i.style.left=b.offsetLeft+'px';i.style.width=b.offsetWidth+'px';i.style.top=(b.offsetTop+b.offsetHeight-48)+'px'}
@@ -806,7 +806,7 @@ async function online(manual){
  liveOk=ok>0;
  const h=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
  liveSt=liveOk?`Consulta on-line às ${h}: ${novos?novos+' mês(es) novo(s) além dos embutidos.':'nenhum mês novo além dos embutidos.'}`:'';
- $('#liveM').textContent=liveOk?liveSt:(manual?'Sem acesso ao Banco Central e ao IBGE neste momento; use os dados embutidos ou a importação abaixo.':'');
+ $('#liveM').textContent=liveOk?liveSt:(manual?'Não foi possível consultar o Banco Central e o IBGE. Serão utilizados os dados já carregados; se necessário, importar a série abaixo.':'');
  idxRows();if(novos||manual)render();
 }
 $('#liveB').addEventListener('click',()=>online(true));
@@ -827,7 +827,7 @@ function carregar(){const m=location.hash.match(/[#&]c=([\w-]+)/);if(!m)return;l
 $('#lnkB').addEventListener('click',async()=>{const u=location.href.split('#')[0]+'#c='+b64e(JSON.stringify(estado()));
  try{history.replaceState(null,'',u)}catch(e){}
  try{await navigator.clipboard.writeText(u);$('#lnkM').textContent='Link copiado.';$('#lnkT').hidden=true}
- catch(e){const t=$('#lnkT');t.value=u;t.hidden=false;t.select();$('#lnkM').textContent='Copie o link abaixo (Ctrl+C ou Cmd+C).'}});
+ catch(e){const t=$('#lnkT');t.value=u;t.hidden=false;t.select();$('#lnkM').textContent='Copiar o link abaixo (Ctrl+C ou Cmd+C).'}});
 carregar();
 render();idxRows();setTimeout(()=>online(false),400);
 moveInd();movePill();
