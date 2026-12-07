@@ -187,7 +187,7 @@ footer svg{height:16px;width:auto}
 </fieldset>
 
 <fieldset><legend>Data-base</legend>
-<label for="r_orc">Data do orçamento estimado</label><input type="date" id="r_orc" data-ex="1" value="2025-06-16"><div class="hint">Data-base do reajuste (Lei 14.133/2021, art. 25, § 7º, e art. 92, § 3º). Consta da cláusula de reajuste ou do mapa de preços da fase preparatória.</div>
+<label for="r_orc">Data do orçamento estimado</label><input type="date" id="r_orc" data-ex="1" value="2025-06-16"><div class="hint">Data-base do reajuste (Lei 14.133/2021, art. 25, § 7º, e art. 92, § 3º).</div>
 </fieldset>
 
 <fieldset><legend>Índice</legend>
@@ -592,8 +592,6 @@ function render(){
  const al=[];
  if(r.vencidos.length){const v=r.vencidos.map(y=>y.c+'º ciclo ('+fD(y.A)+')').join(', ');const alt=r.finAlt;
   al.push(`<div class="alert"><b>Preço desatualizado na assinatura.</b> O contrato foi assinado em ${fD(r.ASS)}, depois do aniversário do ${v}, e o preço informado não inclui esse reajuste. ${r.venc==='prox'?'O cálculo aplica esse ciclo só a partir do aniversário seguinte, por ter havido assinatura sem ressalva.':'O cálculo aplica esse ciclo desde o início da vigência.'}${alt&&alt.ok?` No outro cenário, o retroativo seria ${fR(alt.retro)} (diferença de ${fR(alt.retro-F.retro)})${alt.glob!==undefined?' e o valor global '+fR(alt.glob):''}.`:''} Juntar a ressalva, se houver, e solicitar parecer da DJU.</div>`)}
- if(C.pct!==null&&C.src==='mensal'){const pr=acc(k,C.s-1),nx=acc(k,C.s+1);const t=[];if(!pr.miss)t.push(mL(C.s-1)+' a '+mL(C.s+10)+': '+fP(r4((pr.f-1)*100),4)+'%');if(!nx.miss)t.push(mL(C.s+1)+' a '+mL(C.s+12)+': '+fP(r4((nx.f-1)*100),4)+'%');
-  if(t.length)al.push(`<div class="ok">Variação acumulada do ciclo: ${fP(C.pct,4)}% (${mL(C.s)} a ${mL(C.s+11)}). Períodos deslocados em um mês, que não devem ser utilizados: ${t.join('; ')}.</div>`)}
  if(C.pct===null)al.push(`<div class="alert">Índices incompletos neste ciclo. ${S[k].fonte==='manual'?'Informar os meses, os números-índice ou o acumulado.':'Mês ainda não divulgado ou não carregado. Informar I0 e I, o acumulado publicado ou os valores mensais.'}</div>`);
  if(C.pct!==null&&C.pct<0)al.push(`<div class="alert">Variação negativa no ciclo. ${r.neg?'O valor foi reduzido.':'O valor foi mantido.'} Verificar a previsão contratual.</div>`);
  if(r.nDue>1&&r.ja===0&&!r.vencidos.length)al.push(`<div class="alert">Há ${r.nDue} ciclos devidos. Caso o preço informado já esteja reajustado, indicar no campo "Os preços informados estão no nível de".</div>`);
