@@ -131,6 +131,7 @@ li{margin:4px 0}
 .ck label{display:flex;gap:12px;align-items:flex-start;font:400 16px var(--txt);margin:0;cursor:pointer}
 .ck input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--verde)}
 .ck b{font:500 15px var(--tit)}
+.ck .obs{display:block;color:var(--mute);font-size:15px;line-height:1.4;margin-top:2px}
 .ck li:has(input:checked) b{color:var(--verde)}
 .progress{height:6px;background:var(--line);border-radius:2px;overflow:hidden;flex:1;min-width:60px}
 .progress i{display:block;height:100%;background:var(--verde);border-radius:2px}
@@ -693,25 +694,25 @@ function apost(r){
 
 /* checklist */
 const CK=[['Capa do protocolo','Assunto: Contrato; Apostilamento; Reajuste. Interessado: a contratada.',''],
-['Pedido da contratada','Dispensável no reajuste de ofício.',''],
-['Comprovação dos poderes do signatário do pedido','Contrato social ou procuração.',''],
-['Comprovação do índice e da data-base','Série oficial do índice (Banco Central, IBGE, Ipea ou FGV) e orçamento estimado com a data da pesquisa de preços. Em adesão a ata, o aviso de reajuste do órgão gerenciador, completo.',''],
-['Cópia do contrato, com a cláusula de reajuste','Em adesão a ata, também a ata e as cláusulas do edital.',''],
+['Pedido da contratada','Não se aplica quando o reajuste é de ofício.',''],
+['Comprovação dos poderes do signatário do pedido','Juntar o contrato social ou a procuração.',''],
+['Comprovação do índice e da data-base','Juntar a série oficial do índice (Banco Central, IBGE, Ipea ou FGV) e o orçamento estimado com a data da pesquisa de preços. Em adesão a ata, juntar o aviso de reajuste completo do órgão gerenciador.',''],
+['Cópia do contrato, com a cláusula de reajuste','Em adesão a ata, juntar também a ata e as cláusulas do edital.',''],
 ['Portaria de designação do gestor e do fiscal','',''],
-['Manifestação do fiscal e do gestor','Sobre a regularidade da execução, as pendências e glosas, o atendimento dos requisitos do reajuste e a concordância com o pedido.',''],
-['Informação da Coordenadoria de Contratos','Índice, data-base, interregno de 12 meses, histórico de reajustes e início dos efeitos financeiros.',''],
-['Despacho da DAF que designa o responsável pela memória de cálculo','Segregação de funções (Lei 14.133/2021, art. 7º, § 1º).',''],
-['Memória de cálculo','Série do índice, critério de arredondamento, cenários e novo valor global.',''],
-['Apuração das diferenças por competência','Com base nas medições ou na bilhetagem e nas faturas já pagas.',''],
-['Regularidade fiscal e manutenção das condições de habilitação','Certidões atualizadas (Lei 14.133/2021, art. 92, XVI).',''],
-['Complementação da garantia contratual','Quando prevista no contrato, na proporção do acréscimo.',''],
-['Parecer da DJU','Quando houver preço desatualizado na assinatura ou pagamento retroativo.',''],
-['Disponibilidade orçamentária e empenho complementar','Empenho no exercício em que ocorre a despesa.',''],
-['Decisão do Diretor-Presidente','Após a memória de cálculo e o parecer, quando houver.',''],
-['Termo de apostilamento','Preços unitários reajustados, percentual, período do índice e início dos efeitos financeiros (Lei 14.133/2021, art. 136, I).',''],
-['Registro no GMS, publicação e comunicação à contratada','Publicação no DIOE e no PNCP.','']];
+['Manifestação do fiscal e do gestor','Deve tratar da regularidade da execução, das pendências e glosas, do atendimento aos requisitos do reajuste e da concordância com o pedido.',''],
+['Informação da Coordenadoria de Contratos','Deve indicar o índice, a data-base, o interregno de 12 meses, o histórico de reajustes e o início dos efeitos financeiros.',''],
+['Despacho da DAF que designa o responsável pela memória de cálculo','Atende à segregação de funções (Lei 14.133/2021, art. 7º, § 1º).',''],
+['Memória de cálculo','Deve conter a série do índice, o critério de arredondamento, os cenários e o novo valor global.',''],
+['Apuração das diferenças por competência','Elaborada com base nas medições ou na bilhetagem e nas faturas já pagas.',''],
+['Regularidade fiscal e manutenção das condições de habilitação','Juntar as certidões atualizadas (Lei 14.133/2021, art. 92, XVI).',''],
+['Complementação da garantia contratual','Somente quando prevista no contrato, na proporção do acréscimo.',''],
+['Parecer da DJU','Necessário quando houver preço desatualizado na assinatura ou pagamento retroativo.',''],
+['Disponibilidade orçamentária e empenho complementar','O empenho deve ser emitido no exercício em que ocorre a despesa.',''],
+['Decisão do Diretor-Presidente','Emitida após a memória de cálculo e o parecer, quando houver.',''],
+['Termo de apostilamento','Deve registrar os preços unitários reajustados, o percentual, o período do índice e o início dos efeitos financeiros (Lei 14.133/2021, art. 136, I).',''],
+['Registro no GMS, publicação e comunicação à contratada','Publicar no DIOE e no PNCP.','']];
 let CKS={};try{CKS=JSON.parse(localStorage.getItem('reaj-ck')||'{}')||{}}catch(e){CKS={}}
-function ckHTML(a,b){return CK.slice(a,b).map((c,i)=>{const n=a+i;return `<li><label><input type="checkbox" data-ck="${n}"${CKS[n]?' checked':''}><span><b>${n+1}. ${esc(c[0])}</b>${c[1]?' '+esc(c[1]):''}</span></label></li>`}).join('')}
+function ckHTML(a,b){return CK.slice(a,b).map((c,i)=>{const n=a+i;return `<li><label><input type="checkbox" data-ck="${n}"${CKS[n]?' checked':''}><span><b>${n+1}. ${esc(c[0])}</b>${c[1]?'<span class="obs">'+esc(c[1])+'</span>':''}</span></label></li>`}).join('')}
 function ckRender(){$('#ck1').innerHTML=ckHTML(0,9);$('#ck2').innerHTML=ckHTML(9,18);ckCount()}
 function ckCount(){const n=Object.values(CKS).filter(Boolean).length;$('#ckS').textContent=n+' de 18';$('#ckBar').style.width=(n/18*100)+'%'}
 document.addEventListener('change',e=>{const n=e.target.dataset&&e.target.dataset.ck;if(n===undefined)return;CKS[n]=e.target.checked;try{localStorage.setItem('reaj-ck',JSON.stringify(CKS))}catch(x){}ckCount()});
