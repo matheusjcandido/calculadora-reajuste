@@ -692,24 +692,24 @@ function apost(r){
 }
 
 /* checklist */
-const CK=[['Capa do protocolo com assunto e interessado corretos','Contrato; Apostilamento; Reajuste. Interessado: a contratada.','Protocolo e gestor'],
-['Pedido formal da contratada','Dispensável quando o reajuste é concedido de ofício.','Contratada'],
-['Prova de que o signatário representa a empresa','Contrato social ou procuração.','Gestor'],
-['Fonte do índice e prova da data-base','Série oficial (SGS, SIDRA, Ipea, FGV) e orçamento estimado com a data da pesquisa de preços; em ata, o aviso de reajuste completo.','Gestor'],
-['Cópia do contrato e da cláusula de reajuste','Em adesão a ata: a ata e as cláusulas do edital.','Gestor'],
-['Portaria de designação do gestor e do fiscal','','Gestor'],
-['Manifestação do fiscal e do gestor','Regularidade da execução, obrigações, pendências e glosas, requisitos do reajuste e concordância.','Fiscal e gestor'],
-['Informação da Coordenadoria de Contratos','Índice, data-base, interregno, histórico e efeitos financeiros.','Coordenadoria de Contratos'],
-['Despacho da DAF designando quem faz a memória','Segregação de funções.','DAF'],
-['Memória de cálculo item a item','Série do índice, método de arredondamento, cenários e novo valor global.','Designado pela DAF'],
-['Apuração das diferenças por competência','Medições ou bilhetagem e faturas já pagas.','Fiscal, com a contratada'],
-['Regularidade fiscal e manutenção da habilitação','','Gestor'],
-['Garantia de execução e reforço proporcional','Quando prevista no contrato.','Gestor'],
-['Parecer da DJU','Quando houver preço desatualizado na assinatura, ou retroativos.','DJU'],
-['Disponibilidade orçamentária e empenho complementar','No exercício em que a despesa ocorre.','Coordenadoria Financeira'],
-['Decisão do Diretor-Presidente','Depois da análise e da memória.','Presidência'],
-['Termo de apostilamento','Preços unitários por item, percentual, período do índice e início dos efeitos; assinado pela DAF.','Setor de Contratos'],
-['Registro no GMS, publicação e resposta à contratada','DIOE e PNCP.','Setor de Contratos']];
+const CK=[['Capa do protocolo','Assunto: Contrato; Apostilamento; Reajuste. Interessado: a contratada.',''],
+['Pedido da contratada','Dispensável no reajuste de ofício.',''],
+['Comprovação dos poderes do signatário do pedido','Contrato social ou procuração.',''],
+['Comprovação do índice e da data-base','Série oficial do índice (Banco Central, IBGE, Ipea ou FGV) e orçamento estimado com a data da pesquisa de preços. Em adesão a ata, o aviso de reajuste do órgão gerenciador, completo.',''],
+['Cópia do contrato, com a cláusula de reajuste','Em adesão a ata, também a ata e as cláusulas do edital.',''],
+['Portaria de designação do gestor e do fiscal','',''],
+['Manifestação do fiscal e do gestor','Sobre a regularidade da execução, as pendências e glosas, o atendimento dos requisitos do reajuste e a concordância com o pedido.',''],
+['Informação da Coordenadoria de Contratos','Índice, data-base, interregno de 12 meses, histórico de reajustes e início dos efeitos financeiros.',''],
+['Despacho da DAF que designa o responsável pela memória de cálculo','Segregação de funções (Lei 14.133/2021, art. 7º, § 1º).',''],
+['Memória de cálculo','Série do índice, critério de arredondamento, cenários e novo valor global.',''],
+['Apuração das diferenças por competência','Com base nas medições ou na bilhetagem e nas faturas já pagas.',''],
+['Regularidade fiscal e manutenção das condições de habilitação','Certidões atualizadas (Lei 14.133/2021, art. 92, XVI).',''],
+['Complementação da garantia contratual','Quando prevista no contrato, na proporção do acréscimo.',''],
+['Parecer da DJU','Quando houver preço desatualizado na assinatura ou pagamento retroativo.',''],
+['Disponibilidade orçamentária e empenho complementar','Empenho no exercício em que ocorre a despesa.',''],
+['Decisão do Diretor-Presidente','Após a memória de cálculo e o parecer, quando houver.',''],
+['Termo de apostilamento','Preços unitários reajustados, percentual, período do índice e início dos efeitos financeiros (Lei 14.133/2021, art. 136, I).',''],
+['Registro no GMS, publicação e comunicação à contratada','Publicação no DIOE e no PNCP.','']];
 let CKS={};try{CKS=JSON.parse(localStorage.getItem('reaj-ck')||'{}')||{}}catch(e){CKS={}}
 function ckHTML(a,b){return CK.slice(a,b).map((c,i)=>{const n=a+i;return `<li><label><input type="checkbox" data-ck="${n}"${CKS[n]?' checked':''}><span><b>${n+1}. ${esc(c[0])}</b>${c[1]?' '+esc(c[1]):''}</span></label></li>`}).join('')}
 function ckRender(){$('#ck1').innerHTML=ckHTML(0,9);$('#ck2').innerHTML=ckHTML(9,18);ckCount()}
