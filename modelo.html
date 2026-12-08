@@ -132,6 +132,9 @@ li{margin:4px 0}
 .ck input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--verde)}
 .ck b{font:500 15px var(--tit)}
 .cks{font:600 15px var(--tit);margin:20px 0 2px;color:var(--ink)}
+.req{color:#B42318;font-weight:700;margin-left:3px}
+#tab-r.pend .res>:not(#kpis),#tab-r.pend #kpis>.kpi:not(.main),#tab-r.pend .res2,#tab-r.pend .grid>.panel.sect,#tab-r.pend>.two.sect{display:none}
+#tab-r.pend #kpis{display:block;background:none}#tab-r.pend #k1s{color:#B42318;font-weight:600}
 .ckg,.cols2{columns:2;column-gap:28px}.ckg li,.cols2 li{break-inside:avoid}.cols2 li{margin:0 0 8px}.ckg li{margin:0}
 @media(max-width:860px){.ckg,.cols2{columns:1}}
 .ck li:has(input:checked) b{color:var(--verde)}
@@ -197,11 +200,11 @@ footer svg{height:16px;width:auto}
 </fieldset>
 
 <fieldset><legend>Data-base</legend>
-<label for="r_orc">Data do orçamento estimado<button type="button" class="tip" aria-label="Data-base do reajuste (Lei 14.133/2021, art. 25, § 7º, e art. 92, § 3º)." data-tip="Data-base do reajuste (Lei 14.133/2021, art. 25, § 7º, e art. 92, § 3º).">?</button></label><input type="date" id="r_orc" data-ex="1" value="2025-06-16">
+<label for="r_orc">Data do orçamento estimado<span class="req" title="Obrigatório para o cálculo">*</span><button type="button" class="tip" aria-label="Data-base do reajuste (Lei 14.133/2021, art. 25, § 7º, e art. 92, § 3º)." data-tip="Data-base do reajuste (Lei 14.133/2021, art. 25, § 7º, e art. 92, § 3º).">?</button></label><input type="date" id="r_orc" data-ex="1" value="2025-06-16">
 </fieldset>
 
 <fieldset><legend>Índice</legend>
-<label for="r_ind">Índice previsto no contrato</label><select id="r_ind"></select><div class="hint" id="indS"></div>
+<label for="r_ind">Índice previsto no contrato<span class="req" title="Obrigatório para o cálculo">*</span></label><select id="r_ind"></select><div class="hint" id="indS"></div>
 <label for="r_conv">Meses do índice<button type="button" class="tip" aria-label="No padrão, I0 é o número-índice do mês anterior à data-base e I, o do mês anterior ao aniversário. Pro rata die: usar quando a cláusula assim previr (comum em locação). Conta os dias exatos da data-base até a véspera do aniversário; o índice dos meses incompletos é proporcional aos dias." data-tip="No padrão, I0 é o número-índice do mês anterior à data-base e I, o do mês anterior ao aniversário. Pro rata die: usar quando a cláusula assim previr (comum em locação). Conta os dias exatos da data-base até a véspera do aniversário; o índice dos meses incompletos é proporcional aos dias (variação do mês ÷ dias do mês × dias do período).">?</button></label>
 <select id="r_conv"><option value="A">Do mês da data-base ao mês anterior ao aniversário (padrão)</option><option value="B">Do mês seguinte à data-base ao mês do aniversário</option><option value="D">Pro rata die (dias exatos do período)</option></select>
 <label class="chk"><input type="checkbox" id="r_neg" checked> Aplicar variação negativa, se houver</label>
@@ -209,7 +212,7 @@ footer svg{height:16px;width:auto}
 
 <fieldset><legend>Valor</legend>
 <div class="seg" role="radiogroup" aria-label="Forma do cálculo"><span class="pill" id="segPill"></span><label><input type="radio" name="r_modo" value="valor" checked>Valor único</label><label><input type="radio" name="r_modo" value="itens">Por item</label></div>
-<div id="boxValor"><div class="row2"><div><label for="r_val">Valor a reajustar (R$)</label><input id="r_val" inputmode="decimal" placeholder="10.000,00" data-ex="10.000,00"></div><div><label for="r_nat">Esse valor é</label><select id="r_nat"><option>mensal</option><option>anual</option><option>unitário</option><option>do saldo a executar</option><option>global do contrato</option></select></div></div></div>
+<div id="boxValor"><div class="row2"><div><label for="r_val">Valor a reajustar (R$)<span class="req" title="Obrigatório para o cálculo">*</span></label><input id="r_val" inputmode="decimal" placeholder="10.000,00" data-ex="10.000,00"></div><div><label for="r_nat">Esse valor é</label><select id="r_nat"><option>mensal</option><option>anual</option><option>unitário</option><option>do saldo a executar</option><option>global do contrato</option></select></div></div></div>
 <div id="boxItens" hidden><button type="button" class="btn ghost sm" id="goItens" style="margin-top:10px">Ir para a tabela de itens</button>
 <div class="row2"><div><label for="r_dec">Casas decimais do preço</label><select id="r_dec"><option value="2">2 casas</option><option value="4">4 casas</option></select></div><div><label for="r_arr">Arredondamento</label><select id="r_arr"><option value="ciclo">A cada ciclo</option><option value="acum">Fator acumulado, uma vez</option></select></div></div></div>
 <label for="r_ja">Os preços informados estão no nível de<button type="button" class="tip" aria-label="Em adesão a ata de registro de preços, verificar na tabela de preços do órgão gerenciador quantos ciclos de reajuste o preço contratado já contempla." data-tip="Em adesão a ata de registro de preços, verificar na tabela de preços do órgão gerenciador quantos ciclos de reajuste o preço contratado já contempla.">?</button></label><select id="r_ja"><option value="0">preço da data-base (nenhum reajuste)</option></select>
@@ -217,7 +220,7 @@ footer svg{height:16px;width:auto}
 </fieldset>
 
 <fieldset><legend>Datas do cálculo<button type="button" class="tip" aria-label="O retroativo é apurado do início dos efeitos financeiros até o dia anterior à assinatura da apostila." data-tip="O retroativo é apurado do início dos efeitos financeiros até o dia anterior à assinatura da apostila.">?</button></legend>
-<div class="row2"><div><label for="r_ref">Calcular até</label><input type="date" id="r_ref"></div><div><label for="r_apo">Apostila prevista</label><input type="date" id="r_apo"></div></div>
+<div class="row2"><div><label for="r_ref">Calcular até<span class="req" title="Obrigatório para o cálculo">*</span></label><input type="date" id="r_ref"></div><div><label for="r_apo">Apostila prevista</label><input type="date" id="r_apo"></div></div>
 <label for="r_venc">Ciclo vencido antes da assinatura</label>
 <select id="r_venc"><option value="prox">Efeitos só no aniversário seguinte (assinado sem ressalva)</option><option value="ini">Efeitos desde o início da vigência (com ressalva)</option></select>
 </fieldset>
@@ -265,7 +268,7 @@ footer svg{height:16px;width:auto}
 </div>
 
 <div class="panel sect" id="itensPanel" hidden>
-<h2>Itens do contrato<button type="button" class="tip" aria-label="Informar a quantidade mensal estimada e o preço unitário vigente de cada item. A apostila deve registrar os preços unitários reajustados." data-tip="Informar a quantidade mensal estimada e o preço unitário vigente de cada item. A apostila deve registrar os preços unitários reajustados.">?</button></h2>
+<h2>Itens do contrato<span class="req" title="Obrigatório para o cálculo">*</span><button type="button" class="tip" aria-label="Informar a quantidade mensal estimada e o preço unitário vigente de cada item. A apostila deve registrar os preços unitários reajustados." data-tip="Informar a quantidade mensal estimada e o preço unitário vigente de cada item. A apostila deve registrar os preços unitários reajustados.">?</button></h2>
 <div class="scroll"><table id="ti"><thead><tr><th>Item</th><th class="n">Qtd/mês</th><th class="n">Preço atual</th><th class="n">Preço reajustado</th><th class="n">Mensal atual</th><th class="n">Mensal reajustado</th><th></th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
 <div class="bar"><button type="button" class="btn ghost sm" id="i_add">Adicionar item</button></div>
 </div>
@@ -495,8 +498,8 @@ function calc(){
  const ASS=pD($('#r_ass').value),INI=pD($('#r_ini').value),FIM=pD($('#r_fim').value),APO=pD($('#r_apo').value),venc=$('#r_venc').value;
  const dec=+$('#r_dec').value,arr=$('#r_arr').value,nat=md==='itens'?'mensal':$('#r_nat').value;
  let V=md==='itens'?IT().reduce((t,r)=>t+r2(r.q*r.p),0):pN(fv('#r_val'));
- if(!D0)return {err:'Informar a data do orçamento estimado (data-base do reajuste).'};
- if(!R||!(V>0))return {err:'Informar a data do cálculo e um valor maior que zero.'};
+ const falta=[];if(!D0)falta.push('data do orçamento estimado');if(!R)falta.push('data em "Calcular até"');if(!(V>0))falta.push(md==='itens'?'quantidade e preço de ao menos um item':'valor a reajustar');
+ if(falta.length)return {err:'Para calcular, preencher: '+falta.join(', ')+'.'};
  const b=absM(D0),cyc=[];
  for(let c=1;c<=40;c++){const A=addY(D0,c),due=dN(A)<=dN(R),P0=addY(D0,c-1),x=conv==='D'?accD(k,dN(P0),dN(A)):acc(k,b+12*(c-1)+(conv==='B'?1:0)),s=x.s,e=x.e,key=k+'|'+c+'|'+conv+'|'+crit;
   let pct=x.miss?null:r4((x.f-1)*100),src=x.miss?null:'mensal';
@@ -563,6 +566,8 @@ function render(){
  dbNote();
  const md=modo();movePill();$('#boxValor').hidden=md!=='valor';$('#boxItens').hidden=md!=='itens';$('#itensPanel').hidden=md!=='itens';
  const r=calc();last=r;
+ {const k=$('#r_ind').value,lm=lastM(k);$('#upBcb').hidden=!S[k].sgs;$('#upInfo').innerHTML=upTxt(k,lm);$('#indS').textContent=(k==='manual'?S[k].desc:'')+(lm?(k==='manual'?' ':'')+'Dados até '+mL(lm)+'.':'');}
+ $('#tab-r').classList.toggle('pend',!!r.err);
  if(r.err){$('#k1').textContent='-';TW['#k1']=undefined;$('#k1s').textContent=r.err;$('#mem').value=r.err;$('#apo').value=r.err;return}
  const {k,cyc,M,app,next,fin:F}=r,cur=M[M.length-1];
  if(focus===null||!cyc.find(y=>y.c===focus))focus=(app.length?app[app.length-1]:(next||cyc[cyc.length-1])).c;
@@ -608,9 +613,6 @@ function render(){
  $('#chtT').textContent=C.pct!==null?`${S[k].nome}: variação acumulada de ${fP(C.pct,4)}% no ${C.c}º ciclo`:`${S[k].nome}: ${C.c}º ciclo em apuração`;
  $('#chtS').textContent='Variação acumulada mês a mês, de '+mL(C.s)+' a '+mL(C.e)+'. Aniversário em '+fD(C.A)+'.';
  draw(C);mem(r);apost(r);timeline(r);
- const lm=lastM(k);
- $('#upBcb').hidden=!S[k].sgs;
- $('#upInfo').innerHTML=upTxt(k,lm);$('#indS').textContent=(k==='manual'?S[k].desc:'')+(lm?(k==='manual'?' ':'')+'Dados até '+mL(lm)+'.':'');
  const lk=$('#bcbLink');if(S[k].sgs){lk.href='https://api.bcb.gov.br/dados/serie/bcdata.sgs.'+S[k].sgs+'/dados?formato=json&dataInicial=01/01/2016';lk.textContent='abrir série '+S[k].sgs+' ('+S[k].nome+') no Banco Central'}
 }
 
