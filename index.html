@@ -207,8 +207,8 @@ footer svg{height:16px;width:auto}
 
 <fieldset><legend>Índice</legend>
 <label for="r_ind">Índice previsto no contrato</label><select id="r_ind"></select><div class="hint" id="indS"></div>
-<label for="r_conv">Meses do índice<button type="button" class="tip" aria-label="No padrão, I0 é o número-índice do mês anterior à data-base e I, o do mês anterior ao aniversário." data-tip="No padrão, I0 é o número-índice do mês anterior à data-base e I, o do mês anterior ao aniversário.">?</button></label>
-<select id="r_conv"><option value="A">Do mês da data-base ao mês anterior ao aniversário (padrão)</option><option value="B">Do mês seguinte à data-base ao mês do aniversário</option></select>
+<label for="r_conv">Meses do índice<button type="button" class="tip" aria-label="No padrão, I0 é o número-índice do mês anterior à data-base e I, o do mês anterior ao aniversário. Pro rata die: usar quando a cláusula assim previr (comum em locação). Conta os dias exatos da data-base até a véspera do aniversário; o índice dos meses incompletos é proporcional aos dias." data-tip="No padrão, I0 é o número-índice do mês anterior à data-base e I, o do mês anterior ao aniversário. Pro rata die: usar quando a cláusula assim previr (comum em locação). Conta os dias exatos da data-base até a véspera do aniversário; o índice dos meses incompletos é proporcional aos dias (variação do mês ÷ dias do mês × dias do período).">?</button></label>
+<select id="r_conv"><option value="A">Do mês da data-base ao mês anterior ao aniversário (padrão)</option><option value="B">Do mês seguinte à data-base ao mês do aniversário</option><option value="D">Pro rata die (dias exatos do período)</option></select>
 <label class="chk"><input type="checkbox" id="r_neg" checked> Aplicar variação negativa, se houver</label>
 </fieldset>
 
@@ -257,7 +257,7 @@ footer svg{height:16px;width:auto}
 <div class="explain" id="explain">
 <div class="on"><b>Data-base</b>Data do orçamento estimado, elaborado na fase preparatória com base na pesquisa de preços (Lei 14.133/2021, art. 23). O reajuste é vinculado a essa data (art. 25, § 7º, e art. 92, § 3º), ainda que a contratação ocorra depois.</div>
 <div><b>Anualidade</b>Interregno mínimo de 12 meses contados da data-base (Lei 10.192/2001, art. 2º, § 1º). Os reajustes seguintes contam 12 meses do anterior.</div>
-<div><b>Meses do índice</b>Período de 12 meses, do mês da data-base ao mês anterior ao aniversário. Com data-base em junho, o índice vai de junho a maio.</div>
+<div id="exMes"><b>Meses do índice</b><span>Período de 12 meses, do mês da data-base ao mês anterior ao aniversário. Com data-base em junho, o índice vai de junho a maio.</span></div>
 </div>
 </div>
 </div>
@@ -462,7 +462,10 @@ const r4=x=>Math.round(x*1e4)/1e4;
 function pN(s){s=String(s||'').trim().replace(/\s|R\$/g,'');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return Number(s)}
 function val(k,a){const o=OV[k]&&OV[k][a];if(o!==undefined)return {v:o,src:'manual'};const im=IMP[k]&&IMP[k][a];if(im!==undefined&&im!==null)return {v:im,src:'sgs'};const i=a-START;if(i>=0&&i<S[k].v.length)return {v:S[k].v[i],src:S[k].fonte};const lv=LIVE[k]&&LIVE[k][a];if(lv!==undefined)return {v:lv,src:'online'};return null}
 function lastM(k){let m=S[k].v.length?START+S[k].v.length-1:null;for(const T of [IMP,LIVE])if(T[k])for(const a in T[k])m=Math.max(m||0,+a);return m}
-function acc(k,s){let f=1,miss=0;const ms=[];for(let i=0;i<12;i++){const a=s+i,r=val(k,a);ms.push({a,r});if(r)f*=1+r.v/100;else miss++}return {f,miss,ms}}
+function acc(k,s){let f=1,miss=0;const ms=[];for(let i=0;i<12;i++){const a=s+i,r=val(k,a);ms.push({a,r,w:1});if(r)f*=1+r.v/100;else miss++}return {f,miss,ms,s,e:s+11}}
+const perTxt=(r,y)=>r.conv==='D'?fD(y.P0)+' a '+fD(fromN(dN(y.A)-1))+', pro rata die':mL(y.s)+' a '+mL(y.e);
+const EXMES={A:'Período de 12 meses, do mês da data-base ao mês anterior ao aniversário. Com data-base em junho, o índice vai de junho a maio.',B:'Período de 12 meses, do mês seguinte à data-base ao mês do aniversário. Com data-base em junho, o índice vai de julho a junho.',D:'Dias exatos, da data-base à véspera do aniversário. Nos meses incompletos, a variação do mês é dividida pelos dias do mês e multiplicada pelos dias do período.'};
+function accD(k,p0,p1){let f=1,miss=0;const ms=[];const o=fromN(p0);let a=o.y*12+o.m;for(;;a++){const m0=Date.UTC(Math.floor(a/12),a%12,1)/864e5,m1=Date.UTC(Math.floor((a+1)/12),(a+1)%12,1)/864e5;if(m0>=p1)break;const d=Math.min(p1,m1)-Math.max(p0,m0),D=m1-m0;if(d<=0)continue;const r=val(k,a),w=d/D;ms.push({a,r,w,d,D});if(r)f*=1+r.v/100*w;else miss++}return {f,miss,ms,s:ms[0].a,e:ms[ms.length-1].a}}
 const opts=Object.keys(S).map(k=>`<option value="${k}">${esc(S[k].nome)}${S[k].org?' ('+S[k].org+')':''}</option>`).join('');
 $('#r_ind').innerHTML=opts;$('#p_ind').innerHTML=opts;
 const today=new Date(),iso=today.toISOString().slice(0,10);$('#r_ref').value=iso;$('#r_apo').value=iso;
@@ -500,12 +503,12 @@ function calc(){
  if(!D0)return {err:'Informar a data do orçamento estimado (data-base do reajuste).'};
  if(!R||!(V>0))return {err:'Informar a data do cálculo e um valor maior que zero.'};
  const b=absM(D0),cyc=[];
- for(let c=1;c<=40;c++){const A=addY(D0,c),due=dN(A)<=dN(R),s=b+12*(c-1)+(conv==='B'?1:0),x=acc(k,s),key=k+'|'+c+'|'+conv+'|'+crit;
+ for(let c=1;c<=40;c++){const A=addY(D0,c),due=dN(A)<=dN(R),P0=addY(D0,c-1),x=conv==='D'?accD(k,dN(P0),dN(A)):acc(k,b+12*(c-1)+(conv==='B'?1:0)),s=x.s,e=x.e,key=k+'|'+c+'|'+conv+'|'+crit;
   let pct=x.miss?null:r4((x.f-1)*100),src=x.miss?null:'mensal';
   if(S[k].ac[s]!==undefined&&conv==='A'){pct=S[k].ac[s];src='publicado'}
   if(ACU[key]!==undefined){pct=ACU[key];src='informado'}
   const ni=NI[key];if(ni&&ni.i0>0&&ni.i1>0){pct=r4((ni.i1-ni.i0)/ni.i0*100);src='ni'}
-  cyc.push({c,A,due,s,ms:x.ms,miss:x.miss,pct,src,key,partial:x.miss&&x.miss<12?r4((x.f-1)*100):null});if(!due)break}
+  cyc.push({c,A,P0,due,s,e,ms:x.ms,miss:x.miss,pct,src,key,partial:x.miss&&x.miss<x.ms.length?r4((x.f-1)*100):null});if(!due)break}
  const nDue=cyc.filter(y=>y.due).length;
  const sel=$('#r_ja');const ja=Math.min((JA_PEND!==null?JA_PEND:+sel.value)||0,nDue);JA_PEND=null;
  sel.innerHTML='<option value="0">preço da data-base (nenhum reajuste)</option>'+cyc.filter(y=>y.due).map(y=>`<option value="${y.c}">${y.c}º ciclo já aplicado (${fD(y.A)})</option>`).join('');sel.value=String(ja);
@@ -547,12 +550,12 @@ function timeline(r){
  if(r.INI&&(!r.ASS||dN(r.INI)!==dN(r.ASS)))add(r.INI,'Início da vigência','');
  r.cyc.forEach(y=>add(y.A,y.c+'º aniversário',y.due?'an':'nx'));
  add(r.APO,'Apostila prevista','ap');
- const ws=r.cyc.map(y=>({c:y.c,a:Date.UTC(Math.floor(y.s/12),y.s%12,1)/864e5,b:Date.UTC(Math.floor((y.s+12)/12),(y.s+12)%12,1)/864e5,s:y.s}));
+ const ws=r.cyc.map(y=>({c:y.c,a:Date.UTC(Math.floor(y.s/12),y.s%12,1)/864e5,b:Date.UTC(Math.floor((y.e+1)/12),(y.e+1)%12,1)/864e5,s:y.s,e:y.e}));
  const all=ev.map(e=>e.n).concat(ws.map(w=>w.a),ws.map(w=>w.b));
  let lo=Math.min(...all),hi=Math.max(...all);const pad=(hi-lo)*.04+10;lo-=pad;hi+=pad;
  const X=n=>(n-lo)/(hi-lo)*100;
  $('#tlB').style.height='30px';
- $('#tlB').innerHTML=ws.map(w=>`<div class="band${w.c===focus?' f':''}" style="left:${X(w.a)}%;width:${X(w.b)-X(w.a)}%" title="Índice do ${w.c}º ciclo">${W<640?w.c+'º':'Índice '+w.c+'º ciclo: '+mL(w.s)+' a '+mL(w.s+11)}</div>`).join('');
+ $('#tlB').innerHTML=ws.map(w=>`<div class="band${w.c===focus?' f':''}" style="left:${X(w.a)}%;width:${X(w.b)-X(w.a)}%" title="Índice do ${w.c}º ciclo">${W<640?w.c+'º':'Índice '+w.c+'º ciclo: '+mL(w.s)+' a '+mL(w.e)}</div>`).join('');
  ev.sort((a,b)=>a.n-b.n);
  const lanes=[];const pos=ev.map(e=>{const w=(e.t.length+(e.c==='db'?12:0))*7.4+14,px=Math.min(Math.max(X(e.n)/100*W,w/2),W-w/2);let l=0;while(lanes[l]!==undefined&&lanes[l]>px-w/2-6)l++;lanes[l]=px+w/2;return {e,l}});
  $('#tlT').innerHTML=ev.map(e=>`<span class="dot ${e.c}" style="left:${X(e.n)}%"></span>`).join('');
@@ -573,23 +576,23 @@ function render(){
  tw('#k1',cur);$('#miniV').textContent=fR(cur);
  $('#k1s').textContent=app.length?('antes '+fR(r.pago)+'; diferença de '+fR(cur-r.pago)+' ('+fP((cur/r.pago-1)*100,2)+'%)'):(r.blocked?'Há ciclo devido com índices pendentes.':'Nenhum reajuste devido até '+fD(r.R)+'.');
  const sp=C.pct!==null?C.pct:C.partial;
- $('#k2').textContent=sp===null?'-':fP(sp,4)+'%';
- $('#k2s').textContent=C.c+'º ciclo: '+mL(C.s)+' a '+mL(C.s+11)+(C.pct===null&&C.partial!==null?' (parcial, '+(12-C.miss)+' de 12 meses)':'')+({ni:' (números-índice)',publicado:' (acumulado publicado)',informado:' (acumulado informado)'}[C.src]||'');
- $('#k3').textContent=next?fD(next.A):'-';$('#k3s').textContent=next?(next.c+'º ciclo; índice de '+mL(next.s)+' a '+mL(next.s+11)):'';
+ $('#exMes span').textContent=EXMES[r.conv]||EXMES.A;$('#k2').textContent=sp===null?'-':fP(sp,4)+'%';
+ $('#k2s').textContent=C.c+'º ciclo: '+perTxt(r,C)+(C.pct===null&&C.partial!==null?' (parcial, '+(C.ms.length-C.miss)+' de '+C.ms.length+' meses)':'')+({ni:' (números-índice)',publicado:' (acumulado publicado)',informado:' (acumulado informado)'}[C.src]||'');
+ $('#k3').textContent=next?fD(next.A):'-';$('#k3s').textContent=next?(next.c+'º ciclo; índice de '+perTxt(r,next)):'';
  if(F.ok){tw('#f1',F.retro);$('#f1s').textContent=F.retroRows.length?(mL(F.retroRows[0].a)+' a '+mL(F.retroRows[F.retroRows.length-1].a)+', '+F.retroRows.length+' competência(s)'):'sem meses anteriores à apostila';
   $('#f2l').textContent='Empenho complementar em '+F.ano;tw('#f2',F.emp);$('#f2s').textContent='retroativo + '+fR(F.rest)+' até dez/'+F.ano;
   if(F.glob!==undefined)tw('#f3',F.glob);else $('#f3').textContent='-';$('#f3s').textContent=F.glob!==undefined?('antes '+fR(F.glob0)+'; acréscimo de '+fR(F.glob-F.glob0)):'informar início e fim da vigência'}
  else{for(const id of ['#f1','#f2','#f3']){$(id).textContent='-';TW[id]=undefined}const why=r.nat!=='mensal'?'requer valor mensal':'sem reajuste devido';for(const id of ['#f1s','#f2s','#f3s'])$(id).textContent=why}
  const Ed=F.E||[];
- $('#tc tbody').innerHTML=cyc.map(y=>{const j=app.indexOf(y);return `<tr class="click${y.c===focus?' sel':''}" data-c="${y.c}"><td>${y.c}º</td><td class="n">${fD(y.A)}</td><td>${mL(y.s)} a ${mL(y.s+11)}</td><td class="n">${y.pct!==null?fP(y.pct,4)+'%':(y.partial!==null?fP(y.partial,4)+'% parcial':'-')}</td><td class="n">${y.before!==undefined?fR(y.before):'-'}</td><td class="n">${y.after!==undefined?fR(y.after):'-'}</td><td class="n">${j>=0&&Ed[j]!==undefined?fD(fromN(Ed[j])):'-'}</td><td><span class="tag ${y.st==='índices pendentes'?'m':(y.st==='devido'?'d':(y.st==='já aplicado'?'j':''))}">${esc(y.due?y.st:'ainda não devido')}</span></td></tr>`}).join('');
+ $('#tc tbody').innerHTML=cyc.map(y=>{const j=app.indexOf(y);return `<tr class="click${y.c===focus?' sel':''}" data-c="${y.c}"><td>${y.c}º</td><td class="n">${fD(y.A)}</td><td>${mL(y.s)} a ${mL(y.e)}</td><td class="n">${y.pct!==null?fP(y.pct,4)+'%':(y.partial!==null?fP(y.partial,4)+'% parcial':'-')}</td><td class="n">${y.before!==undefined?fR(y.before):'-'}</td><td class="n">${y.after!==undefined?fR(y.after):'-'}</td><td class="n">${j>=0&&Ed[j]!==undefined?fD(fromN(Ed[j])):'-'}</td><td><span class="tag ${y.st==='índices pendentes'?'m':(y.st==='devido'?'d':(y.st==='já aplicado'?'j':''))}">${esc(y.due?y.st:'ainda não devido')}</span></td></tr>`}).join('');
  /* itens */
  if(r.md==='itens'){const L=r.P[r.P.length-1];IT().forEach((it,i)=>{const set=(a,v)=>{const c=document.querySelector(`[${a}="${i}"]`);if(c)c.textContent=v};set('data-np',fU(L[i],r.dec));set('data-ma',fR(r2(it.q*it.p)));set('data-mn',fR(r2(it.q*L[i])))});
   $('#ti tfoot').innerHTML=`<tr><th>Total mensal</th><td></td><td></td><td></td><td class="n"><b>${fR(M[0])}</b></td><td class="n"><b>${fR(cur)}</b></td><td></td></tr>`}
  /* meses */
  $('#mT').textContent='Índices do '+C.c+'º ciclo ('+S[k].nome+')';
  $('#mS').textContent=S[k].fonte==='manual'?'Índice digitado: preencha os meses, os números-índice ou o acumulado do ciclo.':'Fonte: '+fonteLonga(k)+'. Para corrigir ou completar, informar o percentual do mês.';
- $('#tm tbody').innerHTML=C.ms.map(m=>`<tr><td>${mL(m.a)}</td><td class="n"><input data-a="${m.a}" inputmode="decimal" value="${m.r?fP(m.r.v,S[k].dec):''}" placeholder="-" style="width:7.5em;text-align:right"></td><td>${m.r?`<span class="tag${m.r.src==='manual'?' m':m.r.src==='online'?' d':''}">${FONTE[m.r.src]||m.r.src}</span>`:'<span class="tag">sem dado</span>'}</td></tr>`).join('');
- const ni=NI[C.key]||{};$('#ni0l').textContent='I0 ('+mL(C.s-1)+')';$('#ni1l').textContent='I ('+mL(C.s+11)+')';
+ $('#tm tbody').innerHTML=C.ms.map(m=>`<tr><td>${mL(m.a)}${m.w<1?` <span class="hint" style="margin:0">(${m.d}/${m.D} dias)</span>`:''}</td><td class="n"><input data-a="${m.a}" inputmode="decimal" value="${m.r?fP(m.r.v,S[k].dec):''}" placeholder="-" style="width:7.5em;text-align:right"></td><td>${m.r?`<span class="tag${m.r.src==='manual'?' m':m.r.src==='online'?' d':''}">${FONTE[m.r.src]||m.r.src}</span>`:'<span class="tag">sem dado</span>'}</td></tr>`).join('');
+ const ni=NI[C.key]||{};$('#ni0l').textContent='I0 ('+mL(C.s-1)+')';$('#ni1l').textContent='I ('+mL(C.e)+')';
  if(document.activeElement!==$('#ni0'))$('#ni0').value=ni.i0?fP(ni.i0,2):'';
  if(document.activeElement!==$('#ni1'))$('#ni1').value=ni.i1?fP(ni.i1,2):'';
  if(document.activeElement!==$('#acu'))$('#acu').value=ACU[C.key]!==undefined?fP(ACU[C.key],4):'';
@@ -608,7 +611,7 @@ function render(){
  if(r.md==='itens'&&r.dec===4)al.push(`<div class="note">Preços com 4 casas e arredondamento ${r.arr==='ciclo'?'a cada ciclo':'pelo fator acumulado'}. Registrar o método na memória de cálculo. O faturamento arredonda o total a 2 casas.</div>`);
  $('#alerts').innerHTML=al.join('');
  $('#chtT').textContent=C.pct!==null?`${S[k].nome}: variação acumulada de ${fP(C.pct,4)}% no ${C.c}º ciclo`:`${S[k].nome}: ${C.c}º ciclo em apuração`;
- $('#chtS').textContent='Variação acumulada mês a mês, de '+mL(C.s)+' a '+mL(C.s+11)+'. Aniversário em '+fD(C.A)+'.';
+ $('#chtS').textContent='Variação acumulada mês a mês, de '+mL(C.s)+' a '+mL(C.e)+'. Aniversário em '+fD(C.A)+'.';
  draw(C);mem(r);apost(r);timeline(r);
  const lm=lastM(k);
  $('#upBcb').hidden=!S[k].sgs;
@@ -618,11 +621,11 @@ function render(){
 
 function draw(C){
  const s=$('#svg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
- if(C.src==='publicado'||C.src==='informado'||C.src==='ni'){s.innerHTML=`<text x="${W/2}" y="${H/2-8}" text-anchor="middle" style="font-size:34px;font-weight:600;fill:var(--marca)">${fP(C.pct,4)}%</text><text x="${W/2}" y="${H/2+20}" text-anchor="middle">${C.src==='ni'?'pelos números-índice':'acumulado de 12 meses '+(C.src==='publicado'?'publicado':'informado')}, ${mL(C.s)} a ${mL(C.s+11)}</text>`;return}
+ if(C.src==='publicado'||C.src==='informado'||C.src==='ni'){s.innerHTML=`<text x="${W/2}" y="${H/2-8}" text-anchor="middle" style="font-size:34px;font-weight:600;fill:var(--marca)">${fP(C.pct,4)}%</text><text x="${W/2}" y="${H/2+20}" text-anchor="middle">${C.src==='ni'?'pelos números-índice':'acumulado de 12 meses '+(C.src==='publicado'?'publicado':'informado')}, ${mL(C.s)} a ${mL(C.e)}</text>`;return}
  const L=46,Rm=W<520?16:24,T=34,B=W<520?28:48;
- const pts=[0];let f=1,ok=true;for(const m of C.ms){if(m.r&&ok){f*=1+m.r.v/100;pts.push((f-1)*100)}else ok=false}
+ const pts=[0];let f=1,ok=true;for(const m of C.ms){if(m.r&&ok){f*=1+m.r.v/100*m.w;pts.push((f-1)*100)}else ok=false}
  const mx=Math.max(0.5,...pts),mn=Math.min(0,...pts);const sp=(mx-mn)||1;
- const y=v=>T+(H-T-B)*(1-(v-mn)/sp);const bw=(W-L-Rm)/12;const x=i=>L+bw*i;
+ const y=v=>T+(H-T-B)*(1-(v-mn)/sp);const bw=(W-L-Rm)/C.ms.length;const x=i=>L+bw*i;
  let st=Math.pow(10,Math.floor(Math.log10(sp/4)));if(sp/st>8)st*=2;if(sp/st>8)st*=2.5;
  let g='';for(let v=Math.ceil(mn/st)*st;v<=mx+1e-9;v+=st){g+=`<line x1="${L}" x2="${W-Rm}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="${Math.abs(v)<1e-9?1.5:1}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${fP(Math.abs(v)<1e-9?0:v,Math.abs(v%1)>1e-9?1:0)}%</text>`}
  let d=`M${x(0)},${y(0)}`;for(let i=1;i<pts.length;i++){d+=` L${x(i-1)},${y(pts[i])} L${x(i)},${y(pts[i])}`}
@@ -664,12 +667,12 @@ function mem(r){
  if(!app.length)L.push('Até '+fD(r.R)+' não há reajuste devido.');
  app.forEach((y,j)=>{
   L.push(`${y.c}º reajuste - aniversário em ${fD(y.A)}; efeitos a partir de ${fD(fromN(F.E[j]))}.`);
-  L.push(`Período do índice: ${mL(y.s)} a ${mL(y.s+11)}.`);
-  if(y.src==='ni'){const ni=NI[y.key];L.push(`Números-índice: I0 (${mL(y.s-1)}) = ${fP(ni.i0,2)}; I (${mL(y.s+11)}) = ${fP(ni.i1,2)}.`)}
+  L.push(r.conv==='D'?`Período do índice: ${fD(y.P0)} a ${fD(fromN(dN(y.A)-1))}, pro rata die (meses incompletos proporcionais aos dias: variação do mês ÷ dias do mês × dias do período).`:`Período do índice: ${mL(y.s)} a ${mL(y.e)}.`);
+  if(y.src==='ni'){const ni=NI[y.key];L.push(`Números-índice: I0 (${mL(y.s-1)}) = ${fP(ni.i0,2)}; I (${mL(y.e)}) = ${fP(ni.i1,2)}.`)}
   else if(y.src==='publicado')L.push('Acumulado de 12 meses conforme '+S[k].acFonte+'.');
   else if(y.src==='informado')L.push('Acumulado de 12 meses informado nos autos (juntar a fonte).');
-  else if(S[k].n&&idxN(k,y.s-1)&&idxN(k,y.s+11)&&y.ms.every(m=>m.r&&m.r.src==='ipea'))L.push(`Números-índice ${S[k].nome} (dez/2012 = 100): I0 (${mL(y.s-1)}) = ${fP(idxN(k,y.s-1),4)}; I (${mL(y.s+11)}) = ${fP(idxN(k,y.s+11),4)}. Variação = (I - I0) / I0.`);
-  else L.push('Variações mensais (%): '+y.ms.map(m=>mL(m.a)+' '+fP(m.r.v,S[k].dec)+(m.r.src==='manual'?' (informado)':'')).join('; ')+'.');
+  else if(S[k].n&&idxN(k,y.s-1)&&idxN(k,y.e)&&y.ms.every(m=>m.r&&m.r.src==='ipea'&&m.w===1))L.push(`Números-índice ${S[k].nome} (dez/2012 = 100): I0 (${mL(y.s-1)}) = ${fP(idxN(k,y.s-1),4)}; I (${mL(y.e)}) = ${fP(idxN(k,y.e),4)}. Variação = (I - I0) / I0.`);
+  else L.push('Variações mensais (%): '+y.ms.map(m=>mL(m.a)+' '+fP(m.r.v,S[k].dec)+(m.w<1?` x ${m.d}/${m.D} dias = ${fP(m.r.v*m.w,6)}`:'')+(m.r.src==='manual'?' (informado)':'')).join('; ')+'.');
   L.push(`Variação acumulada: ${fP(y.pct,4)}%.`+(y.eff!==y.pct?' Variação negativa não aplicada.':''));
   if(r.md==='itens'){L.push(`Preços unitários (${r.dec} casas, ${r.arr==='ciclo'?'arredondados a cada ciclo':'pelo fator acumulado'}):`);L.push(itemTable(r,j+1));L.push(`  Total mensal: ${fR(y.before)} para ${fR(y.after)}.`)}
   else L.push(`R = ${fR(y.before)} x ${fP(y.eff,4)}% = ${fR(y.delta)}. Valor reajustado: ${fR(y.after)}.`);
@@ -680,7 +683,7 @@ function mem(r){
   L.push(`Empenho complementar estimado em ${F.ano}: ${fR(F.emp)} (retroativo de ${fR(F.retro)} + ${fR(F.rest)} até dezembro).`);
   if(F.glob!==undefined)L.push(`Valor global: ${fR(F.glob0)} para ${fR(F.glob)} (acréscimo de ${fR(F.glob-F.glob0)}), mantido o último preço até o fim da vigência.`);
   L.push('Valores estimados pelas quantidades do contrato; o pagamento segue as medições.','')}
- if(r.next)L.push(`Próxima anualidade: ${fD(r.next.A)}, com índice de ${mL(r.next.s)} a ${mL(r.next.s+11)}.`);
+ if(r.next)L.push(`Próxima anualidade: ${fD(r.next.A)}, com índice de ${mL(r.next.s)} a ${mL(r.next.e)}.`);
  L.push('Não se reajustam parcelas executadas antes dos efeitos nem parcelas de execução instantânea. Itens incluídos por aditivo têm anualidade própria. O reajuste não conta para os limites de acréscimo do art. 125.');
  const t=new Date();L.push('','Cálculo elaborado em '+fD({y:t.getFullYear(),m:t.getMonth(),d:t.getDate()})+'.');
  $('#mem').value=(EXR?'EXEMPLO ILUSTRATIVO: substitua pelos dados do contrato.\n\n':'')+L.join('\n');
@@ -721,7 +724,7 @@ function apost(r){
  P('!!OU!!');
  P(`**II – **seu **Diretor **[[XXXXX]]**, Sr. **[[XXXXXXX]], no uso das atribuições que lhe foram delegadas pelo art. [[XX]], inciso [[XXX]], da **Resolução/Instrumento nº **[[XXXX/ano]], doravante denominada **CONTRATANTE**, considerando os documentos constantes no protocolo nº ${prot}, resolve **APROVAR** o [[Xº]]** Termo de Apostilamento** ao Contrato nº ${ctr}**–GMS**, firmado com a **CONTRATADA**, relativo à contratação de [[COMPLETAR DE ACORDO COM O OBJETO]], mediante as cláusulas e condições a seguir estabelecidas:`);
  P('**CLÁUSULA PRIMEIRA – DO OBJETO**',{k:1});
- const ind=app.map(y=>`**${fP(y.pct,4)}%** do ${nome}, apurado no período de **${mX(y.s)}** a **${mX(y.s+11)}**`);
+ const ind=app.map(y=>`**${fP(y.pct,4)}%** do ${nome}, apurado no período de `+(r.conv==='D'?`**${fD(y.P0)}** a **${fD(fromN(dN(y.A)-1))}**, pro rata die`:`**${mX(y.s)}** a **${mX(y.e)}**`));
  P(`1.1. O objeto do presente instrumento é a concessão de reajuste, conforme previsto na **Cláusula **[[XXXXX]] do contrato, com base no índice de ${ind.join('; e no índice de ')}.`);
  P('**CLÁUSULA SEGUNDA – DO FUNDAMENTO LEGAL**',{k:1});
  P('2.1. O presente Termo de Apostilamento fundamenta-se no art. 136 da Lei Federal nº 14.133/2021, que autoriza o apostilamento para registro de alterações que não caracterizam alteração contratual.');
