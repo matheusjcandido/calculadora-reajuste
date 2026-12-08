@@ -1823,7 +1823,8 @@
     0.6278243448,
     -0.0130740728,
     0.2083027996,
-    0.8099761063
+    0.8099761063,
+    0.8526708857
    ],
    "n": [
     121.5303458192,
@@ -1954,11 +1955,12 @@
     208.8940324253,
     208.8667214675,
     209.3017966958,
-    210.9970912391
+    210.9970912391,
+    212.7962020057
    ],
    "n0": 120.1514086473,
-   "planilha": "https://www.ipea.gov.br/cartadeconjuntura/wp-content/uploads/2026/11/261117_ICTI_s%C3%A9rie_completa_setembro_26.xlsx",
-   "ultimo": "2026-09"
+   "planilha": "https://www.ipea.gov.br/cartadeconjuntura/wp-content/uploads/2026/12/261207_ICTI_serie_completa_outubro_26.xlsx",
+   "ultimo": "2026-10"
   }
  }
 }
