@@ -1611,8 +1611,8 @@ function carregar(){const m=((AMB&&AMB.hash)||location.hash).match(/[#&]c=([\w-]
  if(Array.isArray(o.it)){items=o.it.map(x=>({d:String(x.d||''),db:/^\d{4}-\d{2}-\d{2}$/.test(x.db||'')?x.db:'',q:nb(x.q)?null:+x.q,p:nb(x.p)?null:+x.p}));itemsHTML()}
  if(o.ni)Object.assign(NI,o.ni);if(o.acu)Object.assign(ACU,o.acu);if(o.ov)OV[$('#r_ind').value]=o.ov}
 $('#lnkB').addEventListener('click',async()=>{const c=b64e(JSON.stringify(estado()));
- const u=(AMB&&AMB.base)?AMB.base+(AMB.base.includes('?')?'&':'?')+'c='+c:location.href.split('#')[0]+'#c='+c;
- if(GAS){try{google.script.history.replace(null,Object.assign({},AMB.params||{},{c}))}catch(e){}}
+ const u=(AMB&&AMB.base)?AMB.base+(AMB.base.includes('?')?'&':'?')+(AMB.chave||'c')+'='+c:location.href.split('#')[0]+'#c='+c;
+ if(GAS){try{google.script.history.replace(null,Object.assign({},AMB.params||{},{[AMB.chave||'c']:c}))}catch(e){}}
  else try{history.replaceState(null,'',u)}catch(e){}
  if(await clip(u)){$('#lnkM').textContent='Link copiado. Os dados ficam no próprio endereço.';$('#lnkT').hidden=true}
  else{const t=$('#lnkT');t.value=u;t.hidden=false;t.select();$('#lnkM').textContent='Copiar o link abaixo (Ctrl+C ou Cmd+C).'}});
