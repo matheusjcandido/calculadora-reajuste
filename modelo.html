@@ -313,7 +313,7 @@ summary:hover{color:var(--azul)}
 /* com a imagem do papel timbrado disponível, a folha usa o timbrado oficial: cabeçalho no alto, marca d'água e endereço no pé */
 .sheet.tb{container-type:inline-size;padding-top:0;padding-bottom:0}
 .sheet.tb .lh,.sheet.tb .wm{display:none}
-.sheet.tb::before,.sheet.tb::after{content:"";position:absolute;left:0;right:0;background:url(timbrado.png) no-repeat;background-size:100% auto;pointer-events:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet.tb::before,.sheet.tb::after{content:"";position:absolute;left:0;right:0;background:var(--timb,url(timbrado.png)) no-repeat;background-size:100% auto;pointer-events:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sheet.tb::before{top:0;aspect-ratio:1132/180;background-position:top}
 .sheet.tb::after{bottom:0;aspect-ratio:1132/907;background-position:bottom}
 .sheet.tb .bd{z-index:1;padding:158px 0 112px;padding:calc(17.7cqw + 20px) 0 15cqw;min-height:141.34cqw}
@@ -872,6 +872,13 @@ footer svg{height:16px;width:auto;fill:var(--lavc)}
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const START=2016*12;
 const RAW=__DATA__;
+/* ambiente: no Apps Script das ferramentas internas a página recebe window.FS_AMBIENTE
+   (endereço da página, endereço do timbrado, link de volta e o cálculo vindo de um link).
+   Sem ele, a página funciona como arquivo solto ou no GitHub Pages. */
+const AMB=(window.FS_AMBIENTE&&typeof window.FS_AMBIENTE==='object')?window.FS_AMBIENTE:null;
+const GAS=!!(AMB&&window.google&&google.script);
+const TIMB=(AMB&&AMB.timbrado)||'timbrado.png';
+if(AMB&&AMB.timbrado)document.documentElement.style.setProperty('--timb',`url("${TIMB}")`);
 const S={};
 for(const [k,x] of Object.entries(RAW.series||{})){S[k]={nome:x.nome,org:x.org,fonte:x.fonte,cod:x.codigo,desc:x.desc||'',sgs:x.fonte==='sgs'?x.codigo:null,v:x.v||[],n:x.n||null,n0:x.n0||null,planilha:x.planilha||null,dec:x.fonte==='ipea'?4:2,ac:{}}}
 S.manual={nome:'Outro índice (digitar)',org:'',fonte:'manual',desc:'Para índices sem fonte automática, como o IST (Anatel) ou o CUB (Sinduscon): digite os meses, os números-índice ou o acumulado.',sgs:null,v:[],ac:{},dec:2};
@@ -1315,7 +1322,7 @@ const DLP=(window.claude&&typeof claude.use==='function')?claude.use('downloads'
 async function baixarDocx(){const m=$('#dcxm');if(!MIN){m.textContent='Não há minuta para gerar.';return}
  await gerarDocx(MIN.B.map(b=>b.tb?wTable(b.tb):wPara(b.t,b)).join(''),MIN.nome,m)}
 async function gerarDocx(body,nome,m){m.textContent='Gerando...';
- let img=null;for(const u of ['timbrado.png','https://raw.githubusercontent.com/matheusjcandido/calculadora-reajuste/main/timbrado.png']){try{const rp=await fetch(u);if(rp.ok){img=new Uint8Array(await rp.arrayBuffer());break}}catch(e){}}
+ let img=null;for(const u of [TIMB,'https://raw.githubusercontent.com/matheusjcandido/calculadora-reajuste/main/timbrado.png']){try{const rp=await fetch(u);if(rp.ok){img=new Uint8Array(await rp.arrayBuffer());break}}catch(e){}}
  const sect=`<w:sectPr>${img?'<w:headerReference w:type="default" r:id="rIdH"/>':''}<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1843" w:right="991" w:bottom="1843" w:left="1701" w:header="284" w:footer="709" w:gutter="0"/></w:sectPr>`;
  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${W}><w:body>${body}${sect}</w:body></w:document>`;
  const sty=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Arial" w:cs="Arial"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="pt-BR"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style></w:styles>`;
@@ -1443,7 +1450,7 @@ function sheets(){
  $('#shMemB').innerHTML=h;
  $('#shMinB').innerHTML=MIN?MIN.B.map(b=>b.tb?`<table class="qd"><thead><tr>${b.tb.h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${b.tb.g.map(([t,rs])=>`<tr class="g"><th colspan="6">${esc(t)}</th></tr>`+rs.map(rw=>`<tr>${rw.map((x,i)=>`<td${i>=3?' class="n"':i?'':' class="c"'}>${runsH(x)}</td>`).join('')}</tr>`).join('')).join('')}</tbody></table>`:`<p class="${b.al==='c'?'c':b.al==='r'?'r':'j'}${b.tight?' tight':''}${b.k?' k':''}${b.sig?' sig':''}">${runsH(b.t)}</p>`).join(''):`<p>${esc($('#apo').value)}</p>`;
 }
-{const im=new Image();im.onload=()=>{if(im.naturalWidth>200)document.querySelectorAll('.sheet').forEach(x=>x.classList.add('tb'))};im.src='timbrado.png'}
+{const im=new Image();im.onload=()=>{if(im.naturalWidth>200)document.querySelectorAll('.sheet').forEach(x=>x.classList.add('tb'))};im.src=TIMB}
 document.querySelectorAll('.dtabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.dtabs button').forEach(x=>x.setAttribute('aria-selected',x===b));const m=b.dataset.d==='Mem';$('#shMem').hidden=!m;$('#shMin').hidden=m;$('#actMem').hidden=!m;$('#actMin').hidden=m;$('#mem').hidden=true;$('#apo').hidden=true;$('#vw').scrollTop=0}));
 
 /* cópia: área de transferência; se o navegador recusar, o texto fica à mostra e selecionado */
@@ -1591,15 +1598,17 @@ const b64d=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').
 function estado(){const o={v:1,f:{}};for(const id of LF){const v=$('#'+id).value;if(v!=='')o.f[id]=v}
  o.neg=$('#r_neg').checked;o.modo=modo();if(o.modo==='itens')o.it=items.filter(usado);
  if(Object.keys(NI).length)o.ni=NI;if(Object.keys(ACU).length)o.acu=ACU;const ov=OV[$('#r_ind').value];if(ov&&Object.keys(ov).length)o.ov=ov;return o}
-function carregar(){const m=location.hash.match(/[#&]c=([\w-]+)/);if(!m)return;let o;try{o=JSON.parse(b64d(m[1]))}catch(e){return}if(!o||typeof o!=='object')return;
+function carregar(){const m=((AMB&&AMB.hash)||location.hash).match(/[#&]c=([\w-]+)/);if(!m)return;let o;try{o=JSON.parse(b64d(m[1]))}catch(e){return}if(!o||typeof o!=='object')return;
  exitR();const f=o.f||{};
  for(const id of LF)if(f[id]!==undefined&&id!=='r_ja')$('#'+id).value=f[id];
  JA_PEND=+f.r_ja||0;$('#r_neg').checked=o.neg!==false;
  const r=document.querySelector(`input[name=r_modo][value="${o.modo==='itens'?'itens':'valor'}"]`);if(r)r.checked=true;
  if(Array.isArray(o.it)){items=o.it.map(x=>({d:String(x.d||''),db:/^\d{4}-\d{2}-\d{2}$/.test(x.db||'')?x.db:'',q:nb(x.q)?null:+x.q,p:nb(x.p)?null:+x.p}));itemsHTML()}
  if(o.ni)Object.assign(NI,o.ni);if(o.acu)Object.assign(ACU,o.acu);if(o.ov)OV[$('#r_ind').value]=o.ov}
-$('#lnkB').addEventListener('click',async()=>{const u=location.href.split('#')[0]+'#c='+b64e(JSON.stringify(estado()));
- try{history.replaceState(null,'',u)}catch(e){}
+$('#lnkB').addEventListener('click',async()=>{const c=b64e(JSON.stringify(estado()));
+ const u=(AMB&&AMB.base)?AMB.base+(AMB.base.includes('?')?'&':'?')+'c='+c:location.href.split('#')[0]+'#c='+c;
+ if(GAS){try{google.script.history.replace(null,Object.assign({},AMB.params||{},{c}))}catch(e){}}
+ else try{history.replaceState(null,'',u)}catch(e){}
  if(await clip(u)){$('#lnkM').textContent='Link copiado. Os dados ficam no próprio endereço.';$('#lnkT').hidden=true}
  else{const t=$('#lnkT');t.value=u;t.hidden=false;t.select();$('#lnkM').textContent='Copiar o link abaixo (Ctrl+C ou Cmd+C).'}});
 /* campos do cálculo, onde quer que estejam na página */
@@ -1618,6 +1627,7 @@ try{new IntersectionObserver(es=>{for(const e of es)k1Pos=e.isIntersecting?'in':
  for(const b of mini.querySelectorAll('[data-go]'))spy.observe(document.getElementById(b.dataset.go))}catch(e){}
 mini.addEventListener('click',e=>{const b=e.target.closest('[data-go]'),s=b&&document.getElementById(b.dataset.go);if(s)s.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
 
+if(AMB&&AMB.inicio){const b=$('#brand'),a=document.createElement('a');a.href=AMB.inicio;a.target='_top';a.title=AMB.inicioTitulo||'Ferramentas internas';a.innerHTML=b.innerHTML;b.replaceChildren(a)}
 carregar();
 render();idxRows();setTimeout(()=>online(false),400);
 moveInd();requestAnimationFrame(()=>requestAnimationFrame(()=>$('#ind').classList.add('rdy')));

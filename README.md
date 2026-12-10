@@ -10,6 +10,7 @@ Página publicada: https://matheusjcandido.github.io/calculadora-reajuste/
 - A página carrega de fora apenas as fontes (Google Fonts) e a biblioteca de animação (jsDelivr). Sem acesso a esses endereços ela continua funcionando.
 - Quando aberta com internet, a página consulta o Banco Central (api.bcb.gov.br) e o IBGE (servicodados.ibge.gov.br) e completa os meses divulgados depois da última gravação. O ICTI (Ipea) não aceita essa consulta direta e é atualizado só pela rotina abaixo.
 - Para hospedar em outro lugar (site da Fundaseg, intranet), basta copiar o `index.html`.
+- Ferramentas internas: o app do Google Apps Script da Fundaseg (código em `matheusjcandido/fundaseg-site`, pasta `ferramentas-internas/`) lê o `index.html` da `main` deste repositório e o serve só para contas @fundaseg.com.br. Lá a página recebe `window.FS_AMBIENTE`, que ajusta o link do cálculo, o timbrado e o link de volta para a lista de ferramentas. Sem esse objeto, nada muda. Por isso o repositório precisa continuar público.
 
 ## Atualização automática
 
