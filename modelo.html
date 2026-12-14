@@ -882,7 +882,7 @@ if(AMB&&AMB.timbrado)document.documentElement.style.setProperty('--timb',`url("$
 const S={};
 for(const [k,x] of Object.entries(RAW.series||{})){S[k]={nome:x.nome,org:x.org,fonte:x.fonte,cod:x.codigo,desc:x.desc||'',sgs:x.fonte==='sgs'?x.codigo:null,v:x.v||[],n:x.n||null,n0:x.n0||null,planilha:x.planilha||null,dec:x.fonte==='ipea'?4:2,ac:{}}}
 S.manual={nome:'Outro índice (digitar)',org:'',fonte:'manual',desc:'Para índices sem fonte automática, como o IST (Anatel) ou o CUB (Sinduscon): digite os meses, os números-índice ou o acumulado.',sgs:null,v:[],ac:{},dec:2};
-const FONTE={sgs:'BCB/SGS',sidra:'IBGE/SIDRA',ipea:'Ipea',online:'on-line',manual:'manual'};
+const FONTE={sgs:'BCB/SGS',sidra:'IBGE/SIDRA',sidrani:'IBGE/SIDRA',ipea:'Ipea',online:'on-line',manual:'manual'};
 const LIVE={};let liveSt='',liveOk=null;
 const dBR=s=>s?s.split('-').reverse().join('/'):'-';
 function idxN(k,a){const x=S[k];if(!x.n)return null;const i=a-START;if(i===-1)return x.n0;return i>=0&&i<x.n.length?x.n[i]:null}
@@ -973,14 +973,14 @@ function calc(){
 }
 function chain(k,D0,R,conv,tag){const b=absM(D0),cyc=[];
  for(let c=1;c<=40;c++){const A=addY(D0,c),due=dN(A)<=dN(R),P0=addY(D0,c-1),x=conv==='D'?accD(k,dN(P0),dN(A)):acc(k,b+12*(c-1)+(conv==='B'?1:0)),s=x.s,e=x.e,key=k+'|'+c+'|'+conv+'|'+tag;
-  let pct=x.miss?null:r4((x.f-1)*100),src=x.miss?null:'mensal';
-  if(S[k].ac[s]!==undefined&&conv==='A'){pct=S[k].ac[s];src='publicado'}
-  if(ACU[key]!==undefined){pct=ACU[key];src='informado'}
-  const ni=NI[key];if(ni&&ni.i0>0&&ni.i1>0){pct=r4((ni.i1-ni.i0)/ni.i0*100);src='ni'}
-  cyc.push({c,id:tag+':'+c,g:tag,A,P0,due,s,e,ms:x.ms,miss:x.miss,pct,src,key,partial:x.miss&&x.miss<x.ms.length?r4((x.f-1)*100):null});if(!due)break}
+  let pct=x.miss?null:r4((x.f-1)*100),fx=x.miss?null:x.f,src=x.miss?null:'mensal';
+  if(S[k].ac[s]!==undefined&&conv==='A'){pct=S[k].ac[s];fx=1+pct/100;src='publicado'}
+  if(ACU[key]!==undefined){pct=ACU[key];fx=1+pct/100;src='informado'}
+  const ni=NI[key];if(ni&&ni.i0>0&&ni.i1>0){pct=r4((ni.i1-ni.i0)/ni.i0*100);fx=ni.i1/ni.i0;src='ni'}
+  cyc.push({c,id:tag+':'+c,g:tag,A,P0,due,s,e,ms:x.ms,miss:x.miss,pct,fx,src,key,partial:x.miss&&x.miss<x.ms.length?r4((x.f-1)*100):null});if(!due)break}
  return cyc}
 function aplica(cyc,ja,neg){const app=[];let blocked=false;
- for(const y of cyc){if(!y.due)continue;if(y.c<=ja){y.st='já aplicado';continue}if(blocked||y.pct===null){blocked=true;y.st='índices pendentes';continue}y.eff=(y.pct<0&&!neg)?0:y.pct;y.st='devido';app.push(y)}
+ for(const y of cyc){if(!y.due)continue;if(y.c<=ja){y.st='já aplicado';continue}if(blocked||y.pct===null){blocked=true;y.st='índices pendentes';continue}y.eff=(y.pct<0&&!neg)?0:y.pct;y.fe=(y.pct<0&&!neg)?1:y.fx;y.st='devido';app.push(y)}
  return {app,blocked}}
 /* eventos de reajuste de todos os grupos, em ordem de efeitos, com os valores após cada um */
 function build(r,venc){const st=r.INI||r.ASS,evs=[];
@@ -988,10 +988,10 @@ function build(r,venc){const st=r.INI||r.ASS,evs=[];
  evs.sort((a,b)=>a.E-b.E||a.gi-b.gi||a.y.c-b.y.c);
  const its=IT(),M=[r2(r.V)],P=[its.map(x=>x.p||0)],fac={};
  evs.forEach((ev,j)=>{const {y,g}=ev;
-  if(r.md==='itens'){const prev=P[j],np=prev.slice();fac[g.tag]=(fac[g.tag]||1)*(1+y.eff/100);
-   for(const i of g.idx)np[i]=r.arr==='ciclo'?rD(prev[i]*(1+y.eff/100),r.dec):rD((its[i].p||0)*fac[g.tag],r.dec);
+  if(r.md==='itens'){const prev=P[j],np=prev.slice();fac[g.tag]=(fac[g.tag]||1)*y.fe;
+   for(const i of g.idx)np[i]=r.arr==='ciclo'?rD(prev[i]*y.fe,r.dec):rD((its[i].p||0)*fac[g.tag],r.dec);
    P.push(np);M.push(its.reduce((t,x,i)=>t+r2(x.q*np[i]),0))}
-  else M.push(r2(M[j]*(1+y.eff/100)))});
+  else M.push(r2(M[j]*y.fe))});
  return {evs,M,P,E:evs.map(e=>e.E)}}
 function fin(r,venc){
  const B=venc===r.venc?{E:r.E,M:r.M}:build(r,venc),E=B.E;
@@ -1193,8 +1193,8 @@ const ro2=new ResizeObserver(()=>{if(last&&!last.err)timeline(last);moveInd()});
 
 const dot=v=>String(v).trim().replace(/\.+$/,'')+'.';
 const critTxt=r=>'data do orçamento estimado, art. 25, § 7º, e art. 92, § 3º, da Lei nº 14.133/2021';
-function fonteLonga(k){const x=S[k];return x.fonte==='sgs'?'série '+x.cod+' do SGS do Banco Central':x.fonte==='sidra'?'tabela 2296 do SIDRA/IBGE (custo médio do m², variação mensal)':x.fonte==='ipea'?'série completa do ICTI divulgada pelo Ipea na Carta de Conjuntura':'índice digitado'}
-function fonteTxt(k){const ix=S[k];return ix.fonte==='sgs'?`${ix.nome}/${ix.org}, série ${ix.cod} do SGS do Banco Central do Brasil`:ix.fonte==='sidra'?`${ix.nome}, custo médio do m² (variação mensal), tabela 2296 do SIDRA/IBGE`:ix.fonte==='ipea'?'ICTI/Ipea (Índice de Custo da Tecnologia da Informação), série completa divulgada na Carta de Conjuntura':'índice informado manualmente (indicar a fonte oficial)'}
+function fonteLonga(k){const x=S[k];return x.fonte==='sidrani'?'números-índices da tabela '+x.cod.split('/')[0]+' do SIDRA/IBGE':x.fonte==='sgs'?'série '+x.cod+' do SGS do Banco Central':x.fonte==='sidra'?'tabela 2296 do SIDRA/IBGE (custo médio do m², variação mensal)':x.fonte==='ipea'?'série completa do ICTI divulgada pelo Ipea na Carta de Conjuntura':'índice digitado'}
+function fonteTxt(k){const ix=S[k];return ix.fonte==='sidrani'?`${ix.nome}/${ix.org}, números-índices da tabela ${ix.cod.split('/')[0]} do SIDRA/IBGE`:ix.fonte==='sgs'?`${ix.nome}/${ix.org}, série ${ix.cod} do SGS do Banco Central do Brasil`:ix.fonte==='sidra'?`${ix.nome}, custo médio do m² (variação mensal), tabela 2296 do SIDRA/IBGE`:ix.fonte==='ipea'?'ICTI/Ipea (Índice de Custo da Tecnologia da Informação), série completa divulgada na Carta de Conjuntura':'índice informado manualmente (indicar a fonte oficial)'}
 function upTxt(k,lm){const x=S[k];if(x.fonte==='manual')return esc(x.desc);const emb=x.v.length?START+x.v.length-1:null;
  let t=esc(`${x.nome} (${x.org}): ${fonteLonga(k)}. Dados embutidos até ${emb!==null?mL(emb):'-'}, gravados em ${dBR(RAW.atualizado_em)}.`);
  if(lm!==null&&emb!==null&&lm>emb)t+=esc(` Meses seguintes obtidos on-line ou importados, até ${mL(lm)}.`);
@@ -1211,7 +1211,7 @@ function mem(r){
  L.push('Índice: '+fonteTxt(k)+'.');
  L.push('Data-base: '+fD(r.D0)+' ('+critTxt(r)+')'+(r.groups[0].none?'; nenhum item usa essa data-base':r.groups.length>1?', para os itens sem data-base própria':'')+'.');
  for(const g of r.groups.slice(1))L.push(`Data-base própria ${doG(g.gl)} (${g.idx.map(i=>IT()[i].d||'item '+(i+1)).join('; ')}), incluído${g.idx.length>1?'s':''} por aditivo: ${fD(g.D0)} (formação do preço${g.idx.length>1?' dos itens':' do item'}), com anualidade própria.`);
- L.push('Fórmula: R = V x (I - I0) / I0, sendo I0 o número-índice do mês anterior ao início do período e I o do último mês do período. Percentual com 4 casas decimais.');
+ L.push('Fórmula: R = V x (I - I0) / I0, sendo I0 o número-índice do mês anterior ao início do período e I o do último mês do período. O fator I / I0 é aplicado sem arredondamento; o percentual aparece com 4 casas decimais.');
  L.push((r.md==='itens'?'Preços unitários vigentes':'Valor de referência ('+r.nat+')')+(r.ja?` (já reajustados até o ${r.ja}º ciclo`+(r.groups.length>1?', exceto os itens com data-base própria)':')'):'')+':');
  if(r.md==='itens'){L.push(itemTable(r,0));L.push('  Total mensal: '+fR(r.M[0])+'.')}else L.push('  '+fR(r.V)+'.');
  if(r.pagoIn>0)L.push('Valor mensal faturado até o reajuste: '+fR(r.pago)+'.');
@@ -1227,7 +1227,7 @@ function mem(r){
   else L.push('Variações mensais (%): '+y.ms.map(m=>mL(m.a)+' '+fP(m.r.v,S[k].dec)+(m.w<1?` x ${m.d}/${m.D} dias = ${fP(m.r.v*m.w,6)}`:'')+(m.r.src==='manual'?' (informado)':'')).join('; ')+'.');
   L.push(`Variação acumulada: ${fP(y.pct,4)}%.`+(y.eff!==y.pct?' Variação negativa não aplicada.':''));
   if(r.md==='itens'){L.push(`Preços unitários (${r.dec} casas, ${r.arr==='ciclo'?'arredondados a cada ciclo':'pelo fator acumulado'}):`);L.push(itemTable(r,j+1));L.push(`  Total mensal: ${fR(y.before)} para ${fR(y.after)}.`)}
-  else L.push(`R = ${fR(y.before)} x ${fP(y.eff,4)}% = ${fR(y.delta)}. Valor reajustado: ${fR(y.after)}.`);
+  else L.push(y.fe===1?`Sem reajuste neste ciclo. Valor mantido: ${fR(y.after)}.`:`Fator de reajuste: ${fP(y.fe,8)}. R = ${fR(y.before)} x ${fP(y.fe-1,8)} = ${fR(y.delta)}. Valor reajustado: ${fR(y.after)}.`);
   L.push('');
  });
  if(r.vencidos.length)L.push(`Observação: o contrato foi assinado em ${fD(r.ASS)}, após o aniversário do ${r.vencidos.map(y=>y.c+'º ciclo').join(', ')}, sem o preço atualizado. Cenário adotado: ${r.venc==='prox'?'efeitos desse ciclo a partir do aniversário seguinte':'efeitos desde o início da vigência'}, a confirmar pela DJU.`,'');
@@ -1515,13 +1515,13 @@ function xpDraw(){
   ['Números-índice','I0 '+mX(s1-1)+', I '+mX(s1+11),'mês anterior ao início e último mês']
  ].map(([a,b,c])=>`<div><small>${a}</small><b>${b}</b><span>${c}</span></div>`).join('');
  /* passos */
- const V=10000,V1=p1===null?null:r2(V*(1+p1/100)),V2=V1===null||p2===null?null:r2(V1*(1+p2/100));
+ const V=10000,V1=p1===null?null:r2(V*c1.f),V2=V1===null||p2===null?null:r2(V1*c2.f);
  const pend='aguardando a divulgação do índice';
  $('#xsteps').innerHTML=[
   ['Identificar a data-base','A data do orçamento estimado que consta no contrato.',`Exemplo: ${fD(db)}`],
   ['Contar 12 meses','O aniversário é a data-base mais um ano. Antes dele não há reajuste.',`1º aniversário: ${fD(A1)}`],
-  ['Acumular o índice','Variação dos 12 meses do ciclo, com 4 casas decimais.',`IPCA de ${mX(s1)} a ${mX(s1+11)}: `+(p1===null?pend:fP(p1,4)+'%')],
-  ['Aplicar ao preço vigente','Novo preço = preço vigente × (1 + variação). Registrar por apostila.',p1===null?'R$ 10.000,00 × (1 + variação)':`${fR(V)} × ${fP(1+p1/100,6)} = ${fR(V1)}`]
+  ['Acumular o índice','Divisão dos números-índices: último mês do ciclo pelo mês anterior ao início. O percentual aparece com 4 casas; o fator é aplicado inteiro.',`IPCA de ${mX(s1)} a ${mX(s1+11)}: `+(p1===null?pend:fP(p1,4)+'%')],
+  ['Aplicar ao preço vigente','Novo preço = preço vigente × (1 + variação). Registrar por apostila.',p1===null?'R$ 10.000,00 × (1 + variação)':`${fR(V)} × ${fP(c1.f,8)} = ${fR(V1)}`]
  ].map(([h,p,e])=>`<li><h3>${h}</h3><p>${p}</p><span class="ex">${e}</span></li>`).join('');
  const st=(c,t,v,sub)=>`<div class="xst ${c}"><small>${t}</small><b>${v===null?'-':fR(v)}</b><span>${sub}</span></div>`;
  const ar=p=>`<div class="xarr">${p===null?'índice pendente':'+ '+fP(p,4)+'%'}</div>`;
@@ -1576,11 +1576,15 @@ pcalc();
 function idxRows(){$('#tIdx tbody').innerHTML=Object.keys(S).filter(k=>k!=='manual').map(k=>{const lm=lastM(k);return `<tr><td>${esc(S[k].nome)}</td><td>${esc(S[k].org)}</td><td>${esc(S[k].desc)}</td><td class="n">${lm!==null?mL(lm):'-'}</td></tr>`}).join('')}
 async function getJ(u,ms=8000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
 async function online(manual){
- const ks=Object.keys(S).filter(k=>S[k].fonte==='sgs'||S[k].fonte==='sidra');let ok=0,novos=0;
+ const ks=Object.keys(S).filter(k=>['sgs','sidra','sidrani'].includes(S[k].fonte));let ok=0,novos=0;
  if(manual)$('#liveM').textContent='Consultando o Banco Central e o IBGE...';
  await Promise.allSettled(ks.map(async k=>{const x=S[k],nx=START+x.v.length;
   if(x.fonte==='sgs'){const y=Math.floor(nx/12),m=nx%12+1;let j=[];try{j=await getJ(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.${x.cod}/dados?formato=json&dataInicial=01/${String(m).padStart(2,'0')}/${y}`)}catch(e){if(String(e.message)==='404'){ok++;return}throw e}
    ok++;for(const o of (Array.isArray(j)?j:[])){const p=String(o.data).split('/'),a=+p[2]*12+(+p[1])-1,v=Number(o.valor);if(a>=nx&&isFinite(v)){(LIVE[k]=LIVE[k]||{})[a]=v;novos++}}}
+  else if(x.fonte==='sidrani'){const [t,vr,niv,loc]=x.cod.split('/');const j=await getJ(`https://servicodados.ibge.gov.br/api/v3/agregados/${t}/periodos/-8/variaveis/${vr}?localidades=${niv}[${loc}]`);ok++;
+   const se=j[0].resultados[0].series[0].serie,N={};for(const p in se){const v=Number(se[p]);if(se[p]!==null&&isFinite(v)&&v>0)N[+p.slice(0,4)*12+(+p.slice(4))-1]=v}
+   if(x.n&&x.n.length)N[START+x.n.length-1]=N[START+x.n.length-1]||x.n[x.n.length-1];
+   for(const a in N){const b=+a-1;if(+a>=nx&&N[b]){(LIVE[k]=LIVE[k]||{})[+a]=(N[a]/N[b]-1)*100;novos++}}}
   else{const [t,vr,niv,loc]=x.cod.split('/');const j=await getJ(`https://servicodados.ibge.gov.br/api/v3/agregados/${t}/periodos/-8/variaveis/${vr}?localidades=${niv}[${loc}]`);ok++;
    const se=j[0].resultados[0].series[0].serie;for(const p in se){const a=+p.slice(0,4)*12+(+p.slice(4))-1,v=Number(se[p]);if(a>=nx&&se[p]!==null&&se[p]!=='...'&&se[p]!=='-'&&isFinite(v)){(LIVE[k]=LIVE[k]||{})[a]=v;novos++}}}
  }));

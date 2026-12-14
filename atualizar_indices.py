@@ -2,8 +2,10 @@
 """Atualiza os indices de precos da calculadora de reajuste e gera o HTML unico.
 
 Fontes (todas publicas, sem chave de acesso):
-- Banco Central, SGS: IPCA, INPC, IPCA-E, IGP-M, IGP-DI, IGP-10, IPA-DI, INCC-DI,
-  INCC-M e IPC-Fipe.
+- IBGE, SIDRA (tabelas 1737 e 1736): numeros-indices do IPCA e do INPC. A variacao do
+  ciclo sai da divisao dos numeros-indices (I / I0), e nao do produto das variacoes
+  mensais arredondadas a duas casas; as variacoes mensais gravadas derivam dos indices.
+- Banco Central, SGS: IPCA-E, IGP-M, IGP-DI, IGP-10, IPA-DI, INCC-DI, INCC-M e IPC-Fipe.
 - IBGE, SIDRA (tabela 2296): SINAPI, custo medio do m2, variacao mensal (Brasil e Parana).
 - Ipea, Carta de Conjuntura: ICTI, planilha "serie completa" do post mais recente.
 
@@ -31,8 +33,8 @@ INICIO = (2016, 1)
 
 SERIES = [
     # chave, nome, orgao, fonte, codigo, descricao
-    ("ipca", "IPCA", "IBGE", "sgs", "433", "Inflação oficial ao consumidor. Índice mais usado em contratos de serviços e fornecimento."),
-    ("inpc", "INPC", "IBGE", "sgs", "188", "Consumidor de 1 a 5 salários mínimos."),
+    ("ipca", "IPCA", "IBGE", "sidrani", "1737/2266/N1/all", "Inflação oficial ao consumidor. Índice mais usado em contratos de serviços e fornecimento."),
+    ("inpc", "INPC", "IBGE", "sidrani", "1736/2289/N1/all", "Consumidor de 1 a 5 salários mínimos."),
     ("ipcae", "IPCA-E", "IBGE", "sgs", "10764", "IPCA-15 consolidado por trimestre. Comum em atos do Judiciário e em precatórios."),
     ("igpm", "IGP-M", "FGV", "sgs", "189", "Comum em locação de imóveis."),
     ("igpdi", "IGP-DI", "FGV", "sgs", "190", "Índice geral, mês cheio."),
@@ -102,6 +104,36 @@ def buscar_sidra(cod):
     return {"v": contiguo(mapa)}
 
 
+def buscar_sidra_ni(cod):
+    """Numeros-indices do IBGE (ex.: IPCA, tabela 1737, variavel 2266) desde o mes
+    anterior ao inicio. Grava n (indices), n0 (mes anterior ao inicio) e v (variacoes
+    mensais exatas, derivadas dos indices)."""
+    tab, var, niv, loc = cod.split("/")
+    hoje = dt.date.today()
+    p0 = mes_txt(INI - 1).replace("-", "")
+    p1 = f"{hoje.year:04d}{hoje.month:02d}"
+    url = f"https://servicodados.ibge.gov.br/api/v3/agregados/{tab}/periodos/{p0}-{p1}/variaveis/{var}?localidades={niv}[{loc}]"
+    dados = json.loads(baixar(url))
+    serie = dados[0]["resultados"][0]["series"][0]["serie"]
+    num = {}
+    for per, val in serie.items():
+        try:
+            num[mes_abs(int(per[:4]), int(per[4:]))] = float(val)
+        except (TypeError, ValueError):
+            pass
+    if INI - 1 not in num:
+        raise ValueError("serie sem o mes anterior ao inicio")
+    n = []
+    x = INI
+    while x in num:
+        n.append(num[x])
+        x += 1
+    n0 = num[INI - 1]
+    ant = [n0] + n[:-1]
+    v = [round((a / b - 1) * 100, 10) for a, b in zip(n, ant)]
+    return {"v": v, "n": n, "n0": n0}
+
+
 def buscar_icti():
     import openpyxl
 
@@ -143,7 +175,7 @@ def buscar_icti():
     raise ValueError("nenhuma planilha do ICTI encontrada nos posts recentes do Ipea")
 
 
-BUSCA = {"sgs": buscar_sgs, "sidra": buscar_sidra, "ipea": lambda cod: buscar_icti()}
+BUSCA = {"sgs": buscar_sgs, "sidra": buscar_sidra, "sidrani": buscar_sidra_ni, "ipea": lambda cod: buscar_icti()}
 
 
 def validar(chave, novo):
