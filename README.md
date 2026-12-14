@@ -22,11 +22,18 @@ A rotina `.github/workflows/atualizar-indices.yml` roda toda segunda e quinta, �
 
 e em seguida publica a página no GitHub Pages. Se uma fonte falhar, a série anterior é mantida. Para rodar à mão: aba Actions, Run workflow.
 
+## Cálculo
+
+- A variação do ciclo é o fator acumulado dos 12 meses. No IPCA e no INPC, o fator é a divisão dos números-índices do IBGE (I / I0, sendo I0 o mês anterior ao início do período); nos demais índices, o produto das variações mensais publicadas.
+- O fator é aplicado inteiro, sem arredondar o percentual antes. O percentual aparece com 4 casas só como informação, e a memória de cálculo mostra o fator com 8 casas. Os preços são arredondados a cada ciclo, com 2 ou 4 casas, conforme a escolha na página.
+- Assim a calculadora coincide com os preços publicados pela SEAP nos reajustes de atas de registro de preços (ex.: Lote 7 da ARP do PE 731/2025, R$ 6.381,57 para R$ 6.665,09 pelo IPCA de ago/2025 a jul/2026).
+
 ## Índices
 
 | Índice | Fonte | Código |
 | --- | --- | --- |
-| IPCA, INPC, IPCA-E | IBGE, via SGS/BCB | 433, 188, 10764 |
+| IPCA, INPC | IBGE, números-índices no SIDRA | tabela 1737 (variável 2266), tabela 1736 (variável 2289) |
+| IPCA-E | IBGE, via SGS/BCB | 10764 |
 | IGP-M, IGP-DI, IGP-10, IPA-DI | FGV, via SGS/BCB | 189, 190, 7447, 225 |
 | INCC-DI, INCC-M | FGV, via SGS/BCB | 192, 7456 |
 | IPC-Fipe | Fipe, via SGS/BCB | 193 |
